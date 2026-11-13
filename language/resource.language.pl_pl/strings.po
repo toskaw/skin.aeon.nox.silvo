@@ -5,9 +5,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: KODI Skins\n"
-"Report-Msgid-Bugs-To: translations@kodi.tv\n"
+"Report-Msgid-Bugs-To: http://trac.kodi.tv/\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-09-06 00:59+0000\n"
+"PO-Revision-Date: 2026-10-22 07:19+0000\n"
 "Last-Translator: Marek Adamski <fevbew@wp.pl>\n"
 "Language-Team: Polish <https://kodi.weblate.cloud/projects/kodi-add-ons-skins/skin-aeon-nox-silvo/pl_pl/>\n"
 "Language: pl_pl\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.9\n"
+"X-Generator: Weblate 2026.10.1\n"
 
 msgctxt "Addon Summary"
 msgid "Created by BigNoid, Modded by SiLVO, and Widgets by Mr. V"
@@ -262,8 +262,8 @@ msgid "PVR information"
 msgstr "Informacje TV"
 
 msgctxt "#31059"
-msgid "Artist Slideshow"
-msgstr "Dodatek Artist Slideshow"
+msgid "Artist fanart"
+msgstr "Fototapeta wykonawcy"
 
 msgctxt "#31060"
 msgid "Pointer size"
@@ -629,6 +629,10 @@ msgctxt "#31150"
 msgid "IMDb logo"
 msgstr "Logo IMDb"
 
+msgctxt "#31151"
+msgid "Skin backgrounds"
+msgstr ""
+
 msgctxt "#31152"
 msgid "Poster"
 msgstr "Plakat"
@@ -638,8 +642,8 @@ msgid "Disable views"
 msgstr "Dezaktywuj widoki"
 
 msgctxt "#31154"
-msgid "Show Artist Slideshow when playing music"
-msgstr "Uruchamiaj Artist Slideshow podczas odtwarzania muzyki"
+msgid "Show artist fanart when playing music"
+msgstr "Wyświetlaj fototapetę wykonawcy podczas odtwarzania muzyki"
 
 msgctxt "#31155"
 msgid "Widgets"
@@ -654,8 +658,8 @@ msgid "Submenu always visible"
 msgstr "Podmenu zawsze widoczne"
 
 msgctxt "#31158"
-msgid "Disable the Search icon "
-msgstr "Wyłącz ikonę wyszukiwania "
+msgid "Show the Search button"
+msgstr "Pokaż przycisk wyszukiwania"
 
 msgctxt "#31159"
 msgid "Event log"
@@ -672,6 +676,10 @@ msgstr "Wybierz pozycję kanału RSS. Góra ekranu, dół ekranu lub domyślna l
 msgctxt "#31162"
 msgid "Alternate"
 msgstr "Alternatywny"
+
+msgctxt "#31163"
+msgid "No rain expected in the next 24 hours"
+msgstr ""
 
 msgctxt "#31164"
 msgid "Enable live background for movie sets"
@@ -694,8 +702,8 @@ msgid "Enable to make the submenu permanently visible. Default is hidden until p
 msgstr "Włącz, aby podmenu było stale widoczne. Domyślnie jest ukryte do momentu naciśnięcia."
 
 msgctxt "#31169"
-msgid "This setting hides the Search icon on the home screen."
-msgstr "To ustawienie ukrywa ikonę wyszukiwania na ekranie głównym."
+msgid "This setting shows the Search button on the home screen."
+msgstr "To ustawienie pokazuje przycisk wyszukiwania na ekranie głównym."
 
 msgctxt "#31170"
 msgid "Enabling this setting will hide the alphanumeric label displaying the current position when scrolling through your library."
@@ -942,8 +950,8 @@ msgid "Hide menu labels"
 msgstr "Ukrywaj etykiety menu"
 
 msgctxt "#31264"
-msgid "Displays artist fanart provided by the Artist Slideshow addon as the background of the home menu."
-msgstr "Wyświetla fanart wykonawcy udostępniany przez dodatek Artist Slideshow jako tło menu głównego."
+msgid "Shows the playing artist's fanart as the home menu background."
+msgstr "Wyświetla fototapetę wykonawcy aktualnie odtwarzanego utworu jako tło menu głównego."
 
 msgctxt "#31265"
 msgid "This will reset the main menu to its defaults.[CR]This action cannot be undone."
@@ -1485,10 +1493,6 @@ msgctxt "#31437"
 msgid "Use paused label"
 msgstr "Użyj etykiety pauzy"
 
-msgctxt "#31438"
-msgid "Click to install Artist Slideshow"
-msgstr "Naciśnij, aby zainstalować dodatek Artist Slideshow"
-
 msgctxt "#31439"
 msgid "There are no default backgrounds in this skin, would you like to choose one now?[CR]You can still select one in Skin settings > General if you choose No."
 msgstr "Brak domyślnego tła w tej skórze, czy chcesz je teraz wybrać?[CR]Nadal możesz je wybrać w Ustawienia > [B]Ogólne[/B], jeśli wybierzesz Nie."
@@ -1628,10 +1632,6 @@ msgstr "krytyka"
 msgctxt "#31477"
 msgid "Trakt is used to synchronize your collection and personal ratings to your Trakt.tv account."
 msgstr "Dodatek Trakt służy do synchronizacji danych kolekcji i osobistych ocen z Twoim kontem Trakt.tv."
-
-msgctxt "#31478"
-msgid "Artist Slideshow is used to display artist fanart for both the home screen and during fullscreen music playback."
-msgstr "Artist Slideshow służy do wyświetlania fanartu wykonawcy zarówno na ekranie głównym, jak i podczas odtwarzania muzyki na pełnym ekranie."
 
 msgctxt "#31479"
 msgid "Preshow Experience can create sequences of trivia slides, show video bumpers, play trailers and more to bring the experience of a movie theater to your living room."
@@ -2536,6 +2536,38 @@ msgstr "Wybierz, gdzie ma zostać umieszczony przycisk Preshow Experience"
 msgctxt "#31994"
 msgid "Vertical Menu"
 msgstr "Menu pionowe"
+
+msgctxt "#31995"
+msgid "FAQ"
+msgstr "Najczęściej zadawane pytania"
+
+msgctxt "#31996"
+msgid "RT critics"
+msgstr "RT: krytycy"
+
+msgctxt "#31997"
+msgid "RT audience"
+msgstr "RT: widzowie"
+
+#~ msgctxt "#31059"
+#~ msgid "Artist Slideshow"
+#~ msgstr "Dodatek Artist Slideshow"
+
+#~ msgctxt "#31154"
+#~ msgid "Show Artist Slideshow when playing music"
+#~ msgstr "Uruchamiaj Artist Slideshow podczas odtwarzania muzyki"
+
+#~ msgctxt "#31264"
+#~ msgid "Displays artist fanart provided by the Artist Slideshow addon as the background of the home menu."
+#~ msgstr "Wyświetla fanart wykonawcy udostępniany przez dodatek Artist Slideshow jako tło menu głównego."
+
+#~ msgctxt "#31438"
+#~ msgid "Click to install Artist Slideshow"
+#~ msgstr "Naciśnij, aby zainstalować dodatek Artist Slideshow"
+
+#~ msgctxt "#31478"
+#~ msgid "Artist Slideshow is used to display artist fanart for both the home screen and during fullscreen music playback."
+#~ msgstr "Artist Slideshow służy do wyświetlania fanartu wykonawcy zarówno na ekranie głównym, jak i podczas odtwarzania muzyki na pełnym ekranie."
 
 #~ msgctxt "#31575"
 #~ msgid "Kodi random music video fanart"

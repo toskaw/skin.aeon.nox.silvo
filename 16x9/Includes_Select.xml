@@ -402,7 +402,7 @@
 				<ondown>60</ondown>
 				<onup>11</onup>
 				<scrolltime tween="quadratic" easing="out">400</scrolltime>
-				<viewtype label="536">icon</viewtype>
+				<viewtype label="$LOCALIZE[536]">icon</viewtype>
 				<orientation>horizontal</orientation>
 				<preloaditems>2</preloaditems>
 				<itemlayout height="325" width="480">
@@ -818,12 +818,12 @@
 		<item>
 			<label>$LOCALIZE[31458] $LOCALIZE[20338]</label>
 			<onclick>Dialog.Close(1129)</onclick>
-			<onclick>RunScript(script.skin.info.service,action=tmdb_search,dbtype=movie,doneaction=ActivateWindow(1102)|SetProperty(item_dbtype,movie,Home))</onclick>
+			<onclick>RunScript(script.skin.info.service,action=tmdb_search,dbtype=movie,open=info)</onclick>
 		</item>
 		<item>
 			<label>$LOCALIZE[31458] $LOCALIZE[20364]</label>
 			<onclick>Dialog.Close(1129)</onclick>
-			<onclick>RunScript(script.skin.info.service,action=tmdb_search,dbtype=tv,doneaction=ActivateWindow(1102)|SetProperty(item_dbtype,tvshow,Home))</onclick>
+			<onclick>RunScript(script.skin.info.service,action=tmdb_search,dbtype=tv,open=info)</onclick>
 		</item>
 	</include>
 	<include name="SelectActorName">
@@ -1215,11 +1215,9 @@
 			<onclick>Skin.SetString(Viz.Background,2)</onclick>
 		</item>
 		<item>
-			<label fallback="31059">$INFO[System.AddonTitle(script.artistslideshow)]</label>
-			<onclick condition="System.HasAddon(script.artistslideshow) + !System.AddonIsEnabled(script.artistslideshow)">EnableAddon(script.artistslideshow)</onclick>
-			<onclick condition="!System.HasAddon(script.artistslideshow)">InstallAddon(script.artistslideshow)</onclick>
-			<onclick condition="System.AddonIsEnabled(script.artistslideshow)">Dialog.Close(1129)</onclick>
-			<onclick condition="System.AddonIsEnabled(script.artistslideshow)">Skin.SetString(Viz.Background,3)</onclick>
+			<label>$LOCALIZE[31059]</label>
+			<onclick>Dialog.Close(1129)</onclick>
+			<onclick>Skin.SetString(Viz.Background,3)</onclick>
 		</item>
 		<item>
 			<label>$LOCALIZE[31002]</label>

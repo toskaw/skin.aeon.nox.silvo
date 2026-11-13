@@ -5,7 +5,7 @@
 	<controls>
 		<control type="image">
 			<include>FullscreenDimensions</include>
-			<texture>$VAR[LoginProfileBackgroundVar]</texture>
+			<texture background="true">$VAR[LoginProfileBackgroundVar]</texture>
 		</control>
 		<control type="image">
 			<include>FullscreenDimensions</include>
@@ -31,7 +31,7 @@
 				<onright>20</onright>
 				<onup>52</onup>
 				<ondown>52</ondown>
-				<viewtype label="535">list</viewtype>
+				<viewtype label="$LOCALIZE[535]">list</viewtype>
 				<pagecontrol>60</pagecontrol>
 				<scrolltime tween="quadratic" easing="out">200</scrolltime>
 				<itemlayout height="150" width="1035">
@@ -99,14 +99,10 @@
 					</control>
 				</focusedlayout>
 			</control>
-			<control type="image">
-				<left>1482</left>
-				<top>920</top>
-				<width>400</width>
-				<height>130</height>
-				<aspectratio align="right">keep</aspectratio>
-				<texture>aeon-nox-logo.png</texture>
-			</control>
+			<include content="AeonNoxLogo">
+				<param name="left">1450</param>
+				<param name="top">962</param>
+			</include>
 			<control type="button" id="20">
 				<description>Power push button</description>
 				<left>917</left>

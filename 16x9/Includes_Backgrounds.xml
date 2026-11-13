@@ -75,11 +75,10 @@
 				<animation effect="slide" end="0,-25" condition="Window.IsActive(settings)">Conditional</animation>
 				<left>55</left>
 				<top>924</top>
-				<control type="image">
-					<width>400</width>
-					<height>130</height>
-					<texture>aeon-nox-logo.png</texture>
-				</control>
+				<include content="AeonNoxLogo">
+					<param name="left">13</param>
+					<param name="top">24</param>
+				</include>
 				<control type="label">
 					<top>110</top>
 					<width>400</width>
@@ -181,13 +180,13 @@
 			<control type="multiimage">
 				<include>MultiImageTime</include>
 				<imagepath background="true">$VAR[HomeBackgroundVar]</imagepath>
-				<visible>![Player.HasAudio + Skin.HasSetting(Enable.ArtistSlideshowOnHome) + !String.IsEmpty(Window(Visualisation).Property(ArtistSlideshow.Image))]</visible>
+				<visible>![Player.HasAudio + Skin.HasSetting(Enable.ArtistFanartOnHome) + !String.IsEmpty(Window(Home).Property(SkinInfo.Player.Online.Music.Artist.FanArt))]</visible>
 			</control>
 			<control type="image">
 				<fadetime>2000</fadetime>
 				<aspectratio>keep</aspectratio>
-				<texture background="true">$INFO[Window(Visualisation).Property(ArtistSlideshow.Image)]</texture>
-				<visible>Player.HasAudio + Skin.HasSetting(Enable.ArtistSlideshowOnHome) + !String.IsEmpty(Window(Visualisation).Property(ArtistSlideshow.Image))</visible>
+				<texture background="true">$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.FanArt)]</texture>
+				<visible>Player.HasAudio + Skin.HasSetting(Enable.ArtistFanartOnHome) + !String.IsEmpty(Window(Home).Property(SkinInfo.Player.Online.Music.Artist.FanArt))</visible>
 			</control>
 		</control>
 	</include>

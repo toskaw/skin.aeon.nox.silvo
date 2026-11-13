@@ -262,8 +262,8 @@ msgid "PVR information"
 msgstr "Informations de l'enregistreur vidéo"
 
 msgctxt "#31059"
-msgid "Artist Slideshow"
-msgstr "Diaporama d'artistes"
+msgid "Artist fanart"
+msgstr ""
 
 msgctxt "#31060"
 msgid "Pointer size"
@@ -629,6 +629,10 @@ msgctxt "#31150"
 msgid "IMDb logo"
 msgstr "Logo IMDb"
 
+msgctxt "#31151"
+msgid "Skin backgrounds"
+msgstr ""
+
 msgctxt "#31152"
 msgid "Poster"
 msgstr "Affiche"
@@ -638,8 +642,8 @@ msgid "Disable views"
 msgstr "Désactiver les vues"
 
 msgctxt "#31154"
-msgid "Show Artist Slideshow when playing music"
-msgstr "Afficher le diaporama de l'artiste durant la musique"
+msgid "Show artist fanart when playing music"
+msgstr ""
 
 msgctxt "#31155"
 msgid "Widgets"
@@ -654,8 +658,8 @@ msgid "Submenu always visible"
 msgstr "Sous-menu toujours visible"
 
 msgctxt "#31158"
-msgid "Disable the Search icon "
-msgstr "Désactiver l'icône de recherche "
+msgid "Show the Search button"
+msgstr "Afficher le bouton de recherche"
 
 msgctxt "#31159"
 msgid "Event log"
@@ -672,6 +676,10 @@ msgstr "Choix de l'emplacement du fil RSS. Haut ou bas de l'écran, ou par défa
 msgctxt "#31162"
 msgid "Alternate"
 msgstr "Autre"
+
+msgctxt "#31163"
+msgid "No rain expected in the next 24 hours"
+msgstr ""
 
 msgctxt "#31164"
 msgid "Enable live background for movie sets"
@@ -694,8 +702,8 @@ msgid "Enable to make the submenu permanently visible. Default is hidden until p
 msgstr "Rends les sous-menus toujours visible. Par défaut, cachés jusqu'à pression de la touche \"bas\"."
 
 msgctxt "#31169"
-msgid "This setting hides the Search icon on the home screen."
-msgstr "Ce paramètre masque l'icone Rechercher de l'écran d'accueil."
+msgid "This setting shows the Search button on the home screen."
+msgstr "Ce paramètre affiche le bouton Rechercher sur l'écran d'accueil."
 
 msgctxt "#31170"
 msgid "Enabling this setting will hide the alphanumeric label displaying the current position when scrolling through your library."
@@ -942,8 +950,8 @@ msgid "Hide menu labels"
 msgstr "Cache les libellés de menu"
 
 msgctxt "#31264"
-msgid "Displays artist fanart provided by the Artist Slideshow addon as the background of the home menu."
-msgstr "Affiche le fanart de l'artiste fourni par l'extention Artist Slideshow comme arrière-plan dans l'accueil."
+msgid "Shows the playing artist's fanart as the home menu background."
+msgstr ""
 
 msgctxt "#31265"
 msgid "This will reset the main menu to its defaults.[CR]This action cannot be undone."
@@ -1485,10 +1493,6 @@ msgctxt "#31437"
 msgid "Use paused label"
 msgstr "Utiliser le texte Pause"
 
-msgctxt "#31438"
-msgid "Click to install Artist Slideshow"
-msgstr "Cliquer pour installer Artist Slideshow"
-
 msgctxt "#31439"
 msgid "There are no default backgrounds in this skin, would you like to choose one now?[CR]You can still select one in Skin settings > General if you choose No."
 msgstr "Il n'y a pas d'arrière-plan par défaut dans cet habillage, souhaitez-vous en choisir un maintenant ?[CR]Cependant, vous pourrez toujours en sélectionner un dans Paramètres d'habillage > Général, si vous choisissez Non."
@@ -1628,10 +1632,6 @@ msgstr "critiques"
 msgctxt "#31477"
 msgid "Trakt is used to synchronize your collection and personal ratings to your Trakt.tv account."
 msgstr "Trakt est utilisé pour synchroniser votre collection et vos notes personnelles avec votre compte Trakt.tv."
-
-msgctxt "#31478"
-msgid "Artist Slideshow is used to display artist fanart for both the home screen and during fullscreen music playback."
-msgstr "Artist Slideshow affiche des fanarts sur l'écran d'accueil durant la lecture de musique en pleine écran."
 
 msgctxt "#31479"
 msgid "Preshow Experience can create sequences of trivia slides, show video bumpers, play trailers and more to bring the experience of a movie theater to your living room."
@@ -2532,6 +2532,38 @@ msgstr "Choisir où le bouton Preshow Experience doit être placé"
 msgctxt "#31994"
 msgid "Vertical Menu"
 msgstr "Menu vertical"
+
+msgctxt "#31995"
+msgid "FAQ"
+msgstr ""
+
+msgctxt "#31996"
+msgid "RT critics"
+msgstr ""
+
+msgctxt "#31997"
+msgid "RT audience"
+msgstr ""
+
+#~ msgctxt "#31059"
+#~ msgid "Artist Slideshow"
+#~ msgstr "Diaporama d'artistes"
+
+#~ msgctxt "#31154"
+#~ msgid "Show Artist Slideshow when playing music"
+#~ msgstr "Afficher le diaporama de l'artiste durant la musique"
+
+#~ msgctxt "#31264"
+#~ msgid "Displays artist fanart provided by the Artist Slideshow addon as the background of the home menu."
+#~ msgstr "Affiche le fanart de l'artiste fourni par l'extention Artist Slideshow comme arrière-plan dans l'accueil."
+
+#~ msgctxt "#31438"
+#~ msgid "Click to install Artist Slideshow"
+#~ msgstr "Cliquer pour installer Artist Slideshow"
+
+#~ msgctxt "#31478"
+#~ msgid "Artist Slideshow is used to display artist fanart for both the home screen and during fullscreen music playback."
+#~ msgstr "Artist Slideshow affiche des fanarts sur l'écran d'accueil durant la lecture de musique en pleine écran."
 
 #~ msgctxt "#31575"
 #~ msgid "Kodi random music video fanart"

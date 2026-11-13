@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: KODI Skins\n"
-"Report-Msgid-Bugs-To: translations@kodi.tv\n"
+"Report-Msgid-Bugs-To: http://trac.kodi.tv/\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "PO-Revision-Date: 2026-09-08 22:07+0000\n"
 "Last-Translator: wabisabi926 <wabisabi926@foxmail.com>\n"
@@ -262,8 +262,8 @@ msgid "PVR information"
 msgstr "PVR 信息"
 
 msgctxt "#31059"
-msgid "Artist Slideshow"
-msgstr "艺术家幻灯片"
+msgid "Artist fanart"
+msgstr ""
 
 msgctxt "#31060"
 msgid "Pointer size"
@@ -629,6 +629,10 @@ msgctxt "#31150"
 msgid "IMDb logo"
 msgstr "IMDB 徽标"
 
+msgctxt "#31151"
+msgid "Skin backgrounds"
+msgstr ""
+
 msgctxt "#31152"
 msgid "Poster"
 msgstr "海报"
@@ -638,8 +642,8 @@ msgid "Disable views"
 msgstr "禁用视图"
 
 msgctxt "#31154"
-msgid "Show Artist Slideshow when playing music"
-msgstr "播放音乐时显示艺术家幻灯片"
+msgid "Show artist fanart when playing music"
+msgstr ""
 
 msgctxt "#31155"
 msgid "Widgets"
@@ -654,8 +658,8 @@ msgid "Submenu always visible"
 msgstr "子菜单始终可见"
 
 msgctxt "#31158"
-msgid "Disable the Search icon "
-msgstr "禁用搜索图标 "
+msgid "Show the Search button"
+msgstr "显示搜索按钮"
 
 msgctxt "#31159"
 msgid "Event log"
@@ -672,6 +676,10 @@ msgstr "选择 RSS 订阅的位置。屏幕顶部、屏幕底部或主菜单正�
 msgctxt "#31162"
 msgid "Alternate"
 msgstr "备选"
+
+msgctxt "#31163"
+msgid "No rain expected in the next 24 hours"
+msgstr ""
 
 msgctxt "#31164"
 msgid "Enable live background for movie sets"
@@ -694,8 +702,8 @@ msgid "Enable to make the submenu permanently visible. Default is hidden until p
 msgstr "启用子菜单将始终显示。默认为隐藏，直到按”下键“。"
 
 msgctxt "#31169"
-msgid "This setting hides the Search icon on the home screen."
-msgstr "此设置隐藏主屏幕上的搜索图标。"
+msgid "This setting shows the Search button on the home screen."
+msgstr "此设置在主屏幕上显示搜索按钮。"
 
 msgctxt "#31170"
 msgid "Enabling this setting will hide the alphanumeric label displaying the current position when scrolling through your library."
@@ -942,8 +950,8 @@ msgid "Hide menu labels"
 msgstr "隐藏菜单标签"
 
 msgctxt "#31264"
-msgid "Displays artist fanart provided by the Artist Slideshow addon as the background of the home menu."
-msgstr "以艺术家幻灯片插件提供的艺术家背景图作为主菜单的背景。"
+msgid "Shows the playing artist's fanart as the home menu background."
+msgstr ""
 
 msgctxt "#31265"
 msgid "This will reset the main menu to its defaults.[CR]This action cannot be undone."
@@ -1485,10 +1493,6 @@ msgctxt "#31437"
 msgid "Use paused label"
 msgstr "使用暂停标签"
 
-msgctxt "#31438"
-msgid "Click to install Artist Slideshow"
-msgstr "单击以安装艺术家幻灯片"
-
 msgctxt "#31439"
 msgid "There are no default backgrounds in this skin, would you like to choose one now?[CR]You can still select one in Skin settings > General if you choose No."
 msgstr "此皮肤中没有默认背景，您想现在选择一个吗？如果选择“否”，您仍然可以在“皮肤设置”>“常规”中选择一个。"
@@ -1628,10 +1632,6 @@ msgstr "评论员"
 msgctxt "#31477"
 msgid "Trakt is used to synchronize your collection and personal ratings to your Trakt.tv account."
 msgstr "Trakt 用于将您的收藏和个人评分同步到您的 Trakt.tv 帐户。"
-
-msgctxt "#31478"
-msgid "Artist Slideshow is used to display artist fanart for both the home screen and during fullscreen music playback."
-msgstr "歌手幻灯片插件用于在主界面及音乐全屏播放时显示歌手背景图。"
 
 msgctxt "#31479"
 msgid "Preshow Experience can create sequences of trivia slides, show video bumpers, play trailers and more to bring the experience of a movie theater to your living room."
@@ -2538,6 +2538,38 @@ msgstr "选择 \"预览体验 \"按钮的位置"
 msgctxt "#31994"
 msgid "Vertical Menu"
 msgstr "垂直菜单"
+
+msgctxt "#31995"
+msgid "FAQ"
+msgstr ""
+
+msgctxt "#31996"
+msgid "RT critics"
+msgstr ""
+
+msgctxt "#31997"
+msgid "RT audience"
+msgstr ""
+
+#~ msgctxt "#31059"
+#~ msgid "Artist Slideshow"
+#~ msgstr "艺术家幻灯片"
+
+#~ msgctxt "#31154"
+#~ msgid "Show Artist Slideshow when playing music"
+#~ msgstr "播放音乐时显示艺术家幻灯片"
+
+#~ msgctxt "#31264"
+#~ msgid "Displays artist fanart provided by the Artist Slideshow addon as the background of the home menu."
+#~ msgstr "以艺术家幻灯片插件提供的艺术家背景图作为主菜单的背景。"
+
+#~ msgctxt "#31438"
+#~ msgid "Click to install Artist Slideshow"
+#~ msgstr "单击以安装艺术家幻灯片"
+
+#~ msgctxt "#31478"
+#~ msgid "Artist Slideshow is used to display artist fanart for both the home screen and during fullscreen music playback."
+#~ msgstr "歌手幻灯片插件用于在主界面及音乐全屏播放时显示歌手背景图。"
 
 #~ msgctxt "#31575"
 #~ msgid "Kodi random music video fanart"

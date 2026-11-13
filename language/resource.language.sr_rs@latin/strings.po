@@ -262,7 +262,7 @@ msgid "PVR information"
 msgstr "PVR podaci"
 
 msgctxt "#31059"
-msgid "Artist Slideshow"
+msgid "Artist fanart"
 msgstr ""
 
 msgctxt "#31060"
@@ -629,6 +629,10 @@ msgctxt "#31150"
 msgid "IMDb logo"
 msgstr ""
 
+msgctxt "#31151"
+msgid "Skin backgrounds"
+msgstr ""
+
 msgctxt "#31152"
 msgid "Poster"
 msgstr "Poster"
@@ -638,7 +642,7 @@ msgid "Disable views"
 msgstr ""
 
 msgctxt "#31154"
-msgid "Show Artist Slideshow when playing music"
+msgid "Show artist fanart when playing music"
 msgstr ""
 
 msgctxt "#31155"
@@ -654,7 +658,7 @@ msgid "Submenu always visible"
 msgstr ""
 
 msgctxt "#31158"
-msgid "Disable the Search icon "
+msgid "Show the Search button"
 msgstr ""
 
 msgctxt "#31159"
@@ -671,6 +675,10 @@ msgstr ""
 
 msgctxt "#31162"
 msgid "Alternate"
+msgstr ""
+
+msgctxt "#31163"
+msgid "No rain expected in the next 24 hours"
 msgstr ""
 
 msgctxt "#31164"
@@ -694,7 +702,7 @@ msgid "Enable to make the submenu permanently visible. Default is hidden until p
 msgstr ""
 
 msgctxt "#31169"
-msgid "This setting hides the Search icon on the home screen."
+msgid "This setting shows the Search button on the home screen."
 msgstr ""
 
 msgctxt "#31170"
@@ -942,7 +950,7 @@ msgid "Hide menu labels"
 msgstr ""
 
 msgctxt "#31264"
-msgid "Displays artist fanart provided by the Artist Slideshow addon as the background of the home menu."
+msgid "Shows the playing artist's fanart as the home menu background."
 msgstr ""
 
 msgctxt "#31265"
@@ -1485,10 +1493,6 @@ msgctxt "#31437"
 msgid "Use paused label"
 msgstr ""
 
-msgctxt "#31438"
-msgid "Click to install Artist Slideshow"
-msgstr ""
-
 msgctxt "#31439"
 msgid "There are no default backgrounds in this skin, would you like to choose one now?[CR]You can still select one in Skin settings > General if you choose No."
 msgstr ""
@@ -1627,10 +1631,6 @@ msgstr ""
 
 msgctxt "#31477"
 msgid "Trakt is used to synchronize your collection and personal ratings to your Trakt.tv account."
-msgstr ""
-
-msgctxt "#31478"
-msgid "Artist Slideshow is used to display artist fanart for both the home screen and during fullscreen music playback."
 msgstr ""
 
 msgctxt "#31479"
@@ -2537,6 +2537,18 @@ msgstr ""
 
 msgctxt "#31994"
 msgid "Vertical Menu"
+msgstr ""
+
+msgctxt "#31995"
+msgid "FAQ"
+msgstr ""
+
+msgctxt "#31996"
+msgid "RT critics"
+msgstr ""
+
+msgctxt "#31997"
+msgid "RT audience"
 msgstr ""
 
 #~ msgctxt "#31904"
