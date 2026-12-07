@@ -223,7 +223,7 @@
 		<value condition="!Window.IsActive(settings) + !String.IsEqual(System.CurrentWindow,Container.FolderName)">$INFO[System.CurrentWindow]</value>
 	</variable>
 	<variable name="BreadcrumbsVar">
-		<value condition="Window.IsActive(weather)">$INFO[Weather.Location]</value>
+		<value condition="Window.IsActive(weather)">$INFO[Window(weather).Property(Location)]</value>
 		<value condition="Window.IsActive(service-LibreELEC-Settings-mainWindow.xml)">$ADDON[service.libreelec.settings 600]</value>
 		<value condition="Window.IsActive(service-CoreELEC-Settings-mainWindow.xml)">$ADDON[service.coreeelec.settings 600]</value>
 		<value condition="Window.IsActive(videos) + Container.Filtered">$VAR[BreadcrumbsFillerVar]$INFO[Container.FolderName,[COLOR grey2],: $LOCALIZE[587][/COLOR]]</value>
@@ -247,7 +247,7 @@
 		<value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),pvr_stats) + PVR.IsRecording">$LOCALIZE[19158] $INFO[PVR.NowRecordingDateTime,[COLOR=white]] • [/COLOR][COLOR=FF48D1CC]$INFO[PVR.NowRecordingTitle][/COLOR][COLOR=white]$INFO[PVR.NowRecordingChannel, (,)][/COLOR]</value>
 		<value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),pvr_stats) + PVR.HasNonRecordingTimer">$LOCALIZE[19157] $INFO[PVR.NextRecordingDateTime,[COLOR=white]] • [/COLOR]$INFO[PVR.NextRecordingTitle,[COLOR=white],[/COLOR]]$INFO[PVR.NextRecordingChannel,[COLOR=white] - ,[/COLOR]]</value>
 		<value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),pvr_stats)">$INFO[Pvr.BackendChannels,[COLOR grey]$LOCALIZE[19019]:[/COLOR] ]$INFO[Pvr.BackendRecordings,[COLOR grey] • $LOCALIZE[19163]:[/COLOR] ]</value>
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),weather)">$INFO[Weather.Location,[COLOR grey],:[/COLOR] ]$INFO[Weather.Conditions]</value>
+		<value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),weather)">$INFO[Window(weather).Property(Location),[COLOR grey],:[/COLOR] ]$INFO[Weather.Conditions]</value>
 		<value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),system_info)">$INFO[System.memory(used.percent),[COLOR grey]$LOCALIZE[31309]: [/COLOR]]$INFO[System.CPUUsage,[COLOR grey] • $LOCALIZE[13271] [/COLOR]]</value>
 		<value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),path_stats_movies)">$INFO[Window(Home).Property(SkinInfo.PathStats.Count),[COLOR grey]$LOCALIZE[20342]:[/COLOR] ]$INFO[Window(Home).Property(SkinInfo.PathStats.Watched),[COLOR grey] • $LOCALIZE[16102]:[/COLOR] ]$INFO[Window(Home).Property(SkinInfo.PathStats.Unwatched),[COLOR grey] • $LOCALIZE[16101]:[/COLOR] ]$INFO[Window(Home).Property(SkinInfo.PathStats.InProgress),[COLOR grey] • $LOCALIZE[575]:[/COLOR] ]</value>
 		<value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),path_stats_tvshows)">$INFO[Window(Home).Property(SkinInfo.PathStats.Count),[COLOR grey]$LOCALIZE[20343]:[/COLOR] ]$INFO[Window(Home).Property(SkinInfo.PathStats.Watched),[COLOR grey] • $LOCALIZE[16102]:[/COLOR] ]$INFO[Window(Home).Property(SkinInfo.PathStats.Unwatched),[COLOR grey] • $LOCALIZE[16101]:[/COLOR] ]$INFO[Window(Home).Property(SkinInfo.PathStats.InProgress),[COLOR grey] • $LOCALIZE[575]:[/COLOR] ]</value>
@@ -445,6 +445,7 @@
 		<value>$INFO[ListItem.Label]</value>
 	</variable>
 	<variable name="SeekLabelVar">
+		<value condition="Player.WaitingForAudio">$LOCALIZE[31171]</value>
 		<value condition="Player.IsTempo">[COLOR $VAR[ThemeLabelColor]]$LOCALIZE[224]:[/COLOR]$INFO[Player.Playspeed, ]</value>
 		<value condition="!String.IsEmpty(Player.SeekStepSize)">[COLOR $VAR[ThemeLabelColor]]$LOCALIZE[31046][/COLOR]$INFO[Player.SeekStepSize, ]</value>
 		<value condition="Player.Caching + Integer.IsGreater(Player.CacheLevel,5)">$INFO[Player.CacheLevel,$LOCALIZE[15107] ,%]</value>
@@ -517,14 +518,14 @@
 		<value condition="Control.HasFocus(30008)">$LOCALIZE[31461]</value>
 		<value condition="Control.HasFocus(30009)">$LOCALIZE[31462]</value>
 		<!-- General -->
-		<value condition="Control.HasFocus(40000)">$LOCALIZE[31467]</value>
-		<value condition="Control.HasFocus(40001)">$LOCALIZE[31372]</value>
-		<value condition="Control.HasFocus(40002)">$LOCALIZE[31572]</value>
-		<value condition="Control.HasFocus(40003)">$LOCALIZE[31917]</value>
-		<value condition="Control.HasFocus(40004)">$LOCALIZE[31918]</value>
-		<value condition="Control.HasFocus(40005)">$LOCALIZE[31919]</value>
-		<value condition="Control.HasFocus(40006)">$LOCALIZE[31170]</value>
-		<value condition="Control.HasFocus(40007)">$LOCALIZE[31199]</value>
+		<value condition="Control.HasFocus(40000)">$LOCALIZE[31199]</value>
+		<value condition="Control.HasFocus(40001)">$LOCALIZE[31467]</value>
+		<value condition="Control.HasFocus(40002)">$LOCALIZE[31372]</value>
+		<value condition="Control.HasFocus(40003)">$LOCALIZE[31572]</value>
+		<value condition="Control.HasFocus(40004)">$LOCALIZE[31917]</value>
+		<value condition="Control.HasFocus(40005)">$LOCALIZE[31918]</value>
+		<value condition="Control.HasFocus(40006)">$LOCALIZE[31919]</value>
+		<value condition="Control.HasFocus(40007)">$LOCALIZE[31170]</value>
 		<value condition="Control.HasFocus(40008)">$LOCALIZE[31500]</value>
 		<!-- Advanced -->
 		<value condition="Control.HasFocus(50000)">$LOCALIZE[31034]</value>
@@ -674,6 +675,12 @@
 		<value condition="ListItem.IsStereoscopic + Skin.HasSetting(coloredflags)">overlays/list/colored/3d.png</value>
 		<value condition="Skin.HasSetting(coloredflags)">$INFO[ListItem.VideoResolution,overlays/list/colored/,.png]</value>
 		<value>$INFO[ListItem.VideoResolution,overlays/list/,.png]</value>
+	</variable>
+	<variable name="VideoAspectVar">
+		<value condition="Window.IsActive(fullscreenvideo) + !String.IsEmpty(VideoPlayer.ContentAspect)">$INFO[VideoPlayer.ContentAspect]</value>
+		<value condition="Window.IsActive(fullscreenvideo)">$INFO[VideoPlayer.VideoAspect]</value>
+		<value condition="!String.IsEmpty(ListItem.ContentAspect)">$INFO[ListItem.ContentAspect]</value>
+		<value>$INFO[ListItem.VideoAspect]</value>
 	</variable>
 	<variable name="VizArtistInfoVar">
 		<value condition="Skin.HasSetting(Enable.VizInfo)">$LOCALIZE[31106]</value>

@@ -20,7 +20,7 @@
 					<itemlayout height="81" width="630" condition="!String.IsEqual(Window.Property(menuname),buttonmenu)">
 						<control type="group">
 							<visible>!String.IsEqual(Window(Home).Property(skinshortcuts-dialog),widget1) + !String.IsEqual(Window(Home).Property(skinshortcuts-dialog),widget2)</visible>
-							<include>SettingsFadeAnimation</include>
+							<animation effect="fade" time="250">Visible</animation>
 							<control type="label">
 								<width>630</width>
 								<height>81</height>
@@ -63,8 +63,7 @@
 						<control type="image">
 							<width>355</width>
 							<height>81</height>
-							<texture colordiffuse="$VAR[HighlightBarColor]" border="4">colors/white50.png</texture>
-							<animation effect="fade" start="100" end="40" time="300" tween="sine" easing="inout" condition="true">Conditional</animation>
+							<texture colordiffuse="$VAR[HighlightBarColor]" border="4">colors/white25.png</texture>
 							<visible>!String.IsEmpty(Window(Home).Property(skinshortcuts-dialog))</visible>
 						</control>
 						<control type="label">
@@ -345,6 +344,13 @@
 						<label>$ADDON[script.skinshortcuts 32044]</label>
 						<label2>$VAR[WidgetLabelVar]</label2>
 					</control>
+					<control type="button" id="1005">
+						<description>Set custom widget label</description>
+						<include>SettingsButtonCommonValues</include>
+						<label>$ADDON[script.skinshortcuts 32025]</label>
+						<label2>$VAR[CustomWidgetLabelVar]</label2>
+						<visible>!String.IsEqual(Window(Home).Property(skinshortcuts-suffix),.2) + String.IsEqual(Container(212).ListItem.Property(widgetType),custom) | String.IsEqual(Window(Home).Property(skinshortcuts-suffix),.2) + String.IsEqual(Container(212).ListItem.Property(widgetType.2),custom)</visible>
+					</control>
 					<control type="button" id="1001">
 						<description>Change widget style</description>
 						<include>SettingsButtonCommonValues</include>
@@ -419,7 +425,7 @@
 					<control type="group" id="6002">
 						<width>1401</width>
 						<height>81</height>
-						<visible>!String.IsEqual(Window(Home).Property(skinshortcuts-suffix),.2) + !String.IsEmpty(Container(212).ListItem.Property(widgetPath)) + !String.IsEmpty(Container(212).ListItem.Property(widgetStyle)) | String.IsEqual(Window(Home).Property(skinshortcuts-suffix),.2) + !String.IsEmpty(Container(212).ListItem.Property(widgetPath.2)) + !String.IsEmpty(Container(212).ListItem.Property(widgetStyle.2))</visible>
+						<visible>!String.IsEqual(Window(Home).Property(skinshortcuts-suffix),.2) + !String.IsEmpty(Container(212).ListItem.Property(widgetPath)) + !String.IsEmpty(Container(212).ListItem.Property(widgetStyle)) + !String.IsEqual(Container(212).ListItem.Property(widgetType),custom) | String.IsEqual(Window(Home).Property(skinshortcuts-suffix),.2) + !String.IsEmpty(Container(212).ListItem.Property(widgetPath.2)) + !String.IsEmpty(Container(212).ListItem.Property(widgetStyle.2)) + !String.IsEqual(Container(212).ListItem.Property(widgetType.2),custom)</visible>
 						<control type="button" id="1017">
 							<description>Change widget limit</description>
 							<width>467</width>
@@ -462,6 +468,7 @@
 				<include>SettingsTextboxValues</include>
 				<label>$VAR[SkinShortcutsDescriptionVar]</label>
 				<autoscroll time="3000" delay="4000" repeat="5000">true</autoscroll>
+				<visible>String.IsEmpty(Window.Property(additionalDialog)) | !String.Contains(Window(Home).Property(skinshortcuts-dialog),custom-widget)</visible>
 				<animation effect="slide" end="-278" condition="ControlGroup(90000).HasFocus">Conditional</animation>
 			</control>
 		</control>

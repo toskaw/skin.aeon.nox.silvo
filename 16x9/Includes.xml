@@ -429,6 +429,7 @@
 						<label>$INFO[ListItem.Label]</label>
 					</control>
 				</focusedlayout>
+				<!-- kdk-ignore: xml validation; typed text, the skin cannot encode it -->
 				<content>plugin://plugin.program.autocompletion?info=autocomplete&amp;&amp;id=$INFO[Control.GetLabel(312).Index(1)]&amp;&amp;limit=8</content>
 			</control>
 		</control>
@@ -463,10 +464,7 @@
 		<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 	</include>
 	<include name="ScrollbarValues">
-		<param name="left" />
-		<param name="top" />
 		<param name="width" default="14" />
-		<param name="height" />
 		<param name="style" default="ScrollbarSolid" />
 		<param name="showonepage" default="false" />
 		<definition>
@@ -479,8 +477,6 @@
 		</definition>
 	</include>
 	<include name="BottomScrollbar">
-		<param name="id" />
-		<param name="view" />
 		<param name="left" default="0" />
 		<param name="width" default="100%" />
 		<definition>
@@ -618,9 +614,9 @@
 		</control>
 	</include>
 	<include name="BusySpinner">
-		<param name="left">912</param>
-		<param name="top">492</param>
-		<param name="size">96</param>
+		<param name="left" default="912" />
+		<param name="top" default="492" />
+		<param name="size" default="96" />
 		<definition>
 			<control type="group" id="99999">
 				<visible>$PARAM[visible]</visible>
