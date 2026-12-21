@@ -223,8 +223,7 @@
 		<value condition="String.Contains(Container.ListItem.Filename,webdl) | String.Contains(Container.ListItem.Filename,web-dl) | String.Contains(Container.ListItem.Filename,webtv) | String.Contains(Container.ListItem.Filename,web-tv)">webdl.png</value>
 		<value condition="!String.IsEmpty(Container.ListItem.VideoResolution)">$INFO[Container.ListItem.VideoResolution]p.png</value>
 		<value condition="!String.IsEmpty(Container.ListItem.Property(VideoResolution))">$INFO[Container.ListItem.Property(VideoResolution)]p.png</value>
-		<value condition="String.IsEmpty(Container.ListItem.Property(VideoResolution)) + String.IsEmpty(Container.ListItem.TVShowTitle) + [!String.IsEmpty(Container.ListItem.Trailer) | String.Contains(Container.ListItem.FolderPath,extendedinfo)]">trailers.png</value>
-		<value />
+		<value>plain.png</value>
 	</variable>
 	<!-- Widget Artwork -->
 	<variable name="HomeWidgetPosterVar">
@@ -261,7 +260,6 @@
 		<value>$INFO[ListItem.Art(fanart)]</value>
 	</variable>
 	<variable name="HomeWidgetFakeDiscArtVar">
-		<value condition="String.IsEqual(Container(9000).ListItem.Property(WidgetType),tvshows)">discart/tvseries.png</value>
 		<value condition="Container.ListItem.IsCollection">discart/set.png</value>
 		<value condition="Container.ListItem.IsStereoscopic">discart/3D.png</value>
 		<value condition="String.Contains(Container.ListItem.Filename,hddvd)">discart/hddvd.png</value>
@@ -269,7 +267,6 @@
 		<value condition="String.Contains(Container.ListItem.Filename,webdl) | String.Contains(Container.ListItem.Filename,web-dl) | String.Contains(Container.ListItem.Filename,webtv) | String.Contains(Container.ListItem.Filename,web-tv)">discart/webdl.png</value>
 		<value condition="!String.IsEmpty(Container.ListItem.VideoResolution)">discart/$INFO[Container.ListItem.VideoResolution]p.png</value>
 		<value condition="!String.IsEmpty(Container.ListItem.Property(VideoResolution))">discart/$INFO[Container.ListItem.Property(VideoResolution)]p.png</value>
-		<value condition="String.IsEmpty(Container.ListItem.Property(VideoResolution)) + String.IsEmpty(Container.ListItem.TVShowTitle) + [!String.IsEmpty(Container.ListItem.Trailer) | String.Contains(Container.ListItem.FolderPath,extendedinfo)]">discart/trailers.png</value>
 		<value />
 	</variable>
 	<variable name="HomeWidgetCharacterArtVar">
@@ -302,18 +299,23 @@
 	</variable>
 	<!-- Widget Info -->
 	<variable name="HomeWidgetInfoCaseVar">
-		<value condition="String.IsEqual(Skin.String(Widget.CaseInfo),Glass) + String.IsEmpty(Container.ListItem.Property(Label3)) + String.IsEmpty(Container.ListItem.ChannelName) + String.IsEmpty(Container.ListItem.Artist) + String.IsEmpty(Container.ListItem.AlbumArtist) + String.IsEmpty(Container.ListItem.AddonName)">homewidgets/cases/glass/portrait.png</value>
-		<value condition="String.IsEqual(Skin.String(Widget.CaseInfo),Glass)">homewidgets/cases/glass/square.png</value>
-		<value condition="String.IsEqual(Skin.String(Widget.CaseInfo),Case) + String.IsEmpty(Container.ListItem.Property(Label3)) + String.IsEmpty(Container.ListItem.ChannelName) + String.IsEmpty(Container.ListItem.Artist) + String.IsEmpty(Container.ListItem.AlbumArtist) + String.IsEmpty(Container.ListItem.AddonName)">homewidgets/cases/default/infoposter/$VAR[HomeWidgetCaseVar]</value>
-		<value condition="String.IsEqual(Skin.String(Widget.CaseInfo),Case)">homewidgets/cases/default/square/cd.png</value>
-		<value condition="String.IsEqual(Skin.String(Widget.CaseInfo),Clear Case) + String.IsEmpty(Container.ListItem.Property(Label3)) + String.IsEmpty(Container.ListItem.ChannelName) + String.IsEmpty(Container.ListItem.Artist) + String.IsEmpty(Container.ListItem.AlbumArtist) + String.IsEmpty(Container.ListItem.AddonName)">homewidgets/cases/clearcase/poster/$VAR[HomeWidgetCaseVar]</value>
-		<value condition="String.IsEqual(Skin.String(Widget.CaseInfo),Clear Case)">homewidgets/cases/clearcase/square/cd.png</value>
-		<value condition="String.IsEqual(Skin.String(Widget.CaseInfo),Match widget panel) + String.IsEqual(Container(9000).ListItem.Property(widgetCase),Glass) + String.IsEmpty(Container.ListItem.Property(Label3)) + String.IsEmpty(Container.ListItem.ChannelName) + String.IsEmpty(Container.ListItem.Artist) + String.IsEmpty(Container.ListItem.AlbumArtist) + String.IsEmpty(Container.ListItem.AddonName)">homewidgets/cases/glass/portrait.png</value>
-		<value condition="String.IsEqual(Skin.String(Widget.CaseInfo),Match widget panel) + String.IsEqual(Container(9000).ListItem.Property(widgetCase),Glass)">homewidgets/cases/glass/square.png</value>
-		<value condition="String.IsEqual(Skin.String(Widget.CaseInfo),Match widget panel) + String.IsEqual(Container(9000).ListItem.Property(widgetCase),Case) + String.IsEmpty(Container.ListItem.Property(Label3)) + String.IsEmpty(Container.ListItem.ChannelName) + String.IsEmpty(Container.ListItem.Artist) + String.IsEmpty(Container.ListItem.AlbumArtist) + String.IsEmpty(Container.ListItem.AddonName)">homewidgets/cases/default/infoposter/$VAR[HomeWidgetCaseVar]</value>
-		<value condition="String.IsEqual(Skin.String(Widget.CaseInfo),Match widget panel) + String.IsEqual(Container(9000).ListItem.Property(widgetCase),Case)">homewidgets/cases/default/square/cd.png</value>
-		<value condition="String.IsEqual(Skin.String(Widget.CaseInfo),Match widget panel) + String.IsEqual(Container(9000).ListItem.Property(widgetCase),Clear Case) + String.IsEmpty(Container.ListItem.Property(Label3)) + String.IsEmpty(Container.ListItem.ChannelName) + String.IsEmpty(Container.ListItem.Artist) + String.IsEmpty(Container.ListItem.AlbumArtist) + String.IsEmpty(Container.ListItem.AddonName)">homewidgets/cases/clearcase/poster/$VAR[HomeWidgetCaseVar]</value>
-		<value condition="String.IsEqual(Skin.String(Widget.CaseInfo),Match widget panel) + String.IsEqual(Container(9000).ListItem.Property(widgetCase),Clear Case)">homewidgets/cases/clearcase/square/cd.png</value>
+		<value condition="$EXP[WidgetInfoCaseGlass] + $EXP[WidgetInfoPosterItem]">homewidgets/cases/glass/portrait.png</value>
+		<value condition="$EXP[WidgetInfoCaseGlass]">homewidgets/cases/glass/square.png</value>
+		<value condition="$EXP[WidgetInfoCaseCase] + $EXP[WidgetInfoPosterItem]">homewidgets/cases/default/infoposter/$VAR[HomeWidgetCaseVar]</value>
+		<value condition="$EXP[WidgetInfoCaseCase]">homewidgets/cases/default/square/cd.png</value>
+		<value condition="$EXP[WidgetInfoCaseClear] + $EXP[WidgetInfoPosterItem]">homewidgets/cases/clearcase/poster/$VAR[HomeWidgetCaseVar]</value>
+		<value condition="$EXP[WidgetInfoCaseClear]">homewidgets/cases/clearcase/square/cd.png</value>
+		<value />
+	</variable>
+	<variable name="HomeWidgetInfoWideVar">
+		<value condition="!String.IsEmpty(Container.ListItem.Art(thumb))">$INFO[Container.ListItem.Art(thumb)]</value>
+		<value condition="!String.IsEmpty(Container.ListItem.Icon)">$INFO[Container.ListItem.Icon]</value>
+		<value>$INFO[Container.ListItem.Art(fanart)]</value>
+	</variable>
+	<variable name="HomeWidgetInfoWideCaseVar">
+		<value condition="$EXP[WidgetInfoCaseGlass]">homewidgets/cases/glass/landscape.png</value>
+		<value condition="$EXP[WidgetInfoCaseCase]">homewidgets/cases/default/landscape/$VAR[HomeWidgetCaseVar]</value>
+		<value condition="$EXP[WidgetInfoCaseClear]">homewidgets/cases/clearcase/landscape/$VAR[HomeWidgetCaseVar]</value>
 		<value />
 	</variable>
 	<variable name="HomeWidgetInfoTitleVar">
@@ -328,7 +330,9 @@
 	<variable name="HomeWidgetInfoSubTitleVar">
 		<value condition="!String.IsEmpty(Container.ListItem.AddonSummary)">$INFO[Container.ListItem.AddonSummary]</value>
 		<value condition="!String.IsEmpty(Container.ListItem.Property(Label3))">$INFO[Container.ListItem.Label2]</value>
-		<value condition="!String.IsEmpty(Container.ListItem.Property(UnWatchedEpisodes))">$INFO[Container.ListItem.Property(UnWatchedEpisodes),, $LOCALIZE[16101]]</value>
+		<value condition="!Skin.HasSetting(Disable.WidgetUnwatchedCount) + !String.IsEmpty(Container.ListItem.Property(UnWatchedEpisodes))">$INFO[Container.ListItem.Property(UnWatchedEpisodes),, $LOCALIZE[16101]]</value>
+		<value condition="Skin.HasSetting(Disable.WidgetUnwatchedCount) + String.IsEqual(Container.ListItem.DBType,tvshow) + !String.IsEmpty(Container.ListItem.Studio)">$INFO[Container.ListItem.Studio]$INFO[Container.ListItem.Status,  •  ]</value>
+		<value condition="Skin.HasSetting(Disable.WidgetUnwatchedCount) + String.IsEqual(Container.ListItem.DBType,tvshow) + !String.IsEmpty(Container.ListItem.Status)">$INFO[Container.ListItem.Status]</value>
 		<value condition="!String.IsEmpty(Container.ListItem.Tagline)">$INFO[Container.ListItem.Tagline]</value>
 		<value condition="!String.IsEmpty(Container.ListItem.TVShowTitle) + !String.IsEqual(Container.ListItem.Label,Container.ListItem.TVShowTitle)">$INFO[Container.ListItem.TVShowTitle]</value>
 		<value condition="!String.IsEmpty(Container.ListItem.Property(Artist_Mood))">$INFO[Container.ListItem.Property(Artist_Mood)]</value>

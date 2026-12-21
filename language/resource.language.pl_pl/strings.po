@@ -5,9 +5,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: KODI Skins\n"
-"Report-Msgid-Bugs-To: http://trac.kodi.tv/\n"
+"Report-Msgid-Bugs-To: translations@kodi.tv\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-04 21:50+0000\n"
+"PO-Revision-Date: 2026-12-17 05:27+0000\n"
 "Last-Translator: Marek Adamski <fevbew@wp.pl>\n"
 "Language-Team: Polish <https://kodi.weblate.cloud/projects/kodi-add-ons-skins/skin-aeon-nox-silvo/pl_pl/>\n"
 "Language: pl_pl\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.12.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 msgctxt "Addon Summary"
 msgid "Created by BigNoid, Modded by SiLVO, and Widgets by Mr. V"
@@ -139,7 +139,7 @@ msgstr "Przyciemniaj tło za tekstem utworu"
 
 msgctxt "#31028"
 msgid "Configure the shutdown menu. To prevent blocking access to Kodi settings, i.e. changing to a different skin, the settings button cannot be altered."
-msgstr "Skonfiguruj menu wyłączania. Aby zapobiec blokowaniu dostępu do ustawień Kodi, np. zmiany skórki, nie można zmienić przycisku ustawień."
+msgstr "Skonfiguruj menu wyłączania. Aby zapobiec blokowaniu dostępu do ustawień Kodi, np. zmiany skóry, nie można zmienić przycisku ustawień."
 
 msgctxt "#31029"
 msgid "Recent movies"
@@ -507,7 +507,7 @@ msgstr "Preferuj metadane online dla teledysków"
 
 msgctxt "#31120"
 msgid "Skin Playlists"
-msgstr "Listy odtwarzania skórki"
+msgstr "Listy odtwarzania skóry"
 
 msgctxt "#31121"
 msgid "Enable autocomplete"
@@ -713,6 +713,14 @@ msgctxt "#31171"
 msgid "Waiting for audio"
 msgstr "Oczekiwanie na dźwięk"
 
+msgctxt "#31172"
+msgid "Edit action"
+msgstr "Edytuj czynność"
+
+msgctxt "#31173"
+msgid "Shows how many episodes of a TV show are unwatched in the widget info. When disabled the studio and status are shown instead, or the tagline if the show has neither."
+msgstr "W informacjach widżetu wyświetlana jest liczba nieobejrzanych odcinków serialu. Jeśli ta opcja jest wyłączona, zamiast tego pokazywane są studio i status – lub slogan, jeśli żadna z tych informacji nie jest dostępna."
+
 msgctxt "#31174"
 msgid "Blur background behind information"
 msgstr "Rozmycie tła za informacjami"
@@ -779,7 +787,7 @@ msgstr "To ustawienie kontroluje wygląd pudełek podczas korzystania z dynamicz
 
 msgctxt "#31199"
 msgid "Used to select the default/fallback image skin wide."
-msgstr "Służy do wyboru domyślnej/zapasowej szerokości skórki."
+msgstr "Służy do wyboru domyślnego/zastępczego obrazu tła dla całej skóry."
 
 msgctxt "#31200"
 msgid "The Image Resource Select Add-on is used to choose a Kodi resource image pack similiar to weather artwork and icons."
@@ -787,7 +795,7 @@ msgstr "Dodatek Image Resource Select służy do kompletowania pakietu obrazów 
 
 msgctxt "#31201"
 msgid "Changes the runtime labels throughout the skin from minutes to hours/minutes."
-msgstr "Zmienia etykiety czasu trwania w całej skórce z minut na godziny/minuty."
+msgstr "Zmienia etykiety czasu trwania w całej skórze z minut na godziny/minuty."
 
 msgctxt "#31205"
 msgid "Lyrics Source"
@@ -1115,7 +1123,7 @@ msgstr "Data emisji"
 
 msgctxt "#31325"
 msgid "REQUIRED scripts are necessary for basic skin functions."
-msgstr "WYMAGANE skrypty są niezbędne dla podstawowych funkcji skórki."
+msgstr "WYMAGANE skrypty są niezbędne dla podstawowych funkcji skóry."
 
 msgctxt "#31326"
 msgid "These are RECOMMENDED scripts that add additional features. They are not needed for basic skin functionality. Some RECOMMENDED scripts may be unsuitable for low performance devices."
@@ -1363,7 +1371,7 @@ msgstr "Widżet niestandardowy"
 
 msgctxt "#31398"
 msgid "Do you want to reset ALL skin settings and colour customisations to their defaults?[CR]This action cannot be undone."
-msgstr "Czy chcesz zresetować WSZYSTKIE ustawienia skórki i dostosowania kolorów do wartości domyślnych?[CR]Nie można cofnąć tej czynności."
+msgstr "Czy chcesz zresetować WSZYSTKIE ustawienia skóry i dostosowania kolorów do wartości domyślnych?[CR]Nie można cofnąć tej czynności."
 
 msgctxt "#31399"
 msgid "Customise the settings for the Live TV section."
@@ -1387,7 +1395,7 @@ msgstr "Przywróć domyślne ustawienia skóry"
 
 msgctxt "#31404"
 msgid "This will RESET ALL skin settings, selecting YES in the dialogue that appears is irreversible. This DOES NOT affect the Main Menu items you have set in the Main Menu Customiser."
-msgstr "Spowoduje to [B]ZRESETOWANIE WSZYSTKICH[/B] ustawień skórki - wybranie TAK w wyświetlonym oknie dialogowym jest nieodwracalne. NIE WPŁYNIE to na pozycje menu głównego ustawione w menu głównym."
+msgstr "Spowoduje to [B]ZRESETOWANIE WSZYSTKICH[/B] ustawień skóry - wybranie TAK w wyświetlonym oknie dialogowym jest nieodwracalne. NIE WPŁYNIE to na pozycje menu głównego ustawione w menu głównym."
 
 msgctxt "#31405"
 msgid "[B]MONITOR YOUR SYSTEM[/B][CR]Check out your hardware[CR]Check Kodi revision number  •  Monitor CPU usage"
@@ -1926,8 +1934,8 @@ msgid "Choose the menu item icon when the Aeon Nox main menu layout is set to Ic
 msgstr "Wybierz ikonę pozycji menu, gdy układ menu głównego Aeon Nox jest ustawiony jako Icons."
 
 msgctxt "#31555"
-msgid "Use this to set the default action without changing the label. Choose 'Custom item' for any of Kodi's built-in functions. (http://kodi.wiki/?title=List_of_Built_In_Functions)"
-msgstr "Użyj tego, aby ustawić domyślną akcję bez zmiany etykiety. Wybierz „Element niestandardowy” dla dowolnej z wbudowanych funkcji Kodi. (http://kodi.wiki/?title=List_of_Built_In_Functions)"
+msgid "Type the action for the menu item without changing its label. You can use any of Kodi's built-in functions. (https://kodi.wiki/view/List_of_built-in_functions)"
+msgstr "Wpisz czynność dla pozycji menu, nie zmieniając jej etykiety. Możesz użyć dowolnej z wbudowanych funkcji Kodi. (https://kodi.wiki/view/List_of_built-in_functions)"
 
 msgctxt "#31556"
 msgid "Choose the submenu items displayed below your menu for Horizontal or in the left slide out submenu for the Vertical menu."
@@ -2284,7 +2292,7 @@ msgstr "Pokaż przy najechaniu"
 
 msgctxt "#31731"
 msgid "Show in place of widget name"
-msgstr ""
+msgstr "Pokaż w miejscu nazwy widżetu"
 
 msgctxt "#31732"
 msgid "In progress movies"
@@ -2552,6 +2560,10 @@ msgstr "RT: krytycy"
 msgctxt "#31997"
 msgid "RT audience"
 msgstr "RT: widzowie"
+
+#~ msgctxt "#31555"
+#~ msgid "Use this to set the default action without changing the label. Choose 'Custom item' for any of Kodi's built-in functions. (http://kodi.wiki/?title=List_of_Built_In_Functions)"
+#~ msgstr "Użyj tego, aby ustawić domyślną akcję bez zmiany etykiety. Wybierz „Element niestandardowy” dla dowolnej z wbudowanych funkcji Kodi. (http://kodi.wiki/?title=List_of_Built_In_Functions)"
 
 #~ msgctxt "#31731"
 #~ msgid "Show next to to title"

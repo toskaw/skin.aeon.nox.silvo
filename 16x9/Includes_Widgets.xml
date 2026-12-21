@@ -9,13 +9,14 @@
 			<animation effect="slide" tween="cubic" time="720" end="1920,0" start="0,0" condition="String.IsEqual(Skin.String(MainMenu.Layout),vertical)">WindowClose</animation>
 			<animation effect="slide" end="0,-349" condition="$EXP[CenterMainMenu]">Conditional</animation>
 			<animation effect="slide" end="220,-80" condition="String.IsEqual(Skin.String(MainMenu.Layout),vertical) + !String.Contains(Container(9000).ListItem.Property(widgetStyle),Extended)">Conditional</animation>
-			<animation effect="slide" end="425,-20" condition="String.IsEqual(Skin.String(MainMenu.Layout),vertical) + String.IsEqual(Container(9000).ListItem.Property(widgetStyle),Extended Compact Panel)">Conditional</animation>
-			<animation effect="slide" end="425,-64" condition="String.IsEqual(Skin.String(MainMenu.Layout),vertical) + String.IsEqual(Container(9000).ListItem.Property(widgetStyle),Extended Panel)">Conditional</animation>
+			<animation effect="slide" end="0,-80" condition="String.IsEqual(Skin.String(MainMenu.Layout),vertical) + String.IsEqual(Container(9000).ListItem.Property(widgetStyle),Extended List)">Conditional</animation>
+			<animation effect="slide" end="425,-80" condition="String.IsEqual(Skin.String(MainMenu.Layout),vertical) + [String.IsEqual(Container(9000).ListItem.Property(widgetStyle),Extended Panel) | String.IsEqual(Container(9000).ListItem.Property(widgetStyle),Extended Compact Panel)]">Conditional</animation>
 			<animation effect="slide" end="-410,0" time="320" tween="cubic" easing="inout" condition="String.IsEqual(Skin.String(MainMenu.Layout),vertical) + String.Contains(Container(9000).ListItem.Property(widgetStyle),Extended) + !String.Contains(Container(9000).ListItem.Property(widgetStyle),List) + ControlGroup(90010).HasFocus">Conditional</animation>
 			<animation effect="slide" end="-410,0" time="320" tween="cubic" easing="inout" condition="String.IsEqual(Skin.String(MainMenu.Layout),vertical) + String.Contains(Container(9000).ListItem.Property(widgetStyle),Extended) + !String.Contains(Container(9000).ListItem.Property(widgetStyle),List) + String.Contains(Container(9000).ListItem.Property(widgetStyle.2),Extended) + ControlGroup(90020).HasFocus">Conditional</animation>
 			<animation effect="fade" start="100" end="0" condition="!String.IsEmpty(Container(9000).ListItem.Property(widgetHide)) + !ControlGroup(90010).HasFocus">Conditional</animation>
 			<animation effect="fade" start="100" end="0" condition="!String.IsEmpty(Container(9000).ListItem.Property(widgetPanelInfo.2)) + ControlGroup(90020).HasFocus + !String.Contains(Container(9000).ListItem.Property(widgetStyle.2),List)">Conditional</animation>
 			<visible>!String.IsEmpty(Container(9000).ListItem.Property(widgetType))</visible>
+			<include>skinshortcuts-template-widgetinfo1</include>
 			<include>skinshortcuts-template-widget1</include>
 		</control>
 	</include>
@@ -30,8 +31,8 @@
 			<animation effect="slide" tween="cubic" time="720" end="1920,0" start="0,0" condition="String.IsEqual(Skin.String(MainMenu.Layout),vertical)">WindowClose</animation>
 			<animation effect="slide" end="0,601" condition="$EXP[CenterMainMenu]">Conditional</animation>
 			<animation effect="slide" end="220,632" condition="String.IsEqual(Skin.String(MainMenu.Layout),vertical) + !String.Contains(Container(9000).ListItem.Property(widgetStyle.2),Extended)">Conditional</animation>
-			<animation effect="slide" end="425,620" condition="String.IsEqual(Skin.String(MainMenu.Layout),vertical) + String.IsEqual(Container(9000).ListItem.Property(widgetStyle.2),Extended Compact Panel)">Conditional</animation>
-			<animation effect="slide" end="425,620" condition="String.IsEqual(Skin.String(MainMenu.Layout),vertical) + String.IsEqual(Container(9000).ListItem.Property(widgetStyle.2),Extended Panel)">Conditional</animation>
+			<animation effect="slide" end="0,632" condition="String.IsEqual(Skin.String(MainMenu.Layout),vertical) + String.IsEqual(Container(9000).ListItem.Property(widgetStyle.2),Extended List)">Conditional</animation>
+			<animation effect="slide" end="425,632" condition="String.IsEqual(Skin.String(MainMenu.Layout),vertical) + [String.IsEqual(Container(9000).ListItem.Property(widgetStyle.2),Extended Panel) | String.IsEqual(Container(9000).ListItem.Property(widgetStyle.2),Extended Compact Panel)]">Conditional</animation>
 			<animation effect="slide" end="-410,0" time="320" tween="cubic" easing="inout" condition="String.IsEqual(Skin.String(MainMenu.Layout),vertical) + String.Contains(Container(9000).ListItem.Property(widgetStyle.2),Extended) + !String.Contains(Container(9000).ListItem.Property(widgetStyle.2),List) + ControlGroup(90020).HasFocus">Conditional</animation>
 			<animation effect="slide" end="-410,0" time="320" tween="cubic" easing="inout" condition="String.IsEqual(Skin.String(MainMenu.Layout),vertical) + String.Contains(Container(9000).ListItem.Property(widgetStyle.2),Extended) + !String.Contains(Container(9000).ListItem.Property(widgetStyle.2),List) + String.Contains(Container(9000).ListItem.Property(widgetStyle),Extended) + ControlGroup(90010).HasFocus">Conditional</animation>
 			<animation effect="fade" start="100" end="0" condition="!String.IsEmpty(Container(9000).ListItem.Property(widgetHide.2)) + !ControlGroup(90020).HasFocus">Conditional</animation>
@@ -41,6 +42,7 @@
 			<animation effect="fade" start="100" end="0" condition="!String.IsEmpty(Container(9000).ListItem.Property(widgetLiveTV)) + [PVR.HasNonRecordingTimer | PVR.IsRecording] + !ControlGroup(90020).HasFocus">Conditional</animation>
 			<ondown condition="$EXP[CenterMainMenu]">90010</ondown>
 			<visible>!String.IsEmpty(Container(9000).ListItem.Property(widgetType.2))</visible>
+			<include>skinshortcuts-template-widgetinfo2</include>
 			<include>skinshortcuts-template-widget2</include>
 		</control>
 	</include>
@@ -125,7 +127,7 @@
 	</include>
 	<include name="InfoPosterContent">
 		<control type="group">
-			<animation effect="slide" end="0,15" condition="String.IsEqual(Skin.String(Widget.CaseInfo),Case) | [ControlGroup(90010).HasFocus + String.IsEqual(Container(9000).ListItem.Property(widgetCase),Case) + String.IsEqual(Skin.String(Widget.CaseInfo),Match widget panel)] | [ControlGroup(90020).HasFocus + String.IsEqual(Container(9000).ListItem.Property(widgetCase.2),Case) + String.IsEqual(Skin.String(Widget.CaseInfo),Match widget panel)]">Conditional</animation>
+			<animation effect="slide" end="0,15" condition="$EXP[WidgetInfoCaseCase]">Conditional</animation>
 			<control type="image">
 				<width>200</width>
 				<height>300</height>
@@ -139,8 +141,8 @@
 				<height>390</height>
 				<texture>$VAR[HomeWidgetInfoCaseVar]</texture>
 				<fadetime>IconCrossfadeTime</fadetime>
-				<animation effect="slide" end="0,-11" condition="String.IsEqual(Skin.String(Widget.CaseInfo),Case) | [ControlGroup(90010).HasFocus + String.IsEqual(Container(9000).ListItem.Property(widgetCase),Case) + String.IsEqual(Skin.String(Widget.CaseInfo),Match widget panel)] | [ControlGroup(90020).HasFocus + String.IsEqual(Container(9000).ListItem.Property(widgetCase.2),Case) + String.IsEqual(Skin.String(Widget.CaseInfo),Match widget panel)]">Conditional</animation>
-				<animation effect="zoom" end="80" center="auto" condition="[String.IsEqual(Skin.String(Widget.CaseInfo),Glass) | [ControlGroup(90010).HasFocus + String.IsEqual(Container(9000).ListItem.Property(widgetCase),Glass) + String.IsEqual(Skin.String(Widget.CaseInfo),Match widget panel)] | [ControlGroup(90020).HasFocus + String.IsEqual(Container(9000).ListItem.Property(widgetCase.2),Glass) + String.IsEqual(Skin.String(Widget.CaseInfo),Match widget panel)]] | [String.IsEqual(Skin.String(Widget.CaseInfo),Clear Case) | [ControlGroup(90010).HasFocus + String.IsEqual(Container(9000).ListItem.Property(widgetCase),Clear Case) + String.IsEqual(Skin.String(Widget.CaseInfo),Match widget panel)] | [ControlGroup(90020).HasFocus + String.IsEqual(Container(9000).ListItem.Property(widgetCase.2),Clear Case) + String.IsEqual(Skin.String(Widget.CaseInfo),Match widget panel)]]">Conditional</animation>
+				<animation effect="slide" end="0,-11" condition="$EXP[WidgetInfoCaseCase]">Conditional</animation>
+				<animation effect="zoom" end="80" center="auto" condition="$EXP[WidgetInfoCaseGlass] | $EXP[WidgetInfoCaseClear]">Conditional</animation>
 			</control>
 		</control>
 	</include>
@@ -153,8 +155,8 @@
 			<timeperimage>70</timeperimage>
 			<fadetime>1</fadetime>
 			<randomize>false</randomize>
-			<animation effect="zoom" end="95" center="auto" condition="[String.IsEqual(Skin.String(Widget.CaseInfo),Glass) | [ControlGroup(90010).HasFocus + String.IsEqual(Container(9000).ListItem.Property(widgetCase),Glass) + String.IsEqual(Skin.String(Widget.CaseInfo),Match widget panel)] | [ControlGroup(90020).HasFocus + String.IsEqual(Container(9000).ListItem.Property(widgetCase.2),Glass) + String.IsEqual(Skin.String(Widget.CaseInfo),Match widget panel)]] | [String.IsEqual(Skin.String(Widget.CaseInfo),Clear Case) | [ControlGroup(90010).HasFocus + String.IsEqual(Container(9000).ListItem.Property(widgetCase),Clear Case) + String.IsEqual(Skin.String(Widget.CaseInfo),Match widget panel)] | [ControlGroup(90020).HasFocus + String.IsEqual(Container(9000).ListItem.Property(widgetCase.2),Clear Case) + String.IsEqual(Skin.String(Widget.CaseInfo),Match widget panel)]]">Conditional</animation>
-			<animation type="Conditional" condition="String.IsEqual(Skin.String(Widget.CaseInfo),Case) | [ControlGroup(90010).HasFocus + String.IsEqual(Container(9000).ListItem.Property(widgetCase),Case) + String.IsEqual(Skin.String(Widget.CaseInfo),Match widget panel)] | [ControlGroup(90020).HasFocus + String.IsEqual(Container(9000).ListItem.Property(widgetCase.2),Case) + String.IsEqual(Skin.String(Widget.CaseInfo),Match widget panel)]">
+			<animation effect="zoom" end="95" center="auto" condition="$EXP[WidgetInfoCaseGlass] | $EXP[WidgetInfoCaseClear]">Conditional</animation>
+			<animation type="Conditional" condition="$EXP[WidgetInfoCaseCase]">
 				<effect type="zoom" end="90" center="auto" />
 				<effect type="slide" end="12" />
 			</animation>
@@ -165,6 +167,53 @@
 			<texture>$VAR[HomeWidgetInfoCaseVar]</texture>
 			<fadetime>IconCrossfadeTime</fadetime>
 			<visible>!String.IsEmpty(Skin.String(Widget.CaseInfo))</visible>
+		</control>
+	</include>
+	<include name="InfoWideContent">
+		<control type="image">
+			<width>533</width>
+			<height>300</height>
+			<aspectratio>scale</aspectratio>
+			<fadetime>IconCrossfadeTime</fadetime>
+			<texture diffuse="thumbs/thumb_mask.png" fallback="homewidgets/DefaultMovies_landscape.png" background="true">$VAR[HomeWidgetInfoWideVar]</texture>
+			<animation effect="zoom" end="97.4,95.3" center="auto" condition="$EXP[WidgetInfoCaseGlass] | $EXP[WidgetInfoCaseClear]">Conditional</animation>
+			<animation effect="zoom" end="98.5,97.3" center="auto" condition="$EXP[WidgetInfoCaseCase]">Conditional</animation>
+		</control>
+		<control type="image">
+			<width>533</width>
+			<height>300</height>
+			<fadetime>IconCrossfadeTime</fadetime>
+			<texture>$VAR[HomeWidgetInfoWideCaseVar]</texture>
+		</control>
+	</include>
+	<include name="WidgetInfoPoster">
+		<include>InfoPosterContent</include>
+		<include content="InfoTextContent">
+			<param name="left">225</param>
+			<param name="width">$PARAM[textwidth]</param>
+		</include>
+	</include>
+	<include name="WidgetInfoSquare">
+		<include>InfoSquareContent</include>
+		<include content="InfoTextContent">
+			<param name="left">330</param>
+			<param name="width">$PARAM[textwidth]</param>
+		</include>
+	</include>
+	<include name="WidgetInfoPosterWide">
+		<control type="group">
+			<visible>!$EXP[WidgetInfoNoPoster]</visible>
+			<include content="WidgetInfoPoster">
+				<param name="textwidth">$PARAM[textwidth]</param>
+			</include>
+		</control>
+		<control type="group">
+			<visible>$EXP[WidgetInfoNoPoster]</visible>
+			<include>InfoWideContent</include>
+			<include content="InfoTextContent">
+				<param name="left">558</param>
+				<param name="width">$PARAM[widetextwidth]</param>
+			</include>
 		</control>
 	</include>
 	<!-- List WIDGETS -->
