@@ -29,7 +29,7 @@
 						<top>5</top>
 						<width>80</width>
 						<height>80</height>
-						<texture border="2" fallback="unknown-user.png">$INFO[Container(2).Listitem.Icon]</texture>
+						<texture border="2" background="true" fallback="unknown-user.png">$INFO[Container(2).Listitem.Icon]</texture>
 						<bordersize>2</bordersize>
 						<bordertexture border="2" infill="false">colors/black.png</bordertexture>
 					</control>
@@ -56,7 +56,7 @@
 						<top>5</top>
 						<width>80</width>
 						<height>80</height>
-						<texture border="2" fallback="unknown-user.png">$INFO[Container(2).Listitem.Icon]</texture>
+						<texture border="2" background="true" fallback="unknown-user.png">$INFO[Container(2).Listitem.Icon]</texture>
 						<bordersize>2</bordersize>
 						<bordertexture border="2" infill="false" colordiffuse="$VAR[HighlightBarColor]">colors/white.png</bordertexture>
 					</control>
@@ -98,7 +98,7 @@
 				<ondown>9001</ondown>
 				<control type="radiobutton" id="4">
 					<description>Enable Login screen</description>
-					<label>20096</label>
+					<label>$LOCALIZE[20096]</label>
 					<width>1310</width>
 					<height>90</height>
 					<font>font15</font>

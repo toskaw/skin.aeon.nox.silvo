@@ -5,7 +5,6 @@
 	<menucontrol>9051</menucontrol>
 	<onload>SetProperty(Window.HasSettings,True,Home)</onload>
 	<onload>ClearProperty(MediaMenu,Home)</onload>
-	<!-- <onload condition="System.AddonIsEnabled(plugin.video.themoviedb.helper) + Skin.HasSetting(Enable.BlurredVideoInfo)">SetProperty(TMDbHelper.Blur.SourceImage,Art(poster)|Art(season.poster)|Art(tvshow.poster)|Art(thumb)|Icon,Home)</onload> -->
 	<onunload>ClearProperty(MediaMenu,Home)</onunload>
 	<onunload>ClearProperty(Window.HasSettings,Home)</onunload>
 	<controls>
@@ -114,7 +113,7 @@
 			<visible>Container.Content(artists)</visible>
 		</control>
 		<control type="group">
-			<visible>[!String.IsEmpty(Skin.String(StartupIntro)) + String.IsEmpty(Window(Home).Property(Playing.StartupIntro))] | String.IsEmpty(Skin.String(StartupIntro))</visible>
+			<visible>$EXP[StartupIntroActive]</visible>
 			<include>CommonBackground</include>
 			<control type="group">
 				<visible>Control.IsVisible(52) | Control.IsVisible(54)</visible>
@@ -266,11 +265,30 @@
 				<top>970</top>
 				<width>100%</width>
 				<height>140</height>
-				<texture border="1">gradient_floor.png</texture>
+				<texture>gradient_floor.png</texture>
 				<visible>Control.IsVisible(52) | Control.IsVisible(54) | Control.IsVisible(57) | Control.IsVisible(500)</visible>
 			</control>
 			<!-- Scrollbars -->
-			<include>BottomScrollbars</include>
+			<include content="BottomScrollbar">
+				<param name="id">95260</param>
+				<param name="view">52</param>
+				<param name="left">120</param>
+				<param name="width">1680</param>
+			</include>
+			<include content="BottomScrollbar">
+				<param name="id">95461</param>
+				<param name="view">54</param>
+				<param name="left">120</param>
+				<param name="width">1680</param>
+			</include>
+			<include content="BottomScrollbar">
+				<param name="id">95760</param>
+				<param name="view">57</param>
+			</include>
+			<include content="BottomScrollbar">
+				<param name="id">95960</param>
+				<param name="view">59</param>
+			</include>
 			<include condition="!Skin.HasSetting(Disable.ScrollLabel)">ScrollOffsetLabel</include>
 			<include>Topbar</include>
 			<control type="group">
@@ -303,27 +321,27 @@
 						<textwidth>352</textwidth>
 						<font>font13_title</font>
 						<include>ButtonCommonValues</include>
-						<label>31026</label>
+						<label>$LOCALIZE[31026]</label>
 						<enable>no</enable>
 						<disabledcolor>$VAR[ThemeLabelColor]</disabledcolor>
 					</control>
 					<control type="button" id="8">
 						<description>Search</description>
 						<include>ButtonCommonValues</include>
-						<label>137</label>
+						<label>$LOCALIZE[137]</label>
 					</control>
 					<control type="edit" id="19">
-						<visible>Container.CanFilter + !Container.CanFilterAdvanced</visible>
+						<visible>$EXP[CanFilterSimple]</visible>
 						<description>Filter</description>
 						<textwidth>345</textwidth>
 						<include>ButtonCommonValues</include>
-						<label>587</label>
+						<label>$LOCALIZE[587]</label>
 					</control>
 					<control type="button" id="98">
 						<visible>Container.CanFilterAdvanced</visible>
 						<description>Filter</description>
 						<include>ButtonCommonValues</include>
-						<label>587</label>
+						<label>$LOCALIZE[587]</label>
 						<onclick>ClearProperty(MediaMenu,Home)</onclick>
 						<onclick>SetFocus(50)</onclick>
 						<onclick>Filter</onclick>
@@ -333,21 +351,21 @@
 						<textwidth>352</textwidth>
 						<font>font13_title</font>
 						<include>ButtonCommonValues</include>
-						<label>31039</label>
+						<label>$LOCALIZE[31039]</label>
 						<enable>no</enable>
 						<disabledcolor>$VAR[ThemeLabelColor]</disabledcolor>
 					</control>
 					<control type="togglebutton" id="20">
 						<description>Update library</description>
 						<include>ButtonCommonValues</include>
-						<label>653</label>
-						<altlabel>13353</altlabel>
+						<label>$LOCALIZE[653]</label>
+						<altlabel>$LOCALIZE[13353]</altlabel>
 						<usealttexture>library.isscanningmusic</usealttexture>
 					</control>
 					<control type="button" id="612">
 						<description>Go to playlist</description>
 						<include>ButtonCommonValues</include>
-						<label>13350</label>
+						<label>$LOCALIZE[13350]</label>
 						<onclick>ClearProperty(MediaMenu,Home)</onclick>
 						<onclick>ActivateWindow(musicplaylist)</onclick>
 						<visible>!String.IsEqual(Playlist.Length(music),0)</visible>
@@ -369,7 +387,7 @@
 					</control>
 					<control type="button" id="16">
 						<description>PartyMode</description>
-						<label>589</label>
+						<label>$LOCALIZE[589]</label>
 						<include>ButtonCommonValues</include>
 						<label2>[COLOR $VAR[ThemeLabelColor]]$VAR[MyMusicNavMusicPartyModeLabelVar][/COLOR]</label2>
 					</control>
@@ -385,7 +403,7 @@
 				</control>
 				<include>MediaMenuPlayerControls</include>
 			</control>
-			<include>DefaultLetterJump</include>
+			<include>LetterJump</include>
 			<!-- Fullscreen Fanart -->
 			<control type="group">
 				<visible>!String.IsEmpty(Window(Home).Property(Enable.FullscreenFanart))</visible>

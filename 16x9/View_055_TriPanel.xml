@@ -9,8 +9,9 @@
 			<control type="group">
 				<left>1400</left>
 				<top>136</top>
-				<animation effect="slide" end="-503,0" time="640" easing="inout" tween="circle" condition="String.IsEqual(Skin.String(TriPanelLayout),$LOCALIZE[31162])">Conditional</animation>
-				<animation effect="zoom" center="1400,500" start="100" end="110" time="240" tween="back" reversible="false" condition="String.IsEqual(Skin.String(TriPanelLayout),$LOCALIZE[31162])">Conditional</animation>
+				<animation effect="slide" end="-524,0" time="640" easing="inout" tween="circle" condition="String.IsEqual(Skin.String(TriPanelLayout),$LOCALIZE[31162])">Conditional</animation>
+				<animation effect="zoom" center="1408,500" start="100" end="110" time="240" tween="back" reversible="false" condition="String.IsEqual(Skin.String(TriPanelLayout),$LOCALIZE[31162])">Conditional</animation>
+				<visible>!Container.Content(videoextras)</visible>
 				<include content="BackPanel">
 					<param name="left">-6</param>
 					<param name="top">86</param>
@@ -30,35 +31,35 @@
 						<visible>!String.IsEmpty(ListItem.Director) + Container.Content(movies)</visible>
 					</control>
 					<control type="button">
-						<label>[COLOR $VAR[ThemeLabelColor]]$LOCALIZE[126]:[/COLOR][CR]$INFO[Container(9143).ListItem.Status]</label>
+						<label>[COLOR $VAR[ThemeLabelColor]]$LOCALIZE[126]:[/COLOR][CR]$INFO[Window(Home).Property(SkinInfo.Online.Status)]</label>
 						<width>448</width>
 						<include>DefaultButtonsValues</include>
-						<visible>[Container.Content(tvshows) | Container.Content(seasons)] + !String.IsEmpty(Container(9143).ListItem.Status)</visible>
+						<visible>$EXP[IsTVShowOrSeason] + !String.IsEmpty(Window(Home).Property(SkinInfo.Online.Status))</visible>
 					</control>
 					<control type="button">
 						<label>[COLOR $VAR[ThemeLabelColor]]$LOCALIZE[20416]:[/COLOR][CR]$INFO[ListItem.Premiered]</label>
 						<width>448</width>
 						<include>DefaultButtonsValues</include>
-						<visible>!String.IsEmpty(ListItem.Premiered) + [Container.Content(episodes) | [[Container.Content(tvshows) | Container.Content(seasons)] + Skin.HasSetting(Disable.NextAired)]]</visible>
+						<visible>!String.IsEmpty(ListItem.Premiered) + [Container.Content(episodes) | [$EXP[IsTVShowOrSeason] + Skin.HasSetting(Disable.NextAired)]]</visible>
 					</control>
 					<control type="button">
 						<label>[COLOR $VAR[ThemeLabelColor]]$LOCALIZE[31019]:[/COLOR][CR]$INFO[ListItem.Studio]</label>
 						<width>448</width>
 						<include>DefaultButtonsValues</include>
 						<visible>!String.IsEmpty(ListItem.Studio)</visible>
-						<visible>[[Container.Content(tvshows) | Container.Content(seasons)] + Skin.HasSetting(Disable.NextAired)] | Container.Content(episodes)</visible>
+						<visible>[$EXP[IsTVShowOrSeason] + Skin.HasSetting(Disable.NextAired)] | Container.Content(episodes)</visible>
 					</control>
 					<control type="button">
-						<label>[COLOR $VAR[ThemeLabelColor]]$LOCALIZE[31010]: [/COLOR][CR]$INFO[Container(9143).ListItem.Property(Next_Aired),, • ]$INFO[Container(9143).ListItem.Property(Next_Aired.Season),S]$INFO[Container(9143).ListItem.Property(Next_Aired.Episode),E, - ]$INFO[Container(9143).ListItem.Property(Next_Aired.Title)]</label>
+						<label>[COLOR $VAR[ThemeLabelColor]]$LOCALIZE[31010]: [/COLOR][CR]$INFO[Window(Home).Property(SkinInfo.Online.NextEpisodeAired),, • ]$INFO[Window(Home).Property(SkinInfo.Online.NextEpisodeSeason),S]$INFO[Window(Home).Property(SkinInfo.Online.NextEpisode),E, - ]$INFO[Window(Home).Property(SkinInfo.Online.NextEpisodeTitle)]</label>
 						<width>448</width>
 						<include>DefaultButtonsValues</include>
-						<visible>[Container.Content(tvshows) | Container.Content(seasons)] + ![String.IsEmpty(Container(9143).ListItem.Property(Next_Aired)) | String.IsEmpty(Container(9143).ListItem.Property(Last_Aired))] + !Skin.HasSetting(Disable.NextAired)</visible>
+						<visible>$EXP[IsTVShowOrSeason] + ![String.IsEmpty(Window(Home).Property(SkinInfo.Online.NextEpisodeAired)) | String.IsEmpty(Window(Home).Property(SkinInfo.Online.LastEpisodeAired))] + !Skin.HasSetting(Disable.NextAired)</visible>
 					</control>
 					<control type="button">
-						<label>[COLOR $VAR[ThemeLabelColor]]$LOCALIZE[31011]: [/COLOR][CR]$INFO[Container(9143).ListItem.Property(Last_Aired),, • ]$INFO[Container(9143).ListItem.Property(Last_Aired.Season),S]$INFO[Container(9143).ListItem.Property(Last_Aired.Episode),E, - ]$INFO[Container(9143).ListItem.Property(Last_Aired.Title)]</label>
+						<label>[COLOR $VAR[ThemeLabelColor]]$LOCALIZE[31011]: [/COLOR][CR]$INFO[Window(Home).Property(SkinInfo.Online.LastEpisodeAired),, • ]$INFO[Window(Home).Property(SkinInfo.Online.LastEpisodeSeason),S]$INFO[Window(Home).Property(SkinInfo.Online.LastEpisode),E, - ]$INFO[Window(Home).Property(SkinInfo.Online.LastEpisodeTitle)]</label>
 						<width>448</width>
 						<include>DefaultButtonsValues</include>
-						<visible>[Container.Content(tvshows) | Container.Content(seasons)] + !String.IsEmpty(Container(9143).ListItem.Property(Last_Aired)) + String.IsEmpty(Container(9143).ListItem.Property(Next_Aired)) + !Skin.HasSetting(Disable.NextAired)</visible>
+						<visible>$EXP[IsTVShowOrSeason] + !String.IsEmpty(Window(Home).Property(SkinInfo.Online.LastEpisodeAired)) + String.IsEmpty(Window(Home).Property(SkinInfo.Online.NextEpisodeAired)) + !Skin.HasSetting(Disable.NextAired)</visible>
 					</control>
 					<control type="button">
 						<label>[COLOR $VAR[ThemeLabelColor]]$LOCALIZE[515]:[/COLOR][CR]$INFO[ListItem.Genre]</label>
@@ -113,6 +114,35 @@
 						<include>DefaultButtonsValues</include>
 					</control>
 				</control>
+				<control type="grouplist">
+					<top>92</top>
+					<width>448</width>
+					<height>270</height>
+					<visible>Container.Content(videoversions) + String.IsEqual(ListItem.Label,$LOCALIZE[40211])</visible>
+					<control type="button">
+						<label>[COLOR $VAR[ThemeLabelColor]]$LOCALIZE[40211]:[/COLOR][CR]$INFO[Window(Home).Property(SkinInfo.Movie.Extras.Count)]</label>
+						<width>448</width>
+						<include>DefaultButtonsValues</include>
+					</control>
+					<control type="button">
+						<label>[COLOR $VAR[ThemeLabelColor]]$LOCALIZE[16101]:[/COLOR][CR]$INFO[Window(Home).Property(SkinInfo.Movie.Extras.Unwatched)]</label>
+						<width>448</width>
+						<include>DefaultButtonsValues</include>
+						<visible>!String.IsEmpty(Window(Home).Property(SkinInfo.Movie.Extras.Unwatched))</visible>
+					</control>
+					<control type="button">
+						<label>[COLOR $VAR[ThemeLabelColor]]$LOCALIZE[2050]:[/COLOR][CR]$INFO[Window(Home).Property(SkinInfo.Movie.Extras.TotalRuntime),, $LOCALIZE[12391]]</label>
+						<width>448</width>
+						<include>DefaultButtonsValues</include>
+						<visible>!String.IsEmpty(Window(Home).Property(SkinInfo.Movie.Extras.TotalRuntime))</visible>
+					</control>
+					<control type="button">
+						<label>[COLOR $VAR[ThemeLabelColor]]$LOCALIZE[2050]:[/COLOR][CR]$INFO[Window(Home).Property(SkinInfo.Set.Movies.Runtime),, $LOCALIZE[12391]]</label>
+						<width>448</width>
+						<include>DefaultButtonsValues</include>
+						<visible>!String.IsEmpty(Window(Home).Property(SkinInfo.Set.Movies.Runtime))</visible>
+					</control>
+				</control>
 				<control type="textbox" id="70">
 					<label>$VAR[VideoPlotVar]</label>
 					<left>15</left>
@@ -125,26 +155,24 @@
 					<autoscroll time="3000" delay="4000" repeat="5000">Skin.HasSetting(Enable.AutoScroll) + !Control.HasFocus(95561)</autoscroll>
 				</control>
 				<control type="scrollbar" id="95561">
-					<left>450</left>
-					<top>370</top>
-					<width>12</width>
-					<height>408</height>
+					<include content="ScrollbarValues">
+						<param name="left">454</param>
+						<param name="top">370</param>
+						<param name="height">412</param>
+					</include>
 					<onup>PageUp(70)</onup>
 					<ondown>PageUp(70)</ondown>
-					<onleft>50</onleft>
+					<onleft>55</onleft>
 					<onright condition="!Control.IsVisible(615)">4400</onright>
 					<onright condition="Control.IsVisible(615)">615</onright>
-					<texturesliderbackground>colors/black10.png</texturesliderbackground>
-					<texturesliderbar>colors/white25.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
-					<showonepage>false</showonepage>
 				</control>
 			</control>
 			<control type="group">
 				<left>850</left>
 				<top>154</top>
-				<animation effect="slide" end="546,0" time="640" easing="inout" tween="circle" condition="String.IsEqual(Skin.String(TriPanelLayout),$LOCALIZE[31162])">Conditional</animation>
+				<animation effect="slide" end="527,0" time="640" easing="inout" tween="circle" condition="String.IsEqual(Skin.String(TriPanelLayout),$LOCALIZE[31162])">Conditional</animation>
 				<animation effect="zoom" center="850,700" start="100" end="90" time="240" tween="back" reversible="false" condition="String.IsEqual(Skin.String(TriPanelLayout),$LOCALIZE[31162])">Conditional</animation>
+				<visible>!Container.Content(videoextras)</visible>
 				<control type="image">
 					<width>570</width>
 					<height>835</height>
@@ -165,13 +193,27 @@
 				</control>
 			</control>
 			<control type="group">
-				<left>76</left>
+				<left>910</left>
+				<top>178</top>
+				<visible>Container.Content(videoextras)</visible>
+				<control type="image">
+					<width>1000</width>
+					<height>835</height>
+					<aspectratio aligny="bottom" align="right">keep</aspectratio>
+					<fadetime>IconCrossfadeTime</fadetime>
+					<texture background="true">$VAR[FocusedPosterThumbVar]</texture>
+					<bordertexture border="20">thumbs/thumb_shadow.png</bordertexture>
+					<bordersize>20</bordersize>
+				</control>
+			</control>
+			<control type="group">
+				<left>52</left>
 				<top>60</top>
 				<include content="BackPanel">
 					<param name="left">-4</param>
-					<param name="top">86</param>
+					<param name="top">88</param>
 					<param name="width">828</param>
-					<param name="height">850</param>
+					<param name="height">848</param>
 					<param name="texture">colors/black75.png</param>
 				</include>
 				<control type="list" id="55">
@@ -185,10 +227,10 @@
 					<onright condition="!Control.IsVisible(95560) + !Control.IsVisible(95561)">4400</onright>
 					<onup>55</onup>
 					<ondown>55</ondown>
-					<viewtype label="31078">list</viewtype>
+					<viewtype label="$LOCALIZE[31078]">list</viewtype>
 					<pagecontrol>95560</pagecontrol>
 					<preloaditems>2</preloaditems>
-					<visible>!Skin.HasSetting(skinvariables.viewtypes) + [Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(videoversions)] | Skin.HasSetting(skinvariables.viewtypes) + $EXP[Exp_View_55]</visible>
+					<visible>!Skin.HasSetting(Enable_ViewLocking) + [Container.Content(movies) | $EXP[IsTVShowOrSeason] | Container.Content(episodes) | Container.Content(sets) | Container.Content(videoversions)] | Skin.HasSetting(Enable_ViewLocking) + $EXP[ShortcutView_55]</visible>
 					<scrolltime tween="quadratic" easing="out">200</scrolltime>
 					<itemlayout height="70" width="806" condition="Container.Content(movies)">
 						<control type="label">
@@ -499,20 +541,17 @@
 					</focusedlayout>
 				</control>
 				<control type="scrollbar" id="95560">
-					<left>806</left>
-					<top>90</top>
-					<width>14</width>
-					<height>842</height>
+					<include content="ScrollbarValues">
+						<param name="left">806</param>
+						<param name="top">92</param>
+						<param name="height">840</param>
+					</include>
 					<onup>95560</onup>
 					<ondown>95560</ondown>
-					<onleft>50</onleft>
+					<onleft>55</onleft>
 					<onright condition="Control.IsVisible(95561)">95561</onright>
 					<onright condition="!Control.IsVisible(615) + !Control.IsVisible(95561)">4400</onright>
 					<onright condition="Control.IsVisible(615) + !Control.IsVisible(95561)">615</onright>
-					<texturesliderbackground colordiffuse="1AFFFFFF">colors/white50.png</texturesliderbackground>
-					<texturesliderbar colordiffuse="1AFFFFFF">colors/white.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
-					<showonepage>false</showonepage>
 				</control>
 			</control>
 		</control>
@@ -523,15 +562,14 @@
 			<visible>Control.IsVisible(55) + !Window.IsActive(addoninformation)</visible>
 			<include>ViewAnimation</include>
 			<control type="group">
-				<left>1396</left>
+				<left>1408</left>
 				<top>401</top>
-				<control type="image">
-					<left>-32</left>
-					<top>60</top>
-					<width>512</width>
-					<height>487</height>
-					<texture border="40">listpanel_back.png</texture>
-				</control>
+				<include content="BackPanel">
+					<param name="left">-14</param>
+					<param name="top">76</param>
+					<param name="width">478</param>
+					<param name="height">455</param>
+				</include>
 				<control type="grouplist">
 					<top>92</top>
 					<width>448</width>
@@ -578,7 +616,7 @@
 							<colordiffuse>grey2</colordiffuse>
 							<include>MediaFlagValues</include>
 							<texture fallback="flags/rating/empty.png">$INFO[ListItem.UserRating,flags/rating/,.png]</texture>
-							<visible>!String.IsEmpty(ListItem.StarRating)</visible>
+							<visible>!String.IsEmpty(ListItem.UserRating)</visible>
 						</control>
 					</control>
 				</control>
@@ -619,7 +657,7 @@
 						<colordiffuse>grey2</colordiffuse>
 						<include>MediaFlagValues</include>
 						<texture fallback="flags/rating/empty.png">$INFO[ListItem.UserRating,flags/rating/,.png]</texture>
-						<visible>!String.IsEmpty(ListItem.StarRating)</visible>
+						<visible>!String.IsEmpty(ListItem.UserRating)</visible>
 					</control>
 				</control>
 				<control type="grouplist">
@@ -640,20 +678,35 @@
 						<include>DefaultButtonsValues</include>
 						<visible>!String.IsEmpty(ListItem.Property(Artist_Genre))</visible>
 					</control>
-					<control type="textbox">
-						<label>$VAR[MusicPlotVar]</label>
-						<left>15</left>
-						<top>15</top>
-						<width>418</width>
-						<height>300</height>
-						<font>font14_textbox</font>
-						<autoscroll time="3000" delay="4000" repeat="5000">Skin.HasSetting(Enable.AutoScroll)</autoscroll>
-						<include>DefaultButtonsValues</include>
-					</control>
+				</control>
+				<control type="textbox" id="70">
+					<label>$VAR[MusicPlotVar]</label>
+					<left>15</left>
+					<top>272</top>
+					<width>418</width>
+					<height>245</height>
+					<font>font14_textbox</font>
+					<pagecontrol>95563</pagecontrol>
+					<autoscroll time="3000" delay="4000" repeat="5000">Skin.HasSetting(Enable.AutoScroll) + !Control.HasFocus(95563)</autoscroll>
+					<include>DefaultButtonsValues</include>
+					<visible>![Container.Content(songs) | Container.Content(albums)]</visible>
+				</control>
+				<control type="scrollbar" id="95563">
+					<include content="ScrollbarValues">
+						<param name="left">446</param>
+						<param name="top">272</param>
+						<param name="height">255</param>
+					</include>
+					<onup>PageUp(70)</onup>
+					<ondown>PageUp(70)</ondown>
+					<onleft>55</onleft>
+					<onright condition="!Control.IsVisible(615)">4400</onright>
+					<onright condition="Control.IsVisible(615)">615</onright>
+					<visible>![Container.Content(songs) | Container.Content(albums)]</visible>
 				</control>
 			</control>
 			<control type="group">
-				<left>846</left>
+				<left>850</left>
 				<top>419</top>
 				<control type="image">
 					<width>570</width>
@@ -673,26 +726,25 @@
 				</control>
 			</control>
 			<control type="group">
-				<left>76</left>
+				<left>52</left>
 				<top>325</top>
-				<control type="image">
-					<left>-32</left>
-					<top>60</top>
-					<width>870</width>
-					<height>639</height>
-					<texture border="40">listpanel_back.png</texture>
-				</control>
+				<include content="BackPanel">
+					<param name="left">-4</param>
+					<param name="top">88</param>
+					<param name="width">828</param>
+					<param name="height">568</param>
+				</include>
 				<control type="list" id="55">
 					<top>92</top>
 					<width>806</width>
-					<height>575</height>
+					<height>560</height>
 					<onleft>SetProperty(MediaMenu,True,Home)</onleft>
 					<onleft>SetFocus(9050)</onleft>
 					<onright>95560</onright>
 					<onup>55</onup>
 					<ondown>55</ondown>
 					<visible>Container.Content(albums) | Container.Content(artists) | Container.Content(songs) | Container.Content(addons) | [Window.IsActive(music) + Container.Content(files)]</visible>
-					<viewtype label="31078">list</viewtype>
+					<viewtype label="$LOCALIZE[31078]">list</viewtype>
 					<pagecontrol>95560</pagecontrol>
 					<preloaditems>2</preloaditems>
 					<scrolltime tween="quadratic" easing="out">200</scrolltime>
@@ -808,22 +860,20 @@
 					</focusedlayout>
 				</control>
 				<control type="scrollbar" id="95560">
-					<left>808</left>
-					<top>92</top>
-					<width>12</width>
-					<height>575</height>
+					<include content="ScrollbarValues">
+						<param name="left">806</param>
+						<param name="top">92</param>
+						<param name="height">560</param>
+					</include>
 					<onup>95560</onup>
 					<ondown>95560</ondown>
-					<onleft>50</onleft>
-					<onright condition="!Control.IsVisible(615)">4400</onright>
+					<onleft>55</onleft>
+					<onright condition="Control.IsVisible(95563)">95563</onright>
+					<onright condition="!Control.IsVisible(95563) + !Control.IsVisible(615)">4400</onright>
 					<onright condition="Control.IsVisible(615)">615</onright>
-					<texturesliderbackground colordiffuse="1AFFFFFF">colors/white50.png</texturesliderbackground>
-					<texturesliderbar colordiffuse="1AFFFFFF">colors/white.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
-					<showonepage>false</showonepage>
 				</control>
 				<control type="image">
-					<left>822</left>
+					<left>824</left>
 					<top>114</top>
 					<width>40</width>
 					<height>530</height>
@@ -838,15 +888,14 @@
 			<visible>Control.IsVisible(55)</visible>
 			<include>ViewAnimation</include>
 			<control type="group">
-				<left>1396</left>
+				<left>1400</left>
 				<top>136</top>
-				<control type="image">
-					<left>-32</left>
-					<top>60</top>
-					<width>512</width>
-					<height>752</height>
-					<texture border="40">listpanel_back.png</texture>
-				</control>
+				<include content="BackPanel">
+					<param name="left">-6</param>
+					<param name="top">76</param>
+					<param name="width">478</param>
+					<param name="height">720</param>
+				</include>
 				<control type="grouplist">
 					<top>92</top>
 					<width>448</width>
@@ -882,23 +931,20 @@
 					<autoscroll time="3000" delay="4000" repeat="5000">Skin.HasSetting(Enable.AutoScroll) + !Control.HasFocus(95562)</autoscroll>
 				</control>
 				<control type="scrollbar" id="95562">
-					<left>450</left>
-					<top>370</top>
-					<width>12</width>
-					<height>408</height>
+					<include content="ScrollbarValues">
+						<param name="left">454</param>
+						<param name="top">370</param>
+						<param name="height">422</param>
+					</include>
 					<onup>PageUp(70)</onup>
 					<ondown>PageUp(70)</ondown>
-					<onleft>50</onleft>
-					<onright>SetProperty(MediaMenu,True,Home)</onright>
-					<onright>SetFocus(9050)</onright>
-					<texturesliderbackground colordiffuse="1AFFFFFF">colors/white50.png</texturesliderbackground>
-					<texturesliderbar colordiffuse="1AFFFFFF">colors/white.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
-					<showonepage>false</showonepage>
+					<onleft>55</onleft>
+					<onright condition="!Control.IsVisible(615)">4400</onright>
+					<onright condition="Control.IsVisible(615)">615</onright>
 				</control>
 			</control>
 			<control type="group">
-				<left>846</left>
+				<left>850</left>
 				<top>154</top>
 				<control type="image">
 					<width>570</width>
@@ -928,15 +974,14 @@
 				</control>
 			</control>
 			<control type="group">
-				<left>76</left>
+				<left>52</left>
 				<top>60</top>
-				<control type="image">
-					<left>-32</left>
-					<top>60</top>
-					<width>870</width>
-					<height>904</height>
-					<texture border="40">listpanel_back.png</texture>
-				</control>
+				<include content="BackPanel">
+					<param name="left">-4</param>
+					<param name="top">88</param>
+					<param name="width">828</param>
+					<param name="height">848</param>
+				</include>
 				<control type="list" id="55">
 					<top>92</top>
 					<width>806</width>
@@ -946,7 +991,7 @@
 					<onright>95560</onright>
 					<onup>55</onup>
 					<ondown>55</ondown>
-					<viewtype label="31078">list</viewtype>
+					<viewtype label="$LOCALIZE[31078]">list</viewtype>
 					<pagecontrol>95560</pagecontrol>
 					<preloaditems>2</preloaditems>
 					<visible>String.Contains(Container.FolderPath,plugin.program.advanced.launcher)</visible>
@@ -1016,18 +1061,17 @@
 					</focusedlayout>
 				</control>
 				<control type="scrollbar" id="95560">
-					<left>808</left>
-					<top>92</top>
-					<width>12</width>
-					<height>840</height>
+					<include content="ScrollbarValues">
+						<param name="left">806</param>
+						<param name="top">92</param>
+						<param name="height">840</param>
+					</include>
 					<onup>95560</onup>
 					<ondown>95560</ondown>
-					<onleft>50</onleft>
-					<onright>95562</onright>
-					<texturesliderbackground colordiffuse="1AFFFFFF">colors/white50.png</texturesliderbackground>
-					<texturesliderbar colordiffuse="1AFFFFFF">colors/white.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
-					<showonepage>false</showonepage>
+					<onleft>55</onleft>
+					<onright condition="Control.IsVisible(95562)">95562</onright>
+					<onright condition="!Control.IsVisible(615) + !Control.IsVisible(95562)">4400</onright>
+					<onright condition="Control.IsVisible(615) + !Control.IsVisible(95562)">615</onright>
 				</control>
 				<control type="image">
 					<left>822</left>

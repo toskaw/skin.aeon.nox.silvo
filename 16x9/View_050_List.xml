@@ -30,10 +30,10 @@
 					<onright condition="!Control.IsVisible(95060) + !Control.IsVisible(95061)">4400</onright>
 					<onup>50</onup>
 					<ondown>50</ondown>
-					<viewtype label="535">list</viewtype>
+					<viewtype label="$LOCALIZE[535]">list</viewtype>
 					<pagecontrol>95060</pagecontrol>
 					<scrolltime tween="quadratic" easing="out">200</scrolltime>
-					<visible>True + !Skin.HasSetting(skinvariables.viewtypes) | [$EXP[Exp_View_50] + Skin.HasSetting(skinvariables.viewtypes)]</visible>
+					<visible>True + !Skin.HasSetting(Enable_ViewLocking) | [$EXP[ShortcutView_50] + Skin.HasSetting(Enable_ViewLocking)]</visible>
 					<itemlayout height="120" width="1140" condition="Container.Content(movies)">
 						<control type="image">
 							<left>10</left>
@@ -447,6 +447,7 @@
 							<height>105</height>
 							<aspectratio>keep</aspectratio>
 							<texture>$VAR[PosterThumbVar]</texture>
+							<texture background="true">$VAR[StudioIconVar]</texture>
 							<colordiffuse>grey2</colordiffuse>
 						</control>
 						<control type="label">
@@ -494,6 +495,7 @@
 							<height>105</height>
 							<aspectratio>keep</aspectratio>
 							<texture>$VAR[PosterThumbVar]</texture>
+							<texture background="true">$VAR[StudioIconVar]</texture>
 						</control>
 						<control type="label">
 							<left>135</left>
@@ -944,14 +946,14 @@
 					<onright condition="Control.IsVisible(8001) + !Control.IsVisible(95061)">4400</onright>
 					<texturesliderbackground>colors/black.png</texturesliderbackground>
 					<texturesliderbar>colors/white25.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 					<showonepage>false</showonepage>
 				</control>
 			</control>
 			<control type="group">
 				<left>1320</left>
 				<top>200</top>
-				<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(musicvideos) | Container.Content(files) | Container.Content(addons) | Container.Content()</visible>
+				<visible>Container.Content(movies) | Container.Content(videoversions) + !String.IsEqual(ListItem.Label,$LOCALIZE[40211]) | $EXP[IsTVShowOrSeason] | Container.Content(musicvideos) | Container.Content(files) | Container.Content(addons) | Container.Content()</visible>
 				<include>VisibleFadeAnimation</include>
 				<control type="image">
 					<width>570</width>
@@ -964,7 +966,7 @@
 					<visible>Container.Content(musicvideos) | Container.Content(files) | Container.Content(addons) | Container.Content()</visible>
 				</control>
 				<control type="group">
-					<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons)</visible>
+					<visible>Container.Content(movies) | Container.Content(videoversions) | $EXP[IsTVShowOrSeason]</visible>
 					<control type="image">
 						<left>-20</left>
 						<top>-20</top>
@@ -1015,7 +1017,7 @@
 			<control type="group" id="8001">
 				<left>1280</left>
 				<top>125</top>
-				<visible>![Container.Content(movies) | Container.Content(genres) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(musicvideos) | Container.Content() | Container.Content(files) | Container.Content(addons)]</visible>
+				<visible>![Container.Content(movies) | Container.Content(genres) | $EXP[IsTVShowOrSeason] | Container.Content(musicvideos) | Container.Content() | Container.Content(files) | Container.Content(addons)] + ![Container.Content(videoversions) + !String.IsEqual(ListItem.Label,$LOCALIZE[40211])] + !Container.Content(videoextras)</visible>
 				<animation effect="fade" time="250">Visible</animation>
 				<include content="BackPanel">
 					<param name="left">-4</param>
@@ -1076,7 +1078,7 @@
 					<onright condition="Control.IsVisible(615)">615</onright>
 					<texturesliderbackground>colors/black10.png</texturesliderbackground>
 					<texturesliderbar>colors/white25.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 					<showonepage>false</showonepage>
 					<visible>Container.Content(episodes) | Container.Content(videos)</visible>
 				</control>
@@ -1088,7 +1090,7 @@
 					<onright>4400</onright>
 					<texturesliderbackground>colors/black75.png</texturesliderbackground>
 					<texturesliderbar>colors/white25.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 					<showonepage>false</showonepage>
 					<visible>![Container.Content(episodes) | Container.Content(videos)]</visible>
 				</control>
@@ -1098,7 +1100,7 @@
 					<onleft>50</onleft>
 					<onright condition="Control.IsVisible(95063)">95063</onright>
 					<onright condition="!Control.IsVisible(95063)">4400</onright>
-					<viewtype label="535">list</viewtype>
+					<viewtype label="$LOCALIZE[535]">list</viewtype>
 					<pagecontrol>95063</pagecontrol>
 					<scrolltime tween="quadratic" easing="out">200</scrolltime>
 					<visible>![Container.Content(episodes) | Container.Content(videos)]</visible>
@@ -1240,7 +1242,7 @@
 					<onright condition="!Control.IsVisible(95060) + !Control.IsVisible(95061)">4400</onright>
 					<onup>50</onup>
 					<ondown>50</ondown>
-					<viewtype label="535">list</viewtype>
+					<viewtype label="$LOCALIZE[535]">list</viewtype>
 					<pagecontrol>95060</pagecontrol>
 					<scrolltime tween="quadratic" easing="out">200</scrolltime>
 					<itemlayout height="120" width="1140" condition="Container.Content(albums) | Container.Content(songs)">
@@ -1610,8 +1612,8 @@
 					<onleft>50</onleft>
 					<onright condition="!Control.IsVisible(615)">4400</onright>
 					<onright condition="Control.IsVisible(615)">615</onright>
-					<texturesliderbar colordiffuse="$VAR[ThemeLabelColor]">colors/darkgrey.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+					<texturesliderbar>colors/white25.png</texturesliderbar>
+					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 					<showonepage>false</showonepage>
 				</control>
 			</control>
@@ -1637,7 +1639,7 @@
 					<width>570</width>
 					<height>835</height>
 					<aspectratio aligny="bottom">keep</aspectratio>
-					<texture background="true" fallback="special://skin/extras/musicgenres/Default.jpg">$VAR[MusicGenreIconsPathVar]$INFO[ListItem.Label,,.jpg]</texture>
+					<texture background="true" fallback="special://skin/extras/musicgenres/default.jpg">$VAR[MusicGenreIconsPathVar]$INFO[ListItem.Label,,.jpg]</texture>
 					<fadetime>IconCrossfadeTime</fadetime>
 					<bordertexture border="20">thumbs/thumb_shadow.png</bordertexture>
 					<bordersize>20</bordersize>
@@ -1648,7 +1650,7 @@
 					<height>835</height>
 					<aspectratio aligny="top">keep</aspectratio>
 					<fadetime>IconCrossfadeTime</fadetime>
-					<texture diffuse="thumbs/thumb_reflect.png" flipy="true" background="true" fallback="special://skin/extras/musicgenres/Default.jpg">$INFO[ListItem.Label,special://skin/extras/musicgenres/,.jpg]</texture>
+					<texture diffuse="thumbs/thumb_reflect.png" flipy="true" background="true" fallback="special://skin/extras/musicgenres/default.jpg">$INFO[ListItem.Label,special://skin/extras/musicgenres/,.jpg]</texture>
 					<bordersize>20</bordersize>
 				</control>
 			</control>
@@ -1671,8 +1673,8 @@
 					<height>840</height>
 					<onleft>8000</onleft>
 					<onright>4400</onright>
-					<texturesliderbar colordiffuse="$VAR[ThemeLabelColor]">colors/darkgrey.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+					<texturesliderbar>colors/white25.png</texturesliderbar>
+					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 					<showonepage>false</showonepage>
 				</control>
 				<control type="panel" id="8000">
@@ -1683,7 +1685,7 @@
 					<onleft>50</onleft>
 					<onright condition="Control.IsVisible(95063)">95063</onright>
 					<onright condition="!Control.IsVisible(95063)">4400</onright>
-					<viewtype label="535">list</viewtype>
+					<viewtype label="$LOCALIZE[535]">list</viewtype>
 					<pagecontrol>95063</pagecontrol>
 					<scrolltime tween="quadratic" easing="out">200</scrolltime>
 					<animation effect="fade" start="100" end="0" time="150" condition="Container(8000).IsUpdating">Conditional</animation>
@@ -1779,7 +1781,7 @@
 					<onright>95060</onright>
 					<onup>50</onup>
 					<ondown>50</ondown>
-					<viewtype label="535">list</viewtype>
+					<viewtype label="$LOCALIZE[535]">list</viewtype>
 					<pagecontrol>95060</pagecontrol>
 					<scrolltime tween="quadratic" easing="out">200</scrolltime>
 					<itemlayout height="120" width="1140">
@@ -1938,7 +1940,7 @@
 					<onright>SetFocus(9050)</onright>
 					<texturesliderbackground>colors/black.png</texturesliderbackground>
 					<texturesliderbar>colors/white25.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 					<showonepage>false</showonepage>
 				</control>
 			</control>
@@ -1981,7 +1983,7 @@
 					<onright>95060</onright>
 					<onup>50</onup>
 					<ondown>50</ondown>
-					<viewtype label="535">list</viewtype>
+					<viewtype label="$LOCALIZE[535]">list</viewtype>
 					<pagecontrol>95060</pagecontrol>
 					<scrolltime tween="quadratic" easing="out">200</scrolltime>
 					<itemlayout height="120" width="1140" condition="Container.Content(addons)">
@@ -2175,7 +2177,7 @@
 					<onright>9002</onright>
 					<texturesliderbackground>colors/black.png</texturesliderbackground>
 					<texturesliderbar>colors/white25.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 					<showonepage>false</showonepage>
 				</control>
 			</control>
@@ -2221,10 +2223,10 @@
 					<onright condition="!Control.IsVisible(95060) + !Control.IsVisible(95061)">4400</onright>
 					<onup>50</onup>
 					<ondown>50</ondown>
-					<viewtype label="535">list</viewtype>
+					<viewtype label="$LOCALIZE[535]">list</viewtype>
 					<pagecontrol>95060</pagecontrol>
 					<scrolltime tween="quadratic" easing="out">200</scrolltime>
-					<visible>True + !Skin.HasSetting(skinvariables.viewtypes) | [$EXP[Exp_View_50] + Skin.HasSetting(skinvariables.viewtypes)]</visible>
+					<visible>True + !Skin.HasSetting(Enable_ViewLocking) | [$EXP[ShortcutView_50] + Skin.HasSetting(Enable_ViewLocking)]</visible>
 					<itemlayout height="60" width="1140" condition="!Container.Content(addons)">
 						<control type="label">
 							<left>30</left>
@@ -2376,7 +2378,7 @@
 					<onright condition="Control.IsVisible(8001) + !Control.IsVisible(95061)">4400</onright>
 					<texturesliderbackground>colors/black.png</texturesliderbackground>
 					<texturesliderbar>colors/white25.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 					<showonepage>false</showonepage>
 				</control>
 			</control>
@@ -2421,7 +2423,7 @@
 			<control type="group" id="8001">
 				<left>1280</left>
 				<top>-40</top>
-				<visible>Skin.HasSetting(SlimList.Info) + ![Container.Content(movies) | Container.Content(genres) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(musicvideos) | Container.Content() | Container.Content(files) | Container.Content(addons)]</visible>
+				<visible>Skin.HasSetting(SlimList.Info) + ![Container.Content(movies) | Container.Content(genres) | $EXP[IsTVShowOrSeason] | Container.Content(musicvideos) | Container.Content() | Container.Content(files) | Container.Content(addons)]</visible>
 				<include>VisibleFadeAnimation</include>
 				<control type="image">
 					<top>148</top>
@@ -2439,14 +2441,12 @@
 					<bordersize>32</bordersize>
 					<visible>Container.Content(episodes) | Container.Content(videos)</visible>
 				</control>
-				<control type="image">
-					<left>32</left>
-					<top>406</top>
-					<width>506</width>
-					<height>60</height>
-					<texture border="1">separator2.png</texture>
-					<visible>Container.Content(episodes) | Container.Content(videos)</visible>
-				</control>
+				<include content="PanelDivider">
+					<param name="left">32</param>
+					<param name="top">464</param>
+					<param name="width">506</param>
+					<param name="visible">Container.Content(episodes) | Container.Content(videos)</param>
+				</include>
 				<control type="button">
 					<top>465</top>
 					<left>32</left>
@@ -2460,14 +2460,12 @@
 					<enable>no</enable>
 					<visible>Container.Content(videos) + !String.IsEmpty(ListItem.Date)</visible>
 				</control>
-				<control type="image">
-					<left>32</left>
-					<top>500</top>
-					<width>506</width>
-					<height>60</height>
-					<texture border="1">separator2.png</texture>
-					<visible>Container.Content(episodes) | Container.Content(videos)</visible>
-				</control>
+				<include content="PanelDivider">
+					<param name="left">32</param>
+					<param name="top">544</param>
+					<param name="width">506</param>
+					<param name="visible">Container.Content(episodes) | Container.Content(videos)</param>
+				</include>
 				<control type="group">
 					<top>465</top>
 					<visible>Container.Content(episodes)</visible>
@@ -2516,7 +2514,7 @@
 					<onright condition="Control.IsVisible(615)">615</onright>
 					<texturesliderbackground colordiffuse="1AFFFFFF">colors/white50.png</texturesliderbackground>
 					<texturesliderbar colordiffuse="1AFFFFFF">colors/white.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 					<showonepage>false</showonepage>
 					<visible>Container.Content(episodes) | Container.Content(videos)</visible>
 				</control>
@@ -2529,7 +2527,7 @@
 					<onright>4400</onright>
 					<texturesliderbackground colordiffuse="1AFFFFFF">colors/white50.png</texturesliderbackground>
 					<texturesliderbar colordiffuse="1AFFFFFF">colors/white.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 					<showonepage>false</showonepage>
 					<visible>![Container.Content(episodes) | Container.Content(videos)]</visible>
 				</control>
@@ -2541,7 +2539,7 @@
 					<onleft>50</onleft>
 					<onright condition="Control.IsVisible(95063)">95063</onright>
 					<onright condition="!Control.IsVisible(95063)">4400</onright>
-					<viewtype label="535">list</viewtype>
+					<viewtype label="$LOCALIZE[535]">list</viewtype>
 					<pagecontrol>95063</pagecontrol>
 					<scrolltime tween="quadratic" easing="out">200</scrolltime>
 					<visible>![Container.Content(episodes) | Container.Content(videos)]</visible>
@@ -2680,7 +2678,7 @@
 					<onright>95060</onright>
 					<onup>50</onup>
 					<ondown>50</ondown>
-					<viewtype label="535">list</viewtype>
+					<viewtype label="$LOCALIZE[535]">list</viewtype>
 					<pagecontrol>95060</pagecontrol>
 					<scrolltime tween="quadratic" easing="out">200</scrolltime>
 					<itemlayout height="60" width="1140" condition="Container.Content(albums) | Container.Content(songs)">
@@ -2801,7 +2799,7 @@
 					<onright>SetFocus(9050)</onright>
 					<texturesliderbackground colordiffuse="1AFFFFFF">colors/white50.png</texturesliderbackground>
 					<texturesliderbar colordiffuse="1AFFFFFF">colors/white.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 					<showonepage>false</showonepage>
 				</control>
 			</control>
@@ -2853,7 +2851,7 @@
 					<onright>95060</onright>
 					<onup>50</onup>
 					<ondown>50</ondown>
-					<viewtype label="535">list</viewtype>
+					<viewtype label="$LOCALIZE[535]">list</viewtype>
 					<pagecontrol>95060</pagecontrol>
 					<scrolltime tween="quadratic" easing="out">200</scrolltime>
 					<itemlayout height="60" width="1140">
@@ -2931,7 +2929,7 @@
 					<onright>SetFocus(9050)</onright>
 					<texturesliderbackground colordiffuse="1AFFFFFF">colors/white50.png</texturesliderbackground>
 					<texturesliderbar colordiffuse="1AFFFFFF">colors/white.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 					<showonepage>false</showonepage>
 				</control>
 			</control>

@@ -8,11 +8,11 @@
 		</include>
 		<control type="group">
 			<left>206</left>
-			<top>166</top>
+			<top>136</top>
 			<visible>!Window.IsVisible(smartplaylistrule)</visible>
 			<include>VisibleFadeAnimation</include>
 			<include content="DialogPanel">
-				<param name="height">747</param>
+				<param name="height">807</param>
 				<param name="header_label">$VAR[DialogSettingsHeaderVar]</param>
 				<param name="buttons_ondown">9000</param>
 				<param name="close_onclick">SendClick(21)</param>
@@ -51,13 +51,11 @@
 						<texturefocus />
 					</control>
 				</control>
-				<control type="image">
-					<left>1</left>
-					<top>187</top>
-					<width>1498</width>
-					<height>1</height>
-					<texture colordiffuse="grey4">colors/white.png</texture>
-				</control>
+				<include content="PanelDivider">
+					<param name="left">1</param>
+					<param name="top">187</param>
+					<param name="width">1498</param>
+				</include>
 				<control type="panel" id="10">
 					<description>Rules List Control</description>
 					<top>188</top>
@@ -93,20 +91,16 @@
 						</control>
 					</focusedlayout>
 				</control>
-				<control type="image">
-					<left>1</left>
-					<top>368</top>
-					<width>1498</width>
-					<height>1</height>
-					<texture colordiffuse="grey4">colors/white.png</texture>
-				</control>
-				<control type="image">
-					<left>1190</left>
-					<top>188</top>
-					<width>1</width>
-					<height>180</height>
-					<texture colordiffuse="grey4">colors/white.png</texture>
-				</control>
+				<include content="PanelDivider">
+					<param name="left">1</param>
+					<param name="top">368</param>
+					<param name="width">1498</param>
+				</include>
+				<include content="PanelDivider">
+					<param name="left">1190</param>
+					<param name="top">188</param>
+					<param name="height">180</param>
+				</include>
 				<control type="grouplist" id="9001">
 					<right>214</right>
 					<top>188</top>
@@ -139,7 +133,7 @@
 				</control>
 				<control type="grouplist" id="9002">
 					<top>369</top>
-					<height>240</height>
+					<height>300</height>
 					<onleft>97</onleft>
 					<onup>10</onup>
 					<ondown>19</ondown>
@@ -151,6 +145,10 @@
 						<width>1500</width>
 						<label>$LOCALIZE[21427]</label>
 					</control>
+					<control type="button" id="25">
+						<width>1500</width>
+						<label>$LOCALIZE[20479]</label>
+					</control>
 					<control type="button" id="18">
 						<width>1500</width>
 						<label>$LOCALIZE[21429]</label>
@@ -161,9 +159,8 @@
 					</control>
 				</control>
 				<control type="button" id="19">
-					<top>609</top>
+					<top>669</top>
 					<width>1191</width>
-					<height>60</height>
 					<align>right</align>
 					<onleft>97</onleft>
 					<onright condition="Control.IsEnabled(24)">24</onright>
@@ -171,18 +168,17 @@
 					<ondown>22</ondown>
 				</control>
 				<control type="label">
-					<top>609</top>
+					<top>669</top>
 					<width>1500</width>
 					<height>60</height>
 					<font>font14</font>
-					<textcolor>white</textcolor>
 					<textoffsetx>15</textoffsetx>
 					<label>$LOCALIZE[580]</label>
 					<animation effect="fade" start="100" end="95" condition="!Control.HasFocus(19)">Conditional</animation>
 				</control>
 				<control type="radiobutton" id="24">
 					<right>214</right>
-					<top>609</top>
+					<top>669</top>
 					<width>309</width>
 					<align>right</align>
 					<radioposx>204</radioposx>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
+	<!-- kdk-ignore-file: labels; debug overlay -->
 	<include name="DebugInfo">
 		<control type="grouplist">
 			<left>20</left>
@@ -111,8 +112,8 @@
 	</include>
 	<include name="DebugGrid">
 		<control type="image">
-			<width>$INFO[System.ScreenWidth]</width>
-			<height>$INFO[System.ScreenHeight]</height>
+			<width>1920</width>
+			<height>1080</height>
 			<texture>special://skin/extras/debuggrid1080.png</texture>
 			<visible>Skin.HasSetting(DebugGrid)</visible>
 		</control>
@@ -167,36 +168,6 @@
 					<texturenofocus>colors/black75.png</texturenofocus>
 					<label>$INFO[Container.ListItem.FolderPath,[B],[/B]]</label>
 					<visible>!String.IsEmpty(Container.ListItem.FolderPath)</visible>
-				</control>
-				<control type="button">
-					<width>auto</width>
-					<textcolor>chartreuse</textcolor>
-					<shadowcolor>shadow</shadowcolor>
-					<font>font10</font>
-					<texturefocus>colors/black75.png</texturefocus>
-					<texturenofocus>colors/black75.png</texturenofocus>
-					<label>Timer startbusyspinner: $INFO[Skin.TimerElapsedSecs(startbusyspinner)]</label>
-					<visible>Skin.TimerIsRunning(startbusyspinner)</visible>
-				</control>
-				<control type="button">
-					<width>auto</width>
-					<textcolor>chartreuse</textcolor>
-					<shadowcolor>shadow</shadowcolor>
-					<font>font10</font>
-					<texturefocus>colors/black75.png</texturefocus>
-					<texturenofocus>colors/black75.png</texturenofocus>
-					<label>Timer selectactor: $INFO[Skin.TimerElapsedSecs(selectactor)]</label>
-					<visible>Skin.TimerIsRunning(selectactor)</visible>
-				</control>
-				<control type="button">
-					<width>auto</width>
-					<textcolor>chartreuse</textcolor>
-					<shadowcolor>shadow</shadowcolor>
-					<font>font10</font>
-					<texturefocus>colors/black75.png</texturefocus>
-					<texturenofocus>colors/black75.png</texturenofocus>
-					<label>Timer resetfocus1102: $INFO[Skin.TimerElapsedSecs(resetfocus1102)]</label>
-					<visible>Skin.TimerIsRunning(resetfocus1102)</visible>
 				</control>
 			</control>
 		</definition>

@@ -156,21 +156,17 @@
 				<height>695</height>
 				<textcolor>grey</textcolor>
 				<pagecontrol>60</pagecontrol>
-				<autoscroll>5000</autoscroll>
+				<autoscroll time="3000" delay="5000" repeat="5000">Skin.HasSetting(Enable.AutoScroll) + !Control.HasFocus(60)</autoscroll>
 			</control>
 			<control type="scrollbar" id="60">
-				<left>1824</left>
-				<top>32</top>
-				<width>14</width>
-				<height>719</height>
+				<include content="ScrollbarValues">
+					<param name="left">1824</param>
+					<param name="top">32</param>
+					<param name="height">720</param>
+				</include>
 				<onleft>9000</onleft>
-				<onright>9000</onright>
 				<ondown>60</ondown>
 				<onup>60</onup>
-				<showonepage>false</showonepage>
-				<texturesliderbackground>colors/black90.png</texturesliderbackground>
-				<texturesliderbar colordiffuse="$VAR[ThemeLabelColor]" border="1">scrollbar/texturesliderbar2.png</texturesliderbar>
-				<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
 				<visible>Control.IsVisible(30)</visible>
 			</control>
 			<control type="group" id="102">
@@ -195,13 +191,11 @@
 					<label>$LOCALIZE[12397][CR][I][B]$LOCALIZE[12398][/B][/I]</label>
 				</control>
 			</control>
-			<control type="image">
-				<left>81</left>
-				<top>752</top>
-				<width>1757</width>
-				<height>1</height>
-				<texture colordiffuse="grey4">colors/white.png</texture>
-			</control>
+			<include content="PanelDivider">
+				<param name="left">81</param>
+				<param name="top">752</param>
+				<param name="width">1757</param>
+			</include>
 			<control type="image">
 				<left>81</left>
 				<top>752</top>

@@ -17,13 +17,13 @@
 		<textcolor>white</textcolor>
 		<selectedcolor>$VAR[ThemeLabelColor]</selectedcolor>
 		<disabledcolor>grey3</disabledcolor>
-		<scrollspeed>60</scrollspeed>
+		<scrollspeed>40</scrollspeed>
 	</default>
 	<default type="fadelabel">
 		<font>font13</font>
 		<textcolor>white</textcolor>
 		<disabledcolor>grey3</disabledcolor>
-		<scrollspeed>60</scrollspeed>
+		<scrollspeed>40</scrollspeed>
 	</default>
 	<default type="button">
 		<width>450</width>
@@ -63,8 +63,9 @@
 		<disabledcolor>grey3</disabledcolor>
 		<aligny>center</aligny>
 		<pulseonselect>false</pulseonselect>
-		<width>1381</width>
+		<width>1387</width>
 		<height>81</height>
+		<colorposx>1257</colorposx>
 		<colorwidth>100</colorwidth>
 		<colorheight>40</colorheight>
 		<texturecolormask>colors/white.png</texturecolormask>
@@ -119,7 +120,6 @@
 		<textoffsetx>0</textoffsetx>
 		<textoffsety>0</textoffsety>
 		<aligny>center</aligny>
-		<pulseonselect>false</pulseonselect>
 	</default>
 	<default type="spincontrolex">
 		<width>450</width>
@@ -160,11 +160,10 @@
 		<focusedcolor>white</focusedcolor>
 		<disabledcolor>grey3</disabledcolor>
 		<pulseonselect>false</pulseonselect>
-		<scrollspeed>60</scrollspeed>
+		<scrollspeed>40</scrollspeed>
 	</default>
 	<default type="mover">
 		<texturefocus colordiffuse="$VAR[HighlightBarColor]" border="1">colors/white50.png</texturefocus>
-		<pulseonselect>false</pulseonselect>
 		<movingspeed acceleration="180" maxvelocity="300" resettimeout="200" delta="1">
 			<eventconfig type="up" />
 			<eventconfig type="down" />
@@ -174,7 +173,6 @@
 	</default>
 	<default type="resize">
 		<texturefocus colordiffuse="$VAR[HighlightBarColor]" border="1">colors/white50.png</texturefocus>
-		<pulseonselect>false</pulseonselect>
 	</default>
 	<default type="edit">
 		<width>450</width>

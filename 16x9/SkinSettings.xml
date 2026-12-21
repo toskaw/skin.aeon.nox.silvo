@@ -5,8 +5,8 @@
 	<onload>ClearProperty(MediaMenu,Home)</onload>
 	<onunload>ClearProperty(MediaMenu,Home)</onunload>
 	<onunload>ClearProperty(Window.HasSettings,Home)</onunload>
-	<onunload condition="!String.IsEmpty(Skin.String(FanartTimePerImage)) + System.AddonIsEnabled(script.grab.fanart)">RunScript(script.grab.fanart,mode=random,refresh=$INFO[Skin.String(FanartTimePerImage)])</onunload>
-	<onunload condition="String.IsEmpty(Skin.String(FanartTimePerImage)) + System.AddonIsEnabled(script.grab.fanart)">RunScript(script.grab.fanart,mode=random,refresh=7)</onunload>
+	<onunload condition="!String.IsEmpty(Skin.String(FanartTimePerImage)) + Skin.HasSetting(SkinInfo.EnableSlideshow) + !String.IsEqual(Skin.String(SkinInfo.SlideshowRefreshInterval),Skin.String(FanartTimePerImage))">Skin.SetString(SkinInfo.SlideshowRefreshInterval,$INFO[Skin.String(FanartTimePerImage)])</onunload>
+	<onunload condition="String.IsEmpty(Skin.String(FanartTimePerImage)) + Skin.HasSetting(SkinInfo.EnableSlideshow) + !String.IsEqual(Skin.String(SkinInfo.SlideshowRefreshInterval),7)">Skin.SetString(SkinInfo.SlideshowRefreshInterval,7)</onunload>
 	<controls>
 		<control type="group">
 			<animation effect="fade" time="500" delay="400" condition="Window.Previous(Home)">WindowOpen</animation>
@@ -41,13 +41,10 @@
 				<height>820</height>
 				<texture colordiffuse="$VAR[ThemeFloorGlowBarColor]">floor.png</texture>
 			</control>
-			<control type="image">
-				<left>55</left>
-				<top>860</top>
-				<width>400</width>
-				<height>130</height>
-				<texture>aeon-nox-logo.png</texture>
-			</control>
+			<include content="AeonNoxLogo">
+				<param name="left">68</param>
+				<param name="top">884</param>
+			</include>
 			<control type="label">
 				<left>55</left>
 				<top>970</top>
@@ -150,19 +147,19 @@
 						<visible>Container(9000).HasFocus(1)</visible>
 						<control type="button" id="10000">
 							<include>SettingsButtonCommonValues</include>
-							<label>31911</label>
-							<onclick>RunScript(script.skinshortcuts,type=manage&amp;group=mainmenu)</onclick>
+							<label>$LOCALIZE[31911]</label>
+							<onclick>RunScript(script.skinshortcuts,type=manage&amp;menu=mainmenu)</onclick>
 						</control>
 						<control type="button" id="10001">
 							<include>SettingsButtonCommonValues</include>
-							<label>31913</label>
+							<label>$LOCALIZE[31913]</label>
 							<label2>[COLOR $VAR[ThemeLabelColor]]$VAR[CenterMainMenuVar][/COLOR]</label2>
 							<onclick>Skin.ToggleSetting(centermainmenu)</onclick>
 							<visible>!String.IsEqual(Skin.String(MainMenu.Layout),vertical)</visible>
 						</control>
 						<control type="button" id="10002">
 							<include>SettingsButtonCommonValues</include>
-							<label>31928</label>
+							<label>$LOCALIZE[31928]</label>
 							<label2>[COLOR $VAR[ThemeLabelColor]]$VAR[MainMenuLayoutVar][/COLOR]</label2>
 							<onclick>SetProperty(CustomSelect,mainmenulayout,Home)</onclick>
 							<onclick>ActivateWindow(1129)</onclick>
@@ -244,15 +241,14 @@
 						<control type="radiobutton" id="10013">
 							<include>SettingsButtonCommonValues</include>
 							<label>$LOCALIZE[31158]</label>
-							<onclick>Skin.ToggleSetting(Disable.SearchButton)</onclick>
-							<selected>Skin.HasSetting(Disable.SearchButton)</selected>
-							<visible>System.AddonIsEnabled(script.globalsearch)</visible>
+							<onclick>Skin.ToggleSetting(Enable.SearchButton)</onclick>
+							<selected>Skin.HasSetting(Enable.SearchButton)</selected>
 							<visible>!Skin.HasSetting(HideSystemBars)</visible>
 						</control>
 						<control type="button" id="10014">
 							<include>SettingsButtonCommonValues</include>
-							<label>31978</label>
-							<onclick>RunScript(script.skinshortcuts,type=resetall)</onclick>
+							<label>$LOCALIZE[31978]</label>
+							<onclick>RunScript(script.skinshortcuts,type=reset,menu=mainmenu)</onclick>
 						</control>
 					</control>
 					<control type="grouplist" id="9002">
@@ -263,9 +259,8 @@
 						<control type="radiobutton" id="20000">
 							<include>SettingsButtonCommonValues</include>
 							<label>$LOCALIZE[31154]</label>
-							<onclick>Skin.ToggleSetting(Enable.ArtistSlideshowOnHome)</onclick>
-							<selected>Skin.HasSetting(Enable.ArtistSlideshowOnHome)</selected>
-							<visible>System.AddonIsEnabled(script.artistslideshow)</visible>
+							<onclick>Skin.ToggleSetting(Enable.ArtistFanartOnHome)</onclick>
+							<selected>Skin.HasSetting(Enable.ArtistFanartOnHome)</selected>
 						</control>
 						<control type="radiobutton" id="20001">
 							<include>SettingsButtonCommonValues</include>
@@ -281,13 +276,13 @@
 						</control>
 						<control type="radiobutton" id="20003">
 							<include>SettingsButtonCommonValues</include>
-							<label>20083</label>
+							<label>$LOCALIZE[20083]</label>
 							<onclick>Skin.ToggleSetting(Disable.Musicinfo)</onclick>
 							<selected>!Skin.HasSetting(Disable.Musicinfo)</selected>
 						</control>
 						<control type="radiobutton" id="20004">
 							<include>SettingsButtonCommonValues</include>
-							<label>20176</label>
+							<label>$LOCALIZE[20176]</label>
 							<onclick>Skin.ToggleSetting(Disable.Videoinfo)</onclick>
 							<selected>!Skin.HasSetting(Disable.Videoinfo)</selected>
 						</control>
@@ -299,13 +294,13 @@
 						<visible>Container(9000).HasFocus(3)</visible>
 						<control type="button" id="30000">
 							<include>SettingsButtonCommonValues</include>
-							<label>31911</label>
-							<onclick>RunScript(script.skinshortcuts,type=manage&amp;group=mainmenu)</onclick>
+							<label>$LOCALIZE[31943]</label>
+							<onclick>ActivateWindow(1127)</onclick>
 						</control>
 						<control type="button" id="30001">
 							<include>SettingsButtonCommonValues</include>
 							<label>$LOCALIZE[31624]</label>
-							<onclick>RunScript(script.skinshortcuts,type=manage&amp;group=buttonmenu)</onclick>
+							<onclick>RunScript(script.skinshortcuts,type=manage&amp;menu=buttonmenu)</onclick>
 						</control>
 						<control type="button" id="30002">
 							<include>SettingsButtonCommonValues</include>
@@ -369,54 +364,54 @@
 						<height>810</height>
 						<onleft>9000</onleft>
 						<visible>Container(9000).HasFocus(4)</visible>
-						<control type="radiobutton" id="40000">
+						<control type="button" id="40000">
+							<include>SettingsButtonCommonValues</include>
+							<label>$LOCALIZE[31192]</label>
+							<label2>[COLOR $VAR[ThemeLabelColor]]$VAR[DefaultBackgroundLabelVar][/COLOR]</label2>
+							<onclick>SetProperty(CustomSelect,defaultbackground,Home)</onclick>
+							<onclick>ActivateWindow(1129)</onclick>
+						</control>
+						<control type="radiobutton" id="40001">
 							<include>SettingsButtonCommonValues</include>
 							<label>$LOCALIZE[31469]</label>
 							<onclick>Skin.ToggleSetting(Disable.TopBar)</onclick>
 							<selected>Skin.HasSetting(Disable.TopBar)</selected>
 						</control>
-						<control type="button" id="40001">
+						<control type="button" id="40002">
 							<include>SettingsButtonCommonValues</include>
-							<label>31371</label>
+							<label>$LOCALIZE[31371]</label>
 							<label2>[COLOR $VAR[ThemeLabelColor]]$VAR[ViewPlotLocalizeVar][/COLOR]</label2>
 							<onclick>Skin.ToggleSetting(ViewInfoPlotToggle)</onclick>
 						</control>
-						<control type="button" id="40002">
+						<control type="button" id="40003">
 							<include>SettingsButtonCommonValues</include>
 							<label>$LOCALIZE[31574]</label>
 							<label2>[COLOR $VAR[ThemeLabelColor]]$VAR[ViewSetPlotLocalizeVar][/COLOR]</label2>
 							<onclick>Skin.ToggleSetting(ViewSetPlotToggle)</onclick>
 						</control>
-						<control type="radiobutton" id="40003">
+						<control type="radiobutton" id="40004">
 							<include>SettingsButtonCommonValues</include>
-							<label>20189</label>
+							<label>$LOCALIZE[20189]</label>
 							<onclick>Skin.ToggleSetting(Enable.AutoScroll)</onclick>
 							<selected>Skin.HasSetting(Enable.AutoScroll)</selected>
 						</control>
-						<control type="radiobutton" id="40004">
+						<control type="radiobutton" id="40005">
 							<include>SettingsButtonCommonValues</include>
-							<label>31124</label>
+							<label>$LOCALIZE[31124]</label>
 							<onclick>Skin.ToggleSetting(Disable.ShowBackgroundVideo)</onclick>
 							<selected>!Skin.HasSetting(Disable.ShowBackgroundVideo)</selected>
 						</control>
-						<control type="radiobutton" id="40005">
+						<control type="radiobutton" id="40006">
 							<include>SettingsButtonCommonValues</include>
-							<label>31125</label>
+							<label>$LOCALIZE[31125]</label>
 							<onclick>Skin.ToggleSetting(Disable.ShowBackgroundVis)</onclick>
 							<selected>!Skin.HasSetting(Disable.ShowBackgroundVis)</selected>
 						</control>
-						<control type="radiobutton" id="40006">
+						<control type="radiobutton" id="40007">
 							<include>SettingsButtonCommonValues</include>
 							<label>$LOCALIZE[31291]</label>
 							<onclick>Skin.ToggleSetting(Disable.ScrollLabel)</onclick>
 							<selected>Skin.HasSetting(Disable.ScrollLabel)</selected>
-						</control>
-						<control type="button" id="40007">
-							<include>SettingsButtonCommonValues</include>
-							<label>$LOCALIZE[31192]</label>
-							<label2>[COLOR $VAR[ThemeLabelColor]]$INFO[Skin.String(CustomDefaultBackground.path)][/COLOR]</label2>
-							<onclick>SetProperty(CustomSelect,defaultbackground,Home)</onclick>
-							<onclick>ActivateWindow(1129)</onclick>
 						</control>
 						<control type="radiobutton" id="40008">
 							<include>SettingsButtonCommonValues</include>
@@ -433,26 +428,25 @@
 						<control type="radiobutton" id="50000">
 							<include>SettingsButtonCommonValues</include>
 							<label>$LOCALIZE[31003]</label>
-							<onclick>Skin.ToggleSetting(skinvariables.viewtypes)</onclick>
-							<selected>Skin.HasSetting(skinvariables.viewtypes)</selected>
-							<visible>System.AddonIsEnabled(script.skinvariables)</visible>
+							<onclick>Skin.ToggleSetting(Enable_ViewLocking)</onclick>
+							<selected>Skin.HasSetting(Enable_ViewLocking)</selected>
 						</control>
 						<control type="button" id="50001">
 							<include>SettingsButtonCommonValues</include>
 							<label>   - $LOCALIZE[31615]</label>
-							<onclick>RunScript(script.skinvariables,action=buildviews,configure)</onclick>
-							<visible>System.AddonIsEnabled(script.skinvariables) + Skin.HasSetting(skinvariables.viewtypes)</visible>
+							<onclick>RunScript(script.skinshortcuts,type=viewselect)</onclick>
+							<visible>Skin.HasSetting(Enable_ViewLocking)</visible>
 						</control>
 						<control type="button" id="50002">
 							<include>SettingsButtonCommonValues</include>
-							<label>31939</label>
+							<label>$LOCALIZE[31939]</label>
 							<label2>[COLOR $VAR[ThemeLabelColor]]$VAR[InfoPanelDelayLocalizeVar][/COLOR]</label2>
 							<onclick condition="Skin.HasSetting(Enable.ManualInfoPanel)">Skin.Reset(Enable.ManualInfoPanel)</onclick>
 							<onclick>$VAR[InfoPanelDelayOnclickVar]</onclick>
 						</control>
 						<control type="radiobutton" id="50003">
 							<include>SettingsButtonCommonValues</include>
-							<label>31941</label>
+							<label>$LOCALIZE[31941]</label>
 							<onclick>SetProperty(OfferReloadAfterConfirm,kiosk_mode,Home)</onclick>
 							<onclick>ActivateWindow(1126)</onclick>
 							<selected>Skin.HasSetting(KioskMode.Enabled)</selected>
@@ -463,20 +457,21 @@
 							<onclick>Skin.ToggleSetting(Disable.MultiSearch)</onclick>
 							<selected>Skin.HasSetting(Disable.MultiSearch)</selected>
 						</control>
-						<control type="button" id="50005">
+						<control type="radiobutton" id="50005">
 							<include>SettingsButtonCommonValues</include>
-							<label>31943</label>
-							<onclick>ActivateWindow(1127)</onclick>
+							<label>$LOCALIZE[31119]</label>
+							<onclick>Skin.ToggleSetting(Disable.MusicVideo.OnlineMetadata)</onclick>
+							<selected>!Skin.HasSetting(Disable.MusicVideo.OnlineMetadata)</selected>
 						</control>
 						<control type="button" id="50006">
 							<include>SettingsButtonCommonValues</include>
-							<label>31094</label>
+							<label>$LOCALIZE[31094]</label>
 							<label2>[COLOR $VAR[ThemeLabelColor]]$VAR[SlimListSettingVar][/COLOR]</label2>
 							<onclick>Skin.ToggleSetting(Enable.SlimList)</onclick>
 						</control>
 						<control type="radiobutton" id="50007">
 							<include>SettingsButtonCommonValues</include>
-							<label>31961</label>
+							<label>$LOCALIZE[31961]</label>
 							<onclick>Skin.ToggleSetting(Enable.HideRatings)</onclick>
 							<selected>Skin.HasSetting(Enable.HideRatings)</selected>
 						</control>
@@ -485,6 +480,7 @@
 							<include>SettingsButtonCommonValues</include>
 							<label>$LOCALIZE[31282]</label>
 							<onclick>SetProperty(CustomSelect,startupintro,Home)</onclick>
+							<onclick>SetProperty(UseCustomSelectSmallBackPanel,True,Home)</onclick>
 							<label2>[COLOR $VAR[ThemeLabelColor]]$INFO[Skin.String(StartupIntro)][/COLOR]</label2>
 							<onclick>ActivateWindow(1129)</onclick>
 						</control>
@@ -502,45 +498,51 @@
 						<onleft>9000</onleft>
 						<visible>Container(9000).HasFocus(6)</visible>
 						<control type="button" id="60000">
-							<label>31736</label>
+							<label>$LOCALIZE[31736]</label>
 							<label2>[COLOR $VAR[ThemeLabelColor]]$VAR[WidgetTransLabelVar]%[/COLOR]</label2>
 							<onclick>SetProperty(CustomSelect,widgetopacity,Home)</onclick>
 							<onclick>ActivateWindow(1129)</onclick>
 							<include>SettingsButtonCommonValues</include>
 						</control>
 						<control type="radiobutton" id="60001">
-							<label>31737</label>
+							<label>$LOCALIZE[31737]</label>
 							<onclick>Skin.ToggleSetting(Enable.GlobalWidgetBack)</onclick>
 							<selected>Skin.HasSetting(Enable.GlobalWidgetBack)</selected>
 							<include>SettingsButtonCommonValues</include>
 						</control>
 						<control type="button" id="60002">
 							<label>   - $LOCALIZE[31702]</label>
-							<label2>[COLOR $VAR[ThemeLabelColor]]$VAR[WidgetBackLabelVar][/COLOR]</label2>
+							<label2>[COLOR $VAR[ThemeLabelColor]]$VAR[GlobalWidgetBackLabelVar][/COLOR]</label2>
 							<visible>Skin.HasSetting(Enable.GlobalWidgetBack)</visible>
 							<onclick>SetProperty(CustomSelect,widgetback,Home)</onclick>
 							<onclick>ActivateWindow(1129)</onclick>
 							<include>SettingsButtonCommonValues</include>
 						</control>
 						<control type="radiobutton" id="60003">
-							<label>31738</label>
+							<label>$LOCALIZE[31738]</label>
 							<onclick>Skin.ToggleSetting(Enable.ListWidgetAutoscroll)</onclick>
 							<selected>Skin.HasSetting(Enable.ListWidgetAutoscroll)</selected>
 							<include>SettingsButtonCommonValues</include>
 						</control>
 						<control type="button" id="60004">
-							<label>31740</label>
+							<label>$LOCALIZE[31740]</label>
 							<label2>[COLOR $VAR[ThemeLabelColor]]$VAR[WidgetCaseInfoVar][/COLOR]</label2>
 							<onclick>SetProperty(CustomSelect,widgetcaseinfo,Home)</onclick>
 							<onclick>ActivateWindow(1129)</onclick>
 							<include>SettingsButtonCommonValues</include>
 						</control>
-						<control type="radiobutton" id="60005">
+						<control type="radiobutton" id="60006">
+							<label>$LOCALIZE[31109]</label>
+							<onclick>Skin.ToggleSetting(Disable.WidgetUnwatchedCount)</onclick>
+							<selected>!Skin.HasSetting(Disable.WidgetUnwatchedCount)</selected>
+							<include>SettingsButtonCommonValues</include>
+						</control>
+						<!-- <control type="radiobutton" id="60005">
 							<label>$LOCALIZE[31044]</label>
 							<onclick>Skin.ToggleSetting(PreLoadWidgets)</onclick>
 							<selected>Skin.HasSetting(PreLoadWidgets)</selected>
 							<include>SettingsButtonCommonValues</include>
-						</control>
+						</control> -->
 					</control>
 					<control type="grouplist" id="9007">
 						<width>1401</width>
@@ -549,10 +551,9 @@
 						<visible>Container(9000).HasFocus(7)</visible>
 						<control type="radiobutton" id="70000">
 							<include>SettingsButtonCommonValues</include>
-							<label>31083</label>
+							<label>$LOCALIZE[31083]</label>
 							<onclick>Skin.ToggleSetting(Disable.NextAired)</onclick>
 							<selected>!Skin.HasSetting(Disable.NextAired)</selected>
-							<visible>System.AddonIsEnabled(plugin.video.themoviedb.helper)</visible>
 						</control>
 						<control type="radiobutton" id="70001">
 							<include>SettingsButtonCommonValues</include>
@@ -580,6 +581,7 @@
 							<label>$LOCALIZE[31622]</label>
 							<label2>[COLOR $VAR[ThemeLabelColor]]$VAR[MovieGenreIconsPathLabelVar][/COLOR]</label2>
 							<onclick>SetProperty(CustomSelect,moviegenreiconpath,Home)</onclick>
+							<onclick>SetProperty(UseCustomSelectSmallBackPanel,True,Home)</onclick>
 							<onclick>ActivateWindow(1129)</onclick>
 						</control>
 						<control type="button" id="70005">
@@ -599,11 +601,12 @@
 							<label>$LOCALIZE[31563]</label>
 							<label2>[COLOR $VAR[ThemeLabelColor]]$VAR[MusicGenreIconsPathLabelVar][/COLOR]</label2>
 							<onclick>SetProperty(CustomSelect,musicgenreiconpath,Home)</onclick>
+							<onclick>SetProperty(UseCustomSelectSmallBackPanel,True,Home)</onclick>
 							<onclick>ActivateWindow(1129)</onclick>
 						</control>
 						<control type="button" id="70008">
 							<include>SettingsButtonCommonValues</include>
-							<label>31017</label>
+							<label>$LOCALIZE[31017]</label>
 							<label2>[COLOR $VAR[ThemeLabelColor]]$INFO[Skin.String(MusicGenreFanartPath)][/COLOR]</label2>
 							<onclick>Skin.SetPath(MusicGenreFanartPath)</onclick>
 						</control>
@@ -677,6 +680,12 @@
 							<onclick>ActivateWindow(1129)</onclick>
 							<visible>System.GetBool(input.enablemouse)</visible>
 						</control>
+						<control type="radiobutton" id="80008">
+							<label>$LOCALIZE[31128]</label>
+							<onclick>Skin.ToggleSetting(prefer_animated_art)</onclick>
+							<selected>Skin.HasSetting(prefer_animated_art)</selected>
+							<include>SettingsButtonCommonValues</include>
+						</control>
 					</control>
 					<control type="grouplist" id="9009">
 						<top>405</top>
@@ -712,8 +721,8 @@
 						<control type="button" id="90004">
 							<include>SettingsButtonCommonValues</include>
 							<align>center</align>
-							<label>FAQ</label>
-							<onclick>RunScript(script.skinvariables,run_dialog=textviewer,heading=FAQ,text=special://skin/faq.txt,load_file)</onclick>
+							<label>$LOCALIZE[31995]</label>
+							<onclick>RunScript(script.skin.info.service,dialog=textviewer,heading=$LOCALIZE[31995],file=special://skin/faq.txt)</onclick>
 						</control>
 					</control>
 					<control type="group">
@@ -752,12 +761,11 @@
 								</control>
 							</control>
 						</control>
-						<control type="image">
-							<top>403</top>
-							<width>1401</width>
-							<height>2</height>
-							<texture colordiffuse="grey4">colors/white.png</texture>
-						</control>
+						<include content="PanelDivider">
+							<param name="top">403</param>
+							<param name="width">1401</param>
+							<param name="height">2</param>
+						</include>
 					</control>
 					<control type="grouplist" id="9010">
 						<width>1401</width>

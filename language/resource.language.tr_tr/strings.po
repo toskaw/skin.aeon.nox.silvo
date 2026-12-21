@@ -17,6 +17,14 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 4.17\n"
 
+msgctxt "Addon Summary"
+msgid "Created by BigNoid, Modded by SiLVO, and Widgets by Mr. V"
+msgstr "BigNoid tarafından oluşturuldu; Modlar SILVO'dan, Widget'lar Mr. V'den."
+
+msgctxt "Addon Description"
+msgid "Completely redesigned to create a modern look, while retaining the classic Aeon feel."
+msgstr "Modern görünüme kavuşturmak için baştan tasarlandı, klasik Aeon hissi korundu"
+
 msgctxt "#31000"
 msgid "Directed by"
 msgstr "Yöneten"
@@ -154,7 +162,7 @@ msgid "Random episodes"
 msgstr "Rastgele bölüm"
 
 msgctxt "#31034"
-msgid "Enable to \"lock\" specific views using the Skin Variables script. Disable this if you prefer Kodi to handle the view modes."
+msgid "Enable to \"lock\" specific views. Disable this if you prefer Kodi to handle view modes."
 msgstr ""
 
 msgctxt "#31035"
@@ -254,8 +262,8 @@ msgid "PVR information"
 msgstr "PVR bilgisi"
 
 msgctxt "#31059"
-msgid "Artist Slideshow"
-msgstr "Sanatçı Slayt Gösterisi"
+msgid "Artist fanart"
+msgstr ""
 
 msgctxt "#31060"
 msgid "Pointer size"
@@ -341,6 +349,14 @@ msgctxt "#31080"
 msgid "Manage submenu"
 msgstr "Altmenüyü yönet"
 
+msgctxt "#31081"
+msgid "Top movies"
+msgstr ""
+
+msgctxt "#31082"
+msgid "Top TV"
+msgstr ""
+
 msgctxt "#31083"
 msgid "Enable Next Aired information in the videolibrary"
 msgstr "Video kitaplığında Next Aired bilgilerini etkinleştir."
@@ -365,6 +381,10 @@ msgctxt "#31088"
 msgid "BannerWall"
 msgstr "Afiş Duvarı"
 
+msgctxt "#31089"
+msgid "Next up"
+msgstr ""
+
 msgctxt "#31090"
 msgid "Seconds"
 msgstr "Saniye"
@@ -377,6 +397,10 @@ msgctxt "#31092"
 msgid "Fullscreen fanart"
 msgstr "Tam ekran fanart"
 
+msgctxt "#31093"
+msgid "Recently added (grouped)"
+msgstr ""
+
 msgctxt "#31094"
 msgid "List view layout"
 msgstr "Liste görünümü düzeni"
@@ -384,6 +408,10 @@ msgstr "Liste görünümü düzeni"
 msgctxt "#31095"
 msgid "Slim List"
 msgstr "İnce liste"
+
+msgctxt "#31096"
+msgid "Created by"
+msgstr ""
 
 msgctxt "#31097"
 msgid "Movie playlist statistics"
@@ -449,13 +477,37 @@ msgctxt "#31112"
 msgid "More from director"
 msgstr ""
 
+msgctxt "#31113"
+msgid "Manage artwork"
+msgstr ""
+
+msgctxt "#31114"
+msgid "More videos from"
+msgstr ""
+
 msgctxt "#31115"
 msgid "Alternate sublabel"
+msgstr ""
+
+msgctxt "#31116"
+msgid "Related artists"
 msgstr ""
 
 msgctxt "#31117"
 msgid "Fallback"
 msgstr "Yedek"
+
+msgctxt "#31118"
+msgid "Use online metadata (genre tags, plot, record label) for music videos."
+msgstr ""
+
+msgctxt "#31119"
+msgid "Prefer online metadata for music videos"
+msgstr ""
+
+msgctxt "#31120"
+msgid "Skin Playlists"
+msgstr ""
 
 msgctxt "#31121"
 msgid "Enable autocomplete"
@@ -465,6 +517,10 @@ msgctxt "#31122"
 msgid "Enables the autocomplete feature of the virtual keyboard."
 msgstr ""
 
+msgctxt "#31123"
+msgid "Live Backgrounds"
+msgstr ""
+
 msgctxt "#31124"
 msgid "Show Background \"Now Playing\" Video"
 msgstr "Arka Planda Oynatılan Videoyu Göster"
@@ -472,6 +528,10 @@ msgstr "Arka Planda Oynatılan Videoyu Göster"
 msgctxt "#31125"
 msgid "Show Background \"Now Playing\" Visualisation"
 msgstr "Arka Plan \"Şimdi Oynatılıyor\" Görselleştirmesini Göster"
+
+msgctxt "#31128"
+msgid "Prefer animated artwork"
+msgstr ""
 
 msgctxt "#31126"
 msgid "TheMovieDb Helper provides details about movies, tvshows and actors from TMDb."
@@ -485,6 +545,10 @@ msgctxt "#31129"
 msgid "Hide Fanart in full screen visualisation"
 msgstr "Tam ekran görsel öğede Fanart'ı gizle"
 
+msgctxt "#31130"
+msgid "Focused Scrollbar"
+msgstr ""
+
 msgctxt "#31131"
 msgid "Guide Timeline View"
 msgstr ""
@@ -492,6 +556,10 @@ msgstr ""
 msgctxt "#31132"
 msgid "Tuner:"
 msgstr "Alıcı:"
+
+msgctxt "#31133"
+msgid "Unfocused Scrollbar"
+msgstr ""
 
 msgctxt "#31134"
 msgid "Timeline view-type:"
@@ -525,6 +593,10 @@ msgctxt "#31141"
 msgid "Hide Guide"
 msgstr "Rehberi gizle"
 
+msgctxt "#31142"
+msgid "Read only"
+msgstr ""
+
 msgctxt "#31143"
 msgid "Hide Recordings"
 msgstr "Kayıtları gizle"
@@ -557,6 +629,10 @@ msgctxt "#31150"
 msgid "IMDb logo"
 msgstr "IMDb logosu"
 
+msgctxt "#31151"
+msgid "Skin backgrounds"
+msgstr ""
+
 msgctxt "#31152"
 msgid "Poster"
 msgstr "Poster"
@@ -566,7 +642,7 @@ msgid "Disable views"
 msgstr "Görünümleri devre dışı bırak"
 
 msgctxt "#31154"
-msgid "Show Artist Slideshow when playing music"
+msgid "Show artist fanart when playing music"
 msgstr ""
 
 msgctxt "#31155"
@@ -582,8 +658,8 @@ msgid "Submenu always visible"
 msgstr "Alt menü her zaman görünür"
 
 msgctxt "#31158"
-msgid "Disable the Search icon "
-msgstr "Arama simgesini devre dışı bırak"
+msgid "Show the Search button"
+msgstr "Arama düğmesini göster"
 
 msgctxt "#31159"
 msgid "Event log"
@@ -601,6 +677,10 @@ msgctxt "#31162"
 msgid "Alternate"
 msgstr "Değiştir"
 
+msgctxt "#31163"
+msgid "No rain expected in the next 24 hours"
+msgstr ""
+
 msgctxt "#31164"
 msgid "Enable live background for movie sets"
 msgstr "Film setleri için canlı arka planı etkinleştir"
@@ -609,17 +689,37 @@ msgctxt "#31165"
 msgid "Enable to display live background for movie sets when browsing your movie library."
 msgstr ""
 
+msgctxt "#31166"
+msgid "Click to add"
+msgstr ""
+
+msgctxt "#31167"
+msgid "Click to remove"
+msgstr ""
+
 msgctxt "#31168"
 msgid "Enable to make the submenu permanently visible. Default is hidden until pressing down."
 msgstr "Altmenüyü kalıcı olarak görünür kıl. Varsayılan ayar, aşağı basana dek gizli kalmasıdır."
 
 msgctxt "#31169"
-msgid "This setting hides the Search icon on the home screen."
-msgstr "Bu ayar, arama simgesini ana ekranda gizler."
+msgid "This setting shows the Search button on the home screen."
+msgstr "Bu ayar, arama düğmesini ana ekranda gösterir."
 
 msgctxt "#31170"
 msgid "Enabling this setting will hide the alphanumeric label displaying the current position when scrolling through your library."
 msgstr "Kitaplıkta ilerlerken mevcut konumu gösteren alfanumerik etiketi açar."
+
+msgctxt "#31171"
+msgid "Waiting for audio"
+msgstr ""
+
+msgctxt "#31172"
+msgid "Edit action"
+msgstr ""
+
+msgctxt "#31173"
+msgid "Shows how many episodes of a TV show are unwatched in the widget info. When disabled the studio and status are shown instead, or the tagline if the show has neither."
+msgstr ""
 
 msgctxt "#31174"
 msgid "Blur background behind information"
@@ -862,7 +962,7 @@ msgid "Hide menu labels"
 msgstr "Menü etiketlerini gizle"
 
 msgctxt "#31264"
-msgid "Displays artist fanart provided by the Artist Slideshow addon as the background of the home menu."
+msgid "Shows the playing artist's fanart as the home menu background."
 msgstr ""
 
 msgctxt "#31265"
@@ -1230,7 +1330,7 @@ msgid "Resets the path to your music genre fanart folder."
 msgstr ""
 
 msgctxt "#31384"
-msgid "This activates animated snow falling over all backgrounds.[CR]This may cause perfomance issues on low powered devices."
+msgid "This activates falling snow or leaves over all backgrounds.[CR]This may cause performance issues on low powered devices."
 msgstr ""
 
 msgctxt "#31385"
@@ -1377,10 +1477,6 @@ msgctxt "#31427"
 msgid "Skin Shortcuts is responsible for handeling all aspects of the main menu."
 msgstr ""
 
-msgctxt "#31428"
-msgid "The Grab Fanart script provides the random fanart slideshows for the main menu."
-msgstr ""
-
 msgctxt "#31430"
 msgid "Resource image addon for displaying the default white studio icons throughout the skin."
 msgstr ""
@@ -1390,7 +1486,7 @@ msgid "Resource image addon for displaying the default white recording label ico
 msgstr ""
 
 msgctxt "#31433"
-msgid "Skin Variables is a helper script used for many functions."
+msgid "Skin Info is a helper script used for many functions."
 msgstr ""
 
 msgctxt "#31434"
@@ -1407,10 +1503,6 @@ msgstr ""
 
 msgctxt "#31437"
 msgid "Use paused label"
-msgstr ""
-
-msgctxt "#31438"
-msgid "Click to install Artist Slideshow"
 msgstr ""
 
 msgctxt "#31439"
@@ -1551,10 +1643,6 @@ msgstr ""
 
 msgctxt "#31477"
 msgid "Trakt is used to synchronize your collection and personal ratings to your Trakt.tv account."
-msgstr ""
-
-msgctxt "#31478"
-msgid "Artist Slideshow is used to display artist fanart for both the home screen and during fullscreen music playback."
 msgstr ""
 
 msgctxt "#31479"
@@ -1846,7 +1934,7 @@ msgid "Choose the menu item icon when the Aeon Nox main menu layout is set to Ic
 msgstr ""
 
 msgctxt "#31555"
-msgid "Use this to set the default action without changing the label. Choose 'Custom item' for any of Kodi's built-in functions. (http://kodi.wiki/?title=List_of_Built_In_Functions)"
+msgid "Type the action for the menu item without changing its label. You can use any of Kodi's built-in functions. (https://kodi.wiki/view/List_of_built-in_functions)"
 msgstr ""
 
 msgctxt "#31556"
@@ -1922,7 +2010,7 @@ msgid "Preferred plot for movie sets"
 msgstr ""
 
 msgctxt "#31575"
-msgid "Kodi random music video fanart"
+msgid "Random music video fanart"
 msgstr ""
 
 msgctxt "#31576"
@@ -2202,8 +2290,8 @@ msgid "Show on focused item"
 msgstr "Odaklı nesnede göster"
 
 msgctxt "#31731"
-msgid "Show next to to title"
-msgstr "Başlığın yanında göster"
+msgid "Show in place of widget name"
+msgstr ""
 
 msgctxt "#31732"
 msgid "In progress movies"
@@ -2266,8 +2354,8 @@ msgid "Weekend Forecast"
 msgstr "Hafta Sonu Hava Tahmini"
 
 msgctxt "#31904"
-msgid "10 Day Forecast"
-msgstr "10 Günlük Hava Tahmini"
+msgid "Daily Forecast"
+msgstr ""
 
 msgctxt "#31905"
 msgid "Change the position of the system bar to the top or bottom of the screen."
@@ -2456,6 +2544,30 @@ msgstr ""
 msgctxt "#31994"
 msgid "Vertical Menu"
 msgstr "Dikey Menü"
+
+msgctxt "#31995"
+msgid "FAQ"
+msgstr ""
+
+msgctxt "#31996"
+msgid "RT critics"
+msgstr ""
+
+msgctxt "#31997"
+msgid "RT audience"
+msgstr ""
+
+#~ msgctxt "#31731"
+#~ msgid "Show next to to title"
+#~ msgstr "Başlığın yanında göster"
+
+#~ msgctxt "#31059"
+#~ msgid "Artist Slideshow"
+#~ msgstr "Sanatçı Slayt Gösterisi"
+
+#~ msgctxt "#31904"
+#~ msgid "10 Day Forecast"
+#~ msgstr "10 Günlük Hava Tahmini"
 
 #~ msgctxt "#31330"
 #~ msgid "This script is not available in the default Kodi repositiory. The Aeon Nox SiLVO repo is needed to use the click to install feature, without it this script must be installed manually."

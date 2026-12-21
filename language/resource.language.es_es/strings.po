@@ -5,17 +5,25 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: KODI Skins\n"
-"Report-Msgid-Bugs-To: translations@kodi.tv\n"
+"Report-Msgid-Bugs-To: http://trac.kodi.tv/\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-03-31 09:13+0000\n"
-"Last-Translator: Alfonso Cachero <alfonso.cachero@gmail.com>\n"
+"PO-Revision-Date: 2026-12-12 10:18+0000\n"
+"Last-Translator: Automatic translation add-on <noreply-addon-autotranslate@weblate.org>\n"
 "Language-Team: Spanish (Spain) <https://kodi.weblate.cloud/projects/kodi-add-ons-skins/skin-aeon-nox-silvo/es_es/>\n"
 "Language: es_es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.12.2\n"
+
+msgctxt "Addon Summary"
+msgid "Created by BigNoid, Modded by SiLVO, and Widgets by Mr. V"
+msgstr "Creada por BigNoid, Modificada por SiLVO, y Widgets por Mr. V"
+
+msgctxt "Addon Description"
+msgid "Completely redesigned to create a modern look, while retaining the classic Aeon feel."
+msgstr "Completamente rediseñado para crear un aspecto moderno, pero conservando el toque clásico Aeon."
 
 msgctxt "#31000"
 msgid "Directed by"
@@ -154,8 +162,8 @@ msgid "Random episodes"
 msgstr "Episodios aleatorios"
 
 msgctxt "#31034"
-msgid "Enable to \"lock\" specific views using the Skin Variables script. Disable this if you prefer Kodi to handle the view modes."
-msgstr "Se activa para \"bloquear\" algunas vistas usando el script Skin Variables. Se desactiva si se prefiere que Kodi gestione los modos de vista."
+msgid "Enable to \"lock\" specific views. Disable this if you prefer Kodi to handle view modes."
+msgstr "Activar para \"bloquear\" vistas específicas. Desactivar si se prefiere que Kodi gestione los modos de vista."
 
 msgctxt "#31035"
 msgid "Set independent viewtype rules for both the library and plugins."
@@ -254,8 +262,8 @@ msgid "PVR information"
 msgstr "Información PVR"
 
 msgctxt "#31059"
-msgid "Artist Slideshow"
-msgstr "Presentación de imágenes de artistas"
+msgid "Artist fanart"
+msgstr "Fanart de intérprete"
 
 msgctxt "#31060"
 msgid "Pointer size"
@@ -341,6 +349,14 @@ msgctxt "#31080"
 msgid "Manage submenu"
 msgstr "Gestionar submenú"
 
+msgctxt "#31081"
+msgid "Top movies"
+msgstr "Películas Top"
+
+msgctxt "#31082"
+msgid "Top TV"
+msgstr "TV Top"
+
 msgctxt "#31083"
 msgid "Enable Next Aired information in the videolibrary"
 msgstr "Activar información de Próxima emisión en la biblioteca de vídeos"
@@ -365,6 +381,10 @@ msgctxt "#31088"
 msgid "BannerWall"
 msgstr "Muro de banners"
 
+msgctxt "#31089"
+msgid "Next up"
+msgstr "Siguiente"
+
 msgctxt "#31090"
 msgid "Seconds"
 msgstr "Segundos"
@@ -377,6 +397,10 @@ msgctxt "#31092"
 msgid "Fullscreen fanart"
 msgstr "Fanart a pantalla completa"
 
+msgctxt "#31093"
+msgid "Recently added (grouped)"
+msgstr "Añadido recientemente (agrupado)"
+
 msgctxt "#31094"
 msgid "List view layout"
 msgstr "Diseño de lista"
@@ -384,6 +408,10 @@ msgstr "Diseño de lista"
 msgctxt "#31095"
 msgid "Slim List"
 msgstr "Lista estrecha"
+
+msgctxt "#31096"
+msgid "Created by"
+msgstr "Creado por"
 
 msgctxt "#31097"
 msgid "Movie playlist statistics"
@@ -449,13 +477,37 @@ msgctxt "#31112"
 msgid "More from director"
 msgstr "Más del director"
 
+msgctxt "#31113"
+msgid "Manage artwork"
+msgstr "Gestionar arte"
+
+msgctxt "#31114"
+msgid "More videos from"
+msgstr "Más vídeos de"
+
 msgctxt "#31115"
 msgid "Alternate sublabel"
 msgstr "Subetiqueta alternativa"
 
+msgctxt "#31116"
+msgid "Related artists"
+msgstr "Artistas relacionados"
+
 msgctxt "#31117"
 msgid "Fallback"
 msgstr "Alternativo"
+
+msgctxt "#31118"
+msgid "Use online metadata (genre tags, plot, record label) for music videos."
+msgstr "Usar metadata en línea (etiquetas de género, argumentos, discográfica) para los vídeos musicales."
+
+msgctxt "#31119"
+msgid "Prefer online metadata for music videos"
+msgstr "Preferir metadata en línea para vídeos musicales"
+
+msgctxt "#31120"
+msgid "Skin Playlists"
+msgstr "Listas de Skin"
 
 msgctxt "#31121"
 msgid "Enable autocomplete"
@@ -465,6 +517,10 @@ msgctxt "#31122"
 msgid "Enables the autocomplete feature of the virtual keyboard."
 msgstr "Activa la función de autocompletado para el teclado virtual."
 
+msgctxt "#31123"
+msgid "Live Backgrounds"
+msgstr "Fondos Animados"
+
 msgctxt "#31124"
 msgid "Show Background \"Now Playing\" Video"
 msgstr "Mostrar vídeo en reproducción como fondo"
@@ -472,6 +528,10 @@ msgstr "Mostrar vídeo en reproducción como fondo"
 msgctxt "#31125"
 msgid "Show Background \"Now Playing\" Visualisation"
 msgstr "Mostrar visualización en reproducción como fondo"
+
+msgctxt "#31128"
+msgid "Prefer animated artwork"
+msgstr "Preferir arte animado"
 
 msgctxt "#31126"
 msgid "TheMovieDb Helper provides details about movies, tvshows and actors from TMDb."
@@ -485,6 +545,10 @@ msgctxt "#31129"
 msgid "Hide Fanart in full screen visualisation"
 msgstr "Ocultar fanart en visualización a pantalla completa"
 
+msgctxt "#31130"
+msgid "Focused Scrollbar"
+msgstr "Barra de desplazamiento Seleccionada"
+
 msgctxt "#31131"
 msgid "Guide Timeline View"
 msgstr "Vista de la Guía (linea de tiempo)"
@@ -492,6 +556,10 @@ msgstr "Vista de la Guía (linea de tiempo)"
 msgctxt "#31132"
 msgid "Tuner:"
 msgstr "Sintonizador:"
+
+msgctxt "#31133"
+msgid "Unfocused Scrollbar"
+msgstr "Barra de Desplazamiento No Seleccionada"
 
 msgctxt "#31134"
 msgid "Timeline view-type:"
@@ -525,6 +593,10 @@ msgctxt "#31141"
 msgid "Hide Guide"
 msgstr "Ocultar Guía"
 
+msgctxt "#31142"
+msgid "Read only"
+msgstr "Solo lectura"
+
 msgctxt "#31143"
 msgid "Hide Recordings"
 msgstr "Ocultar Grabaciones"
@@ -557,6 +629,10 @@ msgctxt "#31150"
 msgid "IMDb logo"
 msgstr "Logo de IMDb"
 
+msgctxt "#31151"
+msgid "Skin backgrounds"
+msgstr "Fondos de skin"
+
 msgctxt "#31152"
 msgid "Poster"
 msgstr "Póster"
@@ -566,8 +642,8 @@ msgid "Disable views"
 msgstr "Desactivar vistas"
 
 msgctxt "#31154"
-msgid "Show Artist Slideshow when playing music"
-msgstr "Mostrar presentación de imágenes del artista al reproducir música"
+msgid "Show artist fanart when playing music"
+msgstr "Mostrar fanart de intérprete mientras se reproduce música"
 
 msgctxt "#31155"
 msgid "Widgets"
@@ -582,8 +658,8 @@ msgid "Submenu always visible"
 msgstr "Submenú siempre visible"
 
 msgctxt "#31158"
-msgid "Disable the Search icon "
-msgstr "Desactivar icono de búsqueda "
+msgid "Show the Search button"
+msgstr "Mostrar el botón Buscar"
 
 msgctxt "#31159"
 msgid "Event log"
@@ -601,6 +677,10 @@ msgctxt "#31162"
 msgid "Alternate"
 msgstr "Alternativo"
 
+msgctxt "#31163"
+msgid "No rain expected in the next 24 hours"
+msgstr "No se espera lluvia en las próximas 24 horas"
+
 msgctxt "#31164"
 msgid "Enable live background for movie sets"
 msgstr "Activar fondo en movimiento para colecciones de películas"
@@ -609,17 +689,37 @@ msgctxt "#31165"
 msgid "Enable to display live background for movie sets when browsing your movie library."
 msgstr "Activa el fondo dinámico para las sagas de películas cuando se navega por la colección."
 
+msgctxt "#31166"
+msgid "Click to add"
+msgstr "Click para añadir"
+
+msgctxt "#31167"
+msgid "Click to remove"
+msgstr "Click para quitar"
+
 msgctxt "#31168"
 msgid "Enable to make the submenu permanently visible. Default is hidden until pressing down."
 msgstr "Activar para que el submenú esté permanentemente visible. Por defecto el submenú está escondido hasta que se presiona Abajo."
 
 msgctxt "#31169"
-msgid "This setting hides the Search icon on the home screen."
-msgstr "Este ajuste oculta el icono Buscar en la pantalla de inicio."
+msgid "This setting shows the Search button on the home screen."
+msgstr "Este ajuste muestra el botón Buscar en la pantalla de inicio."
 
 msgctxt "#31170"
 msgid "Enabling this setting will hide the alphanumeric label displaying the current position when scrolling through your library."
 msgstr "Al activar esta opción se esconderá la etiqueta alfanumérica que muestra la posición actual mientras se desplaza por su biblioteca."
+
+msgctxt "#31171"
+msgid "Waiting for audio"
+msgstr "Esperando audio"
+
+msgctxt "#31172"
+msgid "Edit action"
+msgstr ""
+
+msgctxt "#31173"
+msgid "Shows how many episodes of a TV show are unwatched in the widget info. When disabled the studio and status are shown instead, or the tagline if the show has neither."
+msgstr ""
 
 msgctxt "#31174"
 msgid "Blur background behind information"
@@ -862,8 +962,8 @@ msgid "Hide menu labels"
 msgstr "Ocultar etiquetas de menú"
 
 msgctxt "#31264"
-msgid "Displays artist fanart provided by the Artist Slideshow addon as the background of the home menu."
-msgstr "Muestra un fanart del artista proporcionado por el add-on Artist Slideshow como fondo del menú de inicio."
+msgid "Shows the playing artist's fanart as the home menu background."
+msgstr "Muestra el fanart del intérprete que esté sonando como fondo en el menú principal."
 
 msgctxt "#31265"
 msgid "This will reset the main menu to its defaults.[CR]This action cannot be undone."
@@ -1230,8 +1330,8 @@ msgid "Resets the path to your music genre fanart folder."
 msgstr "Restablece la ruta a tu carpeta fanart de género de música."
 
 msgctxt "#31384"
-msgid "This activates animated snow falling over all backgrounds.[CR]This may cause perfomance issues on low powered devices."
-msgstr "Esto activa la nieve animada que cae sobre todos los fondos.[CR]Esto puede causar problemas de rendimiento en dispositivos con pocos recursos."
+msgid "This activates falling snow or leaves over all backgrounds.[CR]This may cause performance issues on low powered devices."
+msgstr "Esto activa nieve u hojas en los fondos.[CR]Puede provocar problemas de rendimiento en dispositivos poco potentes."
 
 msgctxt "#31385"
 msgid "Use this to control the opacity of the widgets. [CR]100% has no transparency."
@@ -1377,10 +1477,6 @@ msgctxt "#31427"
 msgid "Skin Shortcuts is responsible for handeling all aspects of the main menu."
 msgstr "Skin Shortcuts es responsable de manejar todos los aspectos del menú principal."
 
-msgctxt "#31428"
-msgid "The Grab Fanart script provides the random fanart slideshows for the main menu."
-msgstr "El script Grab Fanart proporciona presentaciones de imágenes de fanart aleatorias para el menú principal."
-
 msgctxt "#31430"
 msgid "Resource image addon for displaying the default white studio icons throughout the skin."
 msgstr "Add-on de recursos de imagen para mostrar los íconos de estudio blancos predeterminados en todo el skin."
@@ -1390,8 +1486,8 @@ msgid "Resource image addon for displaying the default white recording label ico
 msgstr "Add-on de imagen de recursos para mostrar los íconos de estudio discográfico blancos predeterminados en todo el skin."
 
 msgctxt "#31433"
-msgid "Skin Variables is a helper script used for many functions."
-msgstr "Variables de Skin es un script adicional que usa para muchas funciones."
+msgid "Skin Info is a helper script used for many functions."
+msgstr "Skin Info es un script que ayuda a muchas funciones."
 
 msgctxt "#31434"
 msgid "Alt fanart"
@@ -1408,10 +1504,6 @@ msgstr "Centrar fecha y hora cuando la línea de información esta vacía"
 msgctxt "#31437"
 msgid "Use paused label"
 msgstr "Usar etiqueta de pausado"
-
-msgctxt "#31438"
-msgid "Click to install Artist Slideshow"
-msgstr "Haga clic para instalar Artist Slideshow"
 
 msgctxt "#31439"
 msgid "There are no default backgrounds in this skin, would you like to choose one now?[CR]You can still select one in Skin settings > General if you choose No."
@@ -1552,10 +1644,6 @@ msgstr "críticas"
 msgctxt "#31477"
 msgid "Trakt is used to synchronize your collection and personal ratings to your Trakt.tv account."
 msgstr "Trakt se utiliza para sincronizar tu colección y tus valoraciones con tu cuenta de Trakt.tv."
-
-msgctxt "#31478"
-msgid "Artist Slideshow is used to display artist fanart for both the home screen and during fullscreen music playback."
-msgstr "Artist Slideshow se utiliza para mostrar fanart del artista tanto en la pantalla de inicio como durante la reproducción de música en pantalla completa."
 
 msgctxt "#31479"
 msgid "Preshow Experience can create sequences of trivia slides, show video bumpers, play trailers and more to bring the experience of a movie theater to your living room."
@@ -1846,8 +1934,8 @@ msgid "Choose the menu item icon when the Aeon Nox main menu layout is set to Ic
 msgstr "Elige el icono del elemento de menú para cuando el diseño del menú principal de Aeon Nox esté establecido en Iconos."
 
 msgctxt "#31555"
-msgid "Use this to set the default action without changing the label. Choose 'Custom item' for any of Kodi's built-in functions. (http://kodi.wiki/?title=List_of_Built_In_Functions)"
-msgstr "Usa esto para establecer la acción predeterminada sin cambiar la etiqueta. Elige 'Elemento personalizado' para cualquiera de las funciones integradas de Kodi. (http://kodi.wiki/?title=List_of_Built_In_Functions)"
+msgid "Type the action for the menu item without changing its label. You can use any of Kodi's built-in functions. (https://kodi.wiki/view/List_of_built-in_functions)"
+msgstr ""
 
 msgctxt "#31556"
 msgid "Choose the submenu items displayed below your menu for Horizontal or in the left slide out submenu for the Vertical menu."
@@ -1922,8 +2010,8 @@ msgid "Preferred plot for movie sets"
 msgstr "Argumento preferido para colecciones"
 
 msgctxt "#31575"
-msgid "Kodi random music video fanart"
-msgstr "Fanart de vídeo musical aleatorio de Kodi"
+msgid "Random music video fanart"
+msgstr "Fanart de vídeo musical aleatorio"
 
 msgctxt "#31576"
 msgid "Reboot to Android"
@@ -2199,11 +2287,11 @@ msgstr "Mostrar en panel"
 
 msgctxt "#31730"
 msgid "Show on focused item"
-msgstr "Mostrar en elemento enfocados"
+msgstr "Mostrar en elemento enfocado"
 
 msgctxt "#31731"
-msgid "Show next to to title"
-msgstr "Mostrar al lado del título"
+msgid "Show in place of widget name"
+msgstr "Mostrar en el lugar del nombre del widget"
 
 msgctxt "#31732"
 msgid "In progress movies"
@@ -2266,8 +2354,8 @@ msgid "Weekend Forecast"
 msgstr "Pronóstico fin de semana"
 
 msgctxt "#31904"
-msgid "10 Day Forecast"
-msgstr "Pronóstico de 10 días"
+msgid "Daily Forecast"
+msgstr "Pronóstico Diario"
 
 msgctxt "#31905"
 msgid "Change the position of the system bar to the top or bottom of the screen."
@@ -2456,6 +2544,70 @@ msgstr "Elegir dónde se pone el botón Preshow Experiencie"
 msgctxt "#31994"
 msgid "Vertical Menu"
 msgstr "Menú vertical"
+
+msgctxt "#31995"
+msgid "FAQ"
+msgstr "PF"
+
+msgctxt "#31996"
+msgid "RT critics"
+msgstr "Crítica RT"
+
+msgctxt "#31997"
+msgid "RT audience"
+msgstr "Audiencia RT"
+
+#~ msgctxt "#31555"
+#~ msgid "Use this to set the default action without changing the label. Choose 'Custom item' for any of Kodi's built-in functions. (http://kodi.wiki/?title=List_of_Built_In_Functions)"
+#~ msgstr "Usa esto para establecer la acción predeterminada sin cambiar la etiqueta. Elige 'Elemento personalizado' para cualquiera de las funciones integradas de Kodi. (http://kodi.wiki/?title=List_of_Built_In_Functions)"
+
+#~ msgctxt "#31731"
+#~ msgid "Show next to to title"
+#~ msgstr "Mostrar al lado del título"
+
+#~ msgctxt "#31059"
+#~ msgid "Artist Slideshow"
+#~ msgstr "Presentación de imágenes de artistas"
+
+#~ msgctxt "#31154"
+#~ msgid "Show Artist Slideshow when playing music"
+#~ msgstr "Mostrar presentación de imágenes del artista al reproducir música"
+
+#~ msgctxt "#31264"
+#~ msgid "Displays artist fanart provided by the Artist Slideshow addon as the background of the home menu."
+#~ msgstr "Muestra un fanart del artista proporcionado por el add-on Artist Slideshow como fondo del menú de inicio."
+
+#~ msgctxt "#31438"
+#~ msgid "Click to install Artist Slideshow"
+#~ msgstr "Haga clic para instalar Artist Slideshow"
+
+#~ msgctxt "#31478"
+#~ msgid "Artist Slideshow is used to display artist fanart for both the home screen and during fullscreen music playback."
+#~ msgstr "Artist Slideshow se utiliza para mostrar fanart del artista tanto en la pantalla de inicio como durante la reproducción de música en pantalla completa."
+
+#~ msgctxt "#31575"
+#~ msgid "Kodi random music video fanart"
+#~ msgstr "Fanart de vídeo musical aleatorio de Kodi"
+
+#~ msgctxt "#31034"
+#~ msgid "Enable to \"lock\" specific views using the Skin Variables script. Disable this if you prefer Kodi to handle the view modes."
+#~ msgstr "Se activa para \"bloquear\" algunas vistas usando el script Skin Variables. Se desactiva si se prefiere que Kodi gestione los modos de vista."
+
+#~ msgctxt "#31384"
+#~ msgid "This activates animated snow falling over all backgrounds.[CR]This may cause perfomance issues on low powered devices."
+#~ msgstr "Esto activa la nieve animada que cae sobre todos los fondos.[CR]Esto puede causar problemas de rendimiento en dispositivos con pocos recursos."
+
+#~ msgctxt "#31428"
+#~ msgid "The Grab Fanart script provides the random fanart slideshows for the main menu."
+#~ msgstr "El script Grab Fanart proporciona presentaciones de imágenes de fanart aleatorias para el menú principal."
+
+#~ msgctxt "#31433"
+#~ msgid "Skin Variables is a helper script used for many functions."
+#~ msgstr "Skin Variables es un script adicional que se usa para muchas funciones."
+
+#~ msgctxt "#31904"
+#~ msgid "10 Day Forecast"
+#~ msgstr "Pronóstico de 10 días"
 
 #~ msgctxt "#31032"
 #~ msgid "Customise the mediaflags for the following views:[CR]List, Tripanel, Posters, Shift, BannerWall, Small Icons, Icons, RightList, MyFlix, & BigFan."

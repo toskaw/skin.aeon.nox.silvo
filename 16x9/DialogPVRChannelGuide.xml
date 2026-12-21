@@ -44,7 +44,7 @@
 				<onright>60</onright>
 				<onup>11</onup>
 				<ondown>11</ondown>
-				<viewtype label="535">list</viewtype>
+				<viewtype label="$LOCALIZE[535]">list</viewtype>
 				<pagecontrol>60</pagecontrol>
 				<scrolltime tween="quadratic" easing="out">200</scrolltime>
 				<movement>5</movement>
@@ -65,7 +65,7 @@
 						<height>40</height>
 						<font>font12</font>
 						<textcolor>grey2</textcolor>
-						<label>$VAR[EpisodeCountVar,, - ]$INFO[VideoPlayer.EpisodeName]</label>
+						<label>$VAR[EpisodeCountVar,, - ]$INFO[ListItem.EpisodeName]</label>
 					</control>
 					<control type="image">
 						<top>-2</top>
@@ -84,7 +84,7 @@
 						<include>VisibleFadeAnimation</include>
 					</control>
 					<control type="group">
-						<animation effect="slide" end="0,-15" time="0" condition="[!String.IsEmpty(VideoPlayer.Season) | !String.IsEmpty(VideoPlayer.Episode) | !String.IsEmpty(VideoPlayer.EpisodeName)]">Conditional</animation>
+						<animation effect="slide" end="0,-15" time="0" condition="[!String.IsEmpty(ListItem.Season) | !String.IsEmpty(ListItem.Episode) | !String.IsEmpty(ListItem.EpisodeName)]">Conditional</animation>
 						<control type="label">
 							<left>10</left>
 							<top>5</top>
@@ -111,7 +111,7 @@
 						<width>700</width>
 						<height>60</height>
 						<font>font12</font>
-						<label>$VAR[EpisodeCountVar,, - ]$INFO[VideoPlayer.EpisodeName]</label>
+						<label>$VAR[EpisodeCountVar,, - ]$INFO[ListItem.EpisodeName]</label>
 					</control>
 					<control type="textbox">
 						<top>75</top>
@@ -154,11 +154,9 @@
 				<showonepage>false</showonepage>
 				<texturesliderbackground />
 				<texturesliderbar colordiffuse="80FFFFFF" border="1">scrollbar/texturesliderbar2.png</texturesliderbar>
-				<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]" border="1">scrollbar/texturesliderbar2.png</texturesliderbarfocus>
+				<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]" border="1">scrollbar/texturesliderbar2.png</texturesliderbarfocus>
 				<onleft>11</onleft>
 				<onright>Dialog.Close(pvrchannelguide)</onright>
-				<ondown>61</ondown>
-				<onup>61</onup>
 			</control>
 		</control>
 		<include>DebugWindow</include>

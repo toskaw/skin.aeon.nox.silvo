@@ -37,7 +37,7 @@
 					<onright condition="Control.IsVisible(615)">615</onright>
 					<texturesliderbackground>colors/black10.png</texturesliderbackground>
 					<texturesliderbar>colors/white25.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 					<showonepage>false</showonepage>
 				</control>
 				<control type="group">
@@ -61,12 +61,11 @@
 						<texture background="true">$VAR[NoSpoilerIconVar]</texture>
 						<fadetime>400</fadetime>
 					</control>
-					<control type="image">
-						<top>390</top>
-						<width>690</width>
-						<height>2</height>
-						<texture colordiffuse="grey4">colors/white.png</texture>
-					</control>
+					<include content="PanelDivider">
+						<param name="top">390</param>
+						<param name="width">690</param>
+						<param name="height">2</param>
+					</include>
 				</control>
 				<control type="image">
 					<left>-5</left>
@@ -100,7 +99,7 @@
 					<viewtype label="$LOCALIZE[31240]">list</viewtype>
 					<pagecontrol>51060</pagecontrol>
 					<preloaditems>2</preloaditems>
-					<visible>!Skin.HasSetting(skinvariables.viewtypes) + [Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(videoversions)] | Skin.HasSetting(skinvariables.viewtypes) + $EXP[Exp_View_510]</visible>
+					<visible>!Skin.HasSetting(Enable_ViewLocking) + [Container.Content(movies) | Container.Content(sets) | $EXP[IsTVShowOrSeason] | Container.Content(episodes) | Container.Content(videoversions)] | Skin.HasSetting(Enable_ViewLocking) + $EXP[ShortcutView_510]</visible>
 					<scrolltime tween="quadratic" easing="out">200</scrolltime>
 					<itemlayout height="70" width="1056" condition="Container.Content(movies)">
 						<control type="label">
@@ -186,7 +185,7 @@
 							<width>105</width>
 							<height>105</height>
 							<aspectratio>keep</aspectratio>
-							<texture>$VAR[StudioIconVar]</texture>
+							<texture background="true">$VAR[StudioIconVar]</texture>
 							<visible>ListItem.IsCollection</visible>
 						</control>
 						<control type="label">
@@ -482,7 +481,7 @@
 					<onright condition="Control.IsVisible(615) + !Control.IsVisible(51062)">615</onright>
 					<texturesliderbackground>colors/black10.png</texturesliderbackground>
 					<texturesliderbar>colors/white25.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 					<showonepage>false</showonepage>
 				</control>
 			</control>

@@ -85,7 +85,7 @@
 					<onup>95161</onup>
 					<texturesliderbackground>colors/black10.png</texturesliderbackground>
 					<texturesliderbar>colors/white25.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 					<showonepage>false</showonepage>
 				</control>
 			</control>
@@ -105,7 +105,7 @@
 				<preloaditems>2</preloaditems>
 				<viewtype label="$LOCALIZE[31247]">icon</viewtype>
 				<scrolltime tween="quadratic" easing="out">300</scrolltime>
-				<visible>!Skin.HasSetting(skinvariables.viewtypes) + [Container.Content(tvshows) | Container.Content(movies) | Container.Content(videoversions)] | Skin.HasSetting(skinvariables.viewtypes) + $EXP[Exp_View_51]</visible>
+				<visible>!Skin.HasSetting(Enable_ViewLocking) + [Container.Content(tvshows) | Container.Content(movies) | Container.Content(videoversions)] | Skin.HasSetting(Enable_ViewLocking) + $EXP[ShortcutView_51]</visible>
 				<itemlayout height="300" width="200" condition="![Skin.HasSetting(Enable.InfoWall.TVBanners) + Container.Content(tvshows)] + ![Skin.HasSetting(Enable.InfoWall.MovieBanners) + Container.Content(movies)]">
 					<control type="image">
 						<width>200</width>
@@ -263,7 +263,7 @@
 				<onleft>SetFocus(9050)</onleft>
 				<texturesliderbackground>colors/black10.png</texturesliderbackground>
 				<texturesliderbar>colors/white25.png</texturesliderbar>
-				<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+				<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 				<showonepage>false</showonepage>
 			</control>
 		</control>
@@ -444,7 +444,7 @@
 				<showonepage>false</showonepage>
 				<texturesliderbackground colordiffuse="1AFFFFFF">colors/white50.png</texturesliderbackground>
 				<texturesliderbar colordiffuse="1AFFFFFF">colors/white.png</texturesliderbar>
-				<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+				<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 				<animation effect="fade" start="100" end="0" time="500" delay="500" condition="!Control.HasFocus(95160)">Conditional</animation>
 			</control>
 			<control type="group">
@@ -524,7 +524,7 @@
 					<showonepage>false</showonepage>
 					<texturesliderbackground colordiffuse="1AFFFFFF">colors/white50.png</texturesliderbackground>
 					<texturesliderbar colordiffuse="1AFFFFFF">colors/white.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 				</control>
 			</control>
 		</control>
@@ -615,7 +615,7 @@
 				<showonepage>false</showonepage>
 				<texturesliderbackground colordiffuse="1AFFFFFF">colors/white50.png</texturesliderbackground>
 				<texturesliderbar colordiffuse="1AFFFFFF">colors/white.png</texturesliderbar>
-				<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+				<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 				<animation effect="fade" start="100" end="0" time="500" delay="500" condition="!Control.HasFocus(95160)">Conditional</animation>
 			</control>
 			<control type="group">
@@ -694,7 +694,7 @@
 					<showonepage>false</showonepage>
 					<texturesliderbackground colordiffuse="1AFFFFFF">colors/white50.png</texturesliderbackground>
 					<texturesliderbar colordiffuse="1AFFFFFF">colors/white.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 				</control>
 			</control>
 		</control>

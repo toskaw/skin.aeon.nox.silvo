@@ -7,20 +7,20 @@
 			<include>ViewAnimation</include>
 			<control type="group">
 				<top>-22</top>
-				<animation effect="slide" end="34.5" condition="!Container.Content(episodes) + !Container.Content(videos) + Skin.HasSetting(500.SmallerIcons)">Conditional</animation>
+				<animation effect="slide" end="34.5" condition="$EXP[Icons500SmallLayout]">Conditional</animation>
 				<include content="BackPanel">
 					<param name="left">116</param>
 					<param name="top">175</param>
 					<param name="width">1700</param>
 					<param name="height">728</param>
-					<param name="visible">!Skin.HasSetting(500.SmallerIcons) | Container.Content(episodes) | Container.Content(videos)</param>
+					<param name="visible">!$EXP[Icons500SmallLayout]</param>
 				</include>
 				<include content="BackPanel">
 					<param name="left">116</param>
 					<param name="top">175</param>
 					<param name="width">1620</param>
 					<param name="height">728</param>
-					<param name="visible">Skin.HasSetting(500.SmallerIcons) + !Container.Content(episodes) + !Container.Content(videos)</param>
+					<param name="visible">$EXP[Icons500SmallLayout]</param>
 				</include>
 				<control type="panel" id="500">
 					<left>120</left>
@@ -250,7 +250,7 @@
 							</include>
 						</control>
 					</focusedlayout>
-					<itemlayout height="360" width="420" condition="![Container.Content(addons) | Container.Content(genres) | Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Window.IsActive(videos) + String.StartsWith(Container.FolderPath,sources://video)]">
+					<itemlayout height="360" width="420" condition="![Container.Content(addons) | Container.Content(genres) | Container.Content(movies) | $EXP[IsTVShowOrSeason] | Container.Content(episodes) | Container.Content(sets) | Window.IsActive(videos) + String.StartsWith(Container.FolderPath,sources://video)]">
 						<control type="image">
 							<width>420</width>
 							<height>360</height>
@@ -263,6 +263,7 @@
 							<param name="left">368</param>
 							<param name="top">2</param>
 							<param name="size">50</param>
+							<param name="visible">[!String.IsEmpty(Skin.String(500.MusicVideos.DisableOverlay)) + Container.Content(musicvideos)] | !Container.Content(musicvideos)</param>
 						</include>
 						<control type="image">
 							<top>300</top>
@@ -281,7 +282,7 @@
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 					</itemlayout>
-					<focusedlayout height="360" width="420" condition="![Container.Content(addons) | Container.Content(genres) | Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Window.IsActive(videos) + String.StartsWith(Container.FolderPath,sources://video)]">
+					<focusedlayout height="360" width="420" condition="![Container.Content(addons) | Container.Content(genres) | Container.Content(movies) | $EXP[IsTVShowOrSeason] | Container.Content(episodes) | Container.Content(sets) | Window.IsActive(videos) + String.StartsWith(Container.FolderPath,sources://video)]">
 						<control type="group">
 							<animation type="Focus" reversible="false">
 								<effect type="zoom" start="95" end="100" time="300" tween="sine" easing="inout" center="auto" />
@@ -299,6 +300,7 @@
 								<param name="left">362</param>
 								<param name="top">8</param>
 								<param name="size">50</param>
+								<param name="visible">[!String.IsEmpty(Skin.String(500.MusicVideos.DisableOverlay)) + Container.Content(musicvideos)] | !Container.Content(musicvideos)</param>
 							</include>
 							<control type="image">
 								<top>300</top>
@@ -317,7 +319,7 @@
 							</control>
 						</control>
 					</focusedlayout>
-					<itemlayout height="240" width="160" condition="[Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(sets)] + Skin.HasSetting(500.SmallerIcons)">
+					<itemlayout height="240" width="160" condition="[Container.Content(movies) | $EXP[IsTVShowOrSeason] | Container.Content(sets)] + Skin.HasSetting(500.SmallerIcons)">
 						<control type="image">
 							<width>160</width>
 							<height>240</height>
@@ -335,7 +337,7 @@
 							<param name="height">32</param>
 						</include>
 					</itemlayout>
-					<focusedlayout height="240" width="160" condition="[Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(sets)] + Skin.HasSetting(500.SmallerIcons)">
+					<focusedlayout height="240" width="160" condition="[Container.Content(movies) | $EXP[IsTVShowOrSeason] | Container.Content(sets)] + Skin.HasSetting(500.SmallerIcons)">
 						<control type="group">
 							<animation type="Focus" reversible="false">
 								<effect type="zoom" start="95" end="100" time="300" tween="sine" easing="inout" center="auto" />
@@ -401,9 +403,9 @@
 					<onup>50060</onup>
 					<texturesliderbackground>colors/black.png</texturesliderbackground>
 					<texturesliderbar>colors/white25.png</texturesliderbar>
-					<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+					<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 					<showonepage>false</showonepage>
-					<animation effect="slide" end="-80" condition="!Container.Content(episodes) + !Container.Content(videos) + Skin.HasSetting(500.SmallerIcons)">Conditional</animation>
+					<animation effect="slide" end="-80" condition="$EXP[Icons500SmallLayout]">Conditional</animation>
 				</control>
 			</control>
 		</control>
@@ -482,7 +484,7 @@
 						<width>240</width>
 						<height>240</height>
 						<aspectratio>scale</aspectratio>
-							<texture border="2" colordiffuse="BFFFFFFF" background="true" fallback="special://skin/extras/musicgenres/Default.jpg">$VAR[MusicGenreIconsPathVar]$INFO[ListItem.Label,,.jpg]</texture>
+							<texture border="2" colordiffuse="BFFFFFFF" background="true" fallback="special://skin/extras/musicgenres/default.jpg">$VAR[MusicGenreIconsPathVar]$INFO[ListItem.Label,,.jpg]</texture>
 							<bordersize>2</bordersize>
 							<bordertexture border="2" infill="false">colors/black.png</bordertexture>
 					</control>
@@ -492,7 +494,7 @@
 						<width>240</width>
 						<height>240</height>
 						<aspectratio>scale</aspectratio>
-						<texture border="8" background="true" fallback="special://skin/extras/musicgenres/Default.jpg">$VAR[MusicGenreIconsPathVar]$INFO[ListItem.Label,,.jpg]</texture>
+						<texture border="8" background="true" fallback="special://skin/extras/musicgenres/default.jpg">$VAR[MusicGenreIconsPathVar]$INFO[ListItem.Label,,.jpg]</texture>
 						<bordersize>8</bordersize>
 						<bordertexture border="8" infill="false" colordiffuse="$VAR[HighlightBarColor]">colors/white.png</bordertexture>
 						<animation type="Focus" reversible="false">
@@ -516,7 +518,7 @@
 				<showonepage>false</showonepage>
 				<texturesliderbackground colordiffuse="1AFFFFFF">colors/white50.png</texturesliderbackground>
 				<texturesliderbar colordiffuse="1AFFFFFF">colors/white.png</texturesliderbar>
-				<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+				<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 			</control>
 		</control>
 	</include>
@@ -602,7 +604,7 @@
 				<showonepage>false</showonepage>
 				<texturesliderbackground colordiffuse="1AFFFFFF">colors/white50.png</texturesliderbackground>
 				<texturesliderbar colordiffuse="1AFFFFFF">colors/white.png</texturesliderbar>
-				<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+				<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 			</control>
 		</control>
 	</include>
@@ -725,7 +727,7 @@
 				<onup>50060</onup>
 				<texturesliderbackground colordiffuse="1AFFFFFF">colors/white50.png</texturesliderbackground>
 				<texturesliderbar colordiffuse="1AFFFFFF">colors/white.png</texturesliderbar>
-				<texturesliderbarfocus colordiffuse="$VAR[ThemeLabelColor]">colors/white.png</texturesliderbarfocus>
+				<texturesliderbarfocus colordiffuse="$VAR[FocusedScrollbarColor]">colors/white.png</texturesliderbarfocus>
 				<showonepage>false</showonepage>
 			</control>
 		</control>

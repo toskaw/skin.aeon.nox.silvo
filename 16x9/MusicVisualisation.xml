@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
 	<zorder>2</zorder>
-	<onload condition="String.IsEqual(Skin.String(Viz.Background),4) + !Skin.HasSetting(TMDbHelper.EnableBlur)">Skin.SetBool(TMDbHelper.EnableBlur)</onload>
+	<onload condition="String.IsEqual(Skin.String(Viz.Background),4) + !Skin.HasSetting(SkinInfo.Player.Blur)">Skin.SetBool(SkinInfo.Player.Blur)</onload>
+	<onload condition="String.IsEqual(Skin.String(Viz.Background),4) + String.IsEmpty(Window(Home).Property(SkinInfo.Player.BlurSource))">SetProperty(SkinInfo.Player.BlurSource,Player.Art(thumb),Home)</onload>
+	<onload condition="!String.IsEqual(Skin.String(Viz.Background),4) + Skin.HasSetting(SkinInfo.Player.Blur)">Skin.Reset(SkinInfo.Player.Blur)</onload>
 	<onload condition="!Skin.HasSetting(WarnedOnMusicVizInfo)">SetProperty(Notify,True,Home)</onload>
 	<onload condition="!Skin.HasSetting(WarnedOnMusicVizInfo)">SetProperty(NotWarnedOnMuzicVizInfo,True,Home)</onload>
 	<onload condition="!Skin.HasSetting(WarnedOnMusicVizInfo)">ActivateWindow(1126)</onload>
-	<onunload condition="!String.IsEqual(Skin.String(Viz.Background),4) | String.IsEqual(Skin.String(Viz.Background),4) + !Skin.HasSetting(Enable.BlurredVideoInfo)">Skin.Reset(TMDbHelper.EnableBlur)</onunload>
-	<!-- <onload condition="System.AddonIsEnabled(plugin.video.themoviedb.helper) + String.IsEqual(Skin.String(Viz.Background),4)">RunScript(plugin.video.themoviedb.helper,blur_image=$INFO[Player.Icon],prefix=MusicVisIcon)</onload> -->
+	<onunload condition="[!String.IsEqual(Skin.String(Viz.Background),4) | String.IsEqual(Skin.String(Viz.Background),4) + !Skin.HasSetting(Enable.BlurredVideoInfo)] + Skin.HasSetting(SkinInfo.Player.Blur)">Skin.Reset(SkinInfo.Player.Blur)</onunload>
 	<controls>
 		<control type="fadelabel" id="4410">
 			<top>-100</top>
@@ -70,7 +71,6 @@
 			<label>$INFO[Player.Art(albumartist.fanart20)]</label>
 			<include>FadeLabelTime</include>
 		</control>
-		<include>MusicVizFanartLists</include>
 		<control type="visualisation" id="2">
 			<include>FullscreenDimensions</include>
 			<visible>!Skin.HasSetting(hidevizbehindfanart) + Player.HasAudio + ![String.IsEqual(Visualisation.Name,waveform) | String.Contains(Visualisation.Name,spectrum)]</visible>
@@ -93,13 +93,13 @@
 			<control type="image" id="90400">
 				<fadetime>1000</fadetime>
 				<aspectratio>keep</aspectratio>
-				<texture background="true">$INFO[Window(Visualisation).Property(ArtistSlideshow.Image)]</texture>
+				<texture background="true">$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.FanArt)]</texture>
 				<animation effect="fade" start="100" end="20" time="0" condition="![String.IsEqual(Visualisation.Name,waveform) | String.Contains(Visualisation.Name,spectrum) | String.IsEmpty(Visualisation.Name)] + !Skin.HasSetting(HideVisualizationFanart)">Conditional</animation>
-				<visible>String.IsEqual(Skin.String(Viz.Background),3) + !String.IsEmpty(Window(Visualisation).Property(ArtistSlideshow.Image))</visible>
+				<visible>String.IsEqual(Skin.String(Viz.Background),3) + !String.IsEmpty(Window(Home).Property(SkinInfo.Player.Online.Music.Artist.FanArt))</visible>
 			</control>
 			<control type="image" id="90500">
 				<fadetime>1000</fadetime>
-				<texture background="true">$INFO[Window(Home).Property(TMDbHelper.Player.Poster.BlurImage)]</texture>
+				<texture background="true">$INFO[Window(Home).Property(SkinInfo.Player.BlurredImage)]</texture>
 				<animation effect="fade" start="100" end="20" time="0" condition="![String.IsEqual(Visualisation.Name,waveform) | String.Contains(Visualisation.Name,spectrum) | String.IsEmpty(Visualisation.Name)] + !Skin.HasSetting(HideVisualizationFanart)">Conditional</animation>
 				<visible>String.IsEqual(Skin.String(Viz.Background),4) + !Control.IsVisible(90400) + !String.IsEqual(Player.Icon,DefaultAlbumCover.png)</visible>
 			</control>
@@ -142,7 +142,7 @@
 						<bordertexture border="2" infill="false">colors/black.png</bordertexture>
 					</control>
 				</focusedlayout>
-				<content sortby="random">special://skin/extras/playlists/albumwall.xsp</content>
+				<content sortby="random">special://skin/extras/albumwall.xsp</content>
 			</control>
 		</control>
 		<control type="visualisation" id="2">
@@ -221,7 +221,7 @@
 				<control type="multiimage">
 					<width>45</width>
 					<height>45</height>
-					<imagepath>$VAR[WeatherIconsPathVar]$INFO[Weather.FanartCode]$VAR[WeatherIconsExtVar]</imagepath>
+					<imagepath background="true">$VAR[WeatherIconsPathVar]$INFO[Weather.FanartCode]$VAR[WeatherIconsExtVar]</imagepath>
 					<aspectratio>keep</aspectratio>
 					<timeperimage>70</timeperimage>
 					<fadetime>1</fadetime>
@@ -269,7 +269,6 @@
 						<top>607.5</top>
 						<width>445</width>
 						<height>445</height>
-						<aligny>top</aligny>
 						<aspectratio align="left">keep</aspectratio>
 						<fadetime>300</fadetime>
 						<animation effect="rotate" end="-360" center="auto" time="8333" loop="true" reversible="false" condition="!Player.Paused">Conditional</animation>
@@ -282,8 +281,8 @@
 						<width>440</width>
 						<height>440</height>
 						<aspectratio align="center">scale</aspectratio>
-						<texture diffuse="thumbs/boxes/cdcover_mask2.png" fallback="DefaultAlbumCover.png">$INFO[Player.Art(thumb)]</texture>
-						<bordertexture border="28">thumbs/boxes/cd_shadow2.png</bordertexture>
+						<texture background="true" diffuse="thumbs/boxes/cdcover_mask2.png" fallback="DefaultAlbumCover.png">$INFO[Player.Art(thumb)]</texture>
+						<bordertexture border="28" infill="false">thumbs/boxes/cd_shadow2.png</bordertexture>
 						<bordersize>28</bordersize>
 					</control>
 					<control type="group">
@@ -387,85 +386,8 @@
 							<top>150</top>
 							<animation effect="slide" end="535,0" time="300" condition="Skin.HasSetting(HideMusicVizAlbum) + Skin.HasSetting(HideMusicVizCD) + Skin.HasSetting(SlideMusicLabelsRight)">Conditional</animation>
 							<animation effect="slide" end="235,0" time="300" condition="[Skin.HasSetting(HideMusicVizAlbum) | Skin.HasSetting(HideMusicVizCD)] + Skin.HasSetting(SlideMusicLabelsRight)">Conditional</animation>
-							<control type="label">
-								<left>30</left>
-								<top>-40</top>
-								<width>1100</width>
-								<height>80</height>
-								<font>font_musicviz</font>
-								<align>right</align>
-								<shadowcolor>black</shadowcolor>
-								<label>$INFO[MusicPlayer.Artist]</label>
-								<scroll>true</scroll>
-								<scrollsuffix>  -  </scrollsuffix>
-								<visible>[String.IsEmpty(Player.Art(artist.clearlogo)) + String.IsEmpty(Player.Art(clearlogo))] | Skin.HasSetting(Disable.MusicVizLogo)</visible>
-								<include>VisibleFadeAnimation</include>
-							</control>
-							<control type="image">
-								<top>-120</top>
-								<width>100%</width>
-								<height>155</height>
-								<aspectratio aligny="bottom" align="center">keep</aspectratio>
-								<texture background="true">$VAR[PlayerArtworkLogoVar]</texture>
-								<fadetime>300</fadetime>
-								<visible>!Skin.HasSetting(Disable.MusicVizLogo)</visible>
-							</control>
-							<control type="label">
-								<left>30</left>
-								<top>70</top>
-								<width>1100</width>
-								<height>20</height>
-								<align>right</align>
-								<font>font30</font>
-								<label>$INFO[MusicPlayer.TrackNumber,,. ]$INFO[Player.Title,[COLOR white],[/COLOR]]</label>
-								<textcolor>$VAR[ThemeLabelColor]</textcolor>
-								<shadowcolor>black</shadowcolor>
-								<scroll>true</scroll>
-							</control>
-							<control type="label">
-								<left>30</left>
-								<top>140</top>
-								<width>1100</width>
-								<height>20</height>
-								<align>right</align>
-								<font>font30</font>
-								<label>$INFO[MusicPlayer.Album]$INFO[MusicPlayer.DiscNumber, - $LOCALIZE[427]: ,][COLOR $VAR[ThemeLabelColor]]$INFO[MusicPlayer.Year, [,]][/COLOR]</label>
-								<shadowcolor>black</shadowcolor>
-								<scroll>true</scroll>
-								<scrollsuffix>  -  </scrollsuffix>
-							</control>
-							<control type="label">
-								<left>395</left>
-								<top>210</top>
-								<width>755</width>
-								<height>18</height>
-								<align>right</align>
-								<font>font30</font>
-								<label>[COLOR=white]$INFO[Player.Time][/COLOR]$INFO[Player.Duration, / [COLOR=white],[/COLOR] ]</label>
-								<textcolor>$VAR[ThemeLabelColor]</textcolor>
-								<shadowcolor>black</shadowcolor>
-							</control>
-							<control type="label">
-								<left>30</left>
-								<top>250</top>
-								<width>1100</width>
-								<height>65</height>
-								<align>right</align>
-								<textcolor>$VAR[ThemeLabelColor]</textcolor>
-								<scroll>true</scroll>
-								<scrollsuffix>  -  </scrollsuffix>
-								<label>$INFO[MusicPlayer.Genre,[COLOR white][LOWERCASE], [/LOWERCASE]· [/COLOR]]$VAR[MusicPlayerCodecVar]$INFO[MusicPlayer.Bitrate,[COLOR white] · , [/COLOR]kbps[COLOR white] ·[/COLOR]]$INFO[MusicPlayer.BitsPerSample,[COLOR white] ,[/COLOR] bit[COLOR white] ·[/COLOR]]$INFO[MusicPlayer.Samplerate,[COLOR white] ,[/COLOR] kHz]</label>
-							</control>
-							<control type="image">
-								<left>745</left>
-								<top>315</top>
-								<width>400</width>
-								<height>45</height>
-								<colordiffuse>$VAR[ThemeLabelColor]</colordiffuse>
-								<texture fallback="flags/rating/empty.png">$INFO[MusicPlayer.UserRating,flags/rating/,.png]</texture>
-								<aspectratio align="right" aligny="bottom">keep</aspectratio>
-								<visible>!Player.IsInternetStream</visible>
-							</control>
+							<include>MusicVizTrackInfo</include>
+							<include>MusicVizTrackExtras</include>
 						</control>
 						<!-- Left Aligned -->
 						<control type="group">
@@ -477,214 +399,48 @@
 							<include>VisibleFadeAnimation</include>
 							<control type="group">
 								<visible>!Skin.HasSetting(Disable.MusicPlayerNextTrack)</visible>
-								<control type="label">
-									<left>478</left>
-									<top>-40</top>
-									<width>755</width>
-									<height>80</height>
-									<font>font_musicviz</font>
-									<shadowcolor>black</shadowcolor>
-									<label>$INFO[MusicPlayer.Artist]</label>
-									<scroll>true</scroll>
-									<scrollsuffix>  -  </scrollsuffix>
-									<visible>[String.IsEmpty(Player.Art(artist.clearlogo)) + String.IsEmpty(Player.Art(clearlogo))] | Skin.HasSetting(Disable.MusicVizLogo)</visible>
-									<include>VisibleFadeAnimation</include>
-								</control>
-								<control type="label">
-									<left>475</left>
-									<top>70</top>
-									<width>755</width>
-									<height>20</height>
-									<font>font30</font>
-									<label>$INFO[MusicPlayer.TrackNumber,,. ]$INFO[Player.Title,[COLOR white],[/COLOR]]</label>
-									<textcolor>$VAR[ThemeLabelColor]</textcolor>
-									<shadowcolor>black</shadowcolor>
-									<scroll>true</scroll>
-								</control>
-								<control type="label">
-									<left>475</left>
-									<top>140</top>
-									<width>755</width>
-									<height>20</height>
-									<font>font30</font>
-									<label>$INFO[MusicPlayer.Album]$INFO[MusicPlayer.DiscNumber, - $LOCALIZE[427]: ,][COLOR $VAR[ThemeLabelColor]]$INFO[MusicPlayer.Year, [,]][/COLOR]</label>
-									<shadowcolor>black</shadowcolor>
-									<scroll>true</scroll>
-									<scrollsuffix>  -  </scrollsuffix>
-								</control>
-								<control type="label">
-									<left>475</left>
-									<top>250</top>
-									<width>780</width>
-									<height>65</height>
-									<textcolor>$VAR[ThemeLabelColor]</textcolor>
-									<scroll>true</scroll>
-									<scrollsuffix>  -  </scrollsuffix>
-									<label>$INFO[MusicPlayer.Genre,[COLOR white][LOWERCASE], [/LOWERCASE]· [/COLOR]]$VAR[MusicPlayerCodecVar]$INFO[MusicPlayer.Bitrate,[COLOR white] · , [/COLOR]kbps[COLOR white] ·[/COLOR]]$INFO[MusicPlayer.BitsPerSample,[COLOR white] ,[/COLOR] bit[COLOR white] ·[/COLOR]]$INFO[MusicPlayer.Samplerate,[COLOR white] ,[/COLOR] kHz]</label>
-								</control>
+								<include content="MusicVizTrackInfo">
+									<param name="left">475</param>
+									<param name="width">755</param>
+									<param name="align">left</param>
+								</include>
 							</control>
 							<control type="group">
 								<visible>Skin.HasSetting(Disable.MusicPlayerNextTrack)</visible>
-								<control type="label">
-									<left>478</left>
-									<top>-40</top>
-									<width>1100</width>
-									<height>80</height>
-									<font>font_musicviz</font>
-									<shadowcolor>black</shadowcolor>
-									<label>$INFO[MusicPlayer.Artist]</label>
-									<scroll>true</scroll>
-									<scrollsuffix>  -  </scrollsuffix>
-									<visible>[String.IsEmpty(Player.Art(artist.clearlogo)) + String.IsEmpty(Player.Art(clearlogo))] | Skin.HasSetting(Disable.MusicVizLogo)</visible>
-									<include>VisibleFadeAnimation</include>
-								</control>
-								<control type="label">
-									<left>475</left>
-									<top>70</top>
-									<width>1100</width>
-									<height>20</height>
-									<font>font30</font>
-									<label>$INFO[MusicPlayer.TrackNumber,,. ]$INFO[Player.Title,[COLOR white],[/COLOR]]</label>
-									<textcolor>$VAR[ThemeLabelColor]</textcolor>
-									<shadowcolor>black</shadowcolor>
-									<scroll>true</scroll>
-								</control>
-								<control type="label">
-									<left>475</left>
-									<top>140</top>
-									<width>1100</width>
-									<height>20</height>
-									<font>font30</font>
-									<label>$INFO[MusicPlayer.Album]$INFO[MusicPlayer.DiscNumber, - $LOCALIZE[427]: ,][COLOR $VAR[ThemeLabelColor]]$INFO[MusicPlayer.Year, [,]][/COLOR]</label>
-									<shadowcolor>black</shadowcolor>
-									<scroll>true</scroll>
-									<scrollsuffix>  -  </scrollsuffix>
-								</control>
-								<control type="label">
-									<left>475</left>
-									<top>250</top>
-									<width>1100</width>
-									<height>65</height>
-									<textcolor>$VAR[ThemeLabelColor]</textcolor>
-									<scroll>true</scroll>
-									<scrollsuffix>  -  </scrollsuffix>
-									<label>$INFO[MusicPlayer.Genre,[COLOR white][LOWERCASE], [/LOWERCASE]· [/COLOR]]$VAR[MusicPlayerCodecVar]$INFO[MusicPlayer.Bitrate,[COLOR white] · , [/COLOR]kbps[COLOR white] ·[/COLOR]]$INFO[MusicPlayer.BitsPerSample,[COLOR white] ,[/COLOR] bit[COLOR white] ·[/COLOR]]$INFO[MusicPlayer.Samplerate,[COLOR white] ,[/COLOR] kHz]</label>
-								</control>
+								<include content="MusicVizTrackInfo">
+									<param name="left">475</param>
+									<param name="width">1100</param>
+									<param name="align">left</param>
+								</include>
 							</control>
-							<control type="image">
-								<left>475</left>
-								<top>-120</top>
-								<width>740</width>
-								<height>155</height>
-								<aspectratio aligny="bottom" align="left">keep</aspectratio>
-								<texture background="true">$VAR[PlayerArtworkLogoVar]</texture>
-								<fadetime>300</fadetime>
-								<visible>!Skin.HasSetting(Disable.MusicVizLogo)</visible>
-							</control>
-							<control type="label">
-								<left>475</left>
-								<top>210</top>
-								<width>740</width>
-								<height>18</height>
-								<font>font30</font>
-								<label>[COLOR=white]$INFO[Player.Time][/COLOR]$INFO[Player.Duration, / [COLOR=white],[/COLOR] ]</label>
-								<textcolor>$VAR[ThemeLabelColor]</textcolor>
-								<shadowcolor>black</shadowcolor>
-							</control>
-							<control type="image">
-								<left>465</left>
-								<top>315</top>
-								<width>400</width>
-								<height>45</height>
-								<colordiffuse>$VAR[ThemeLabelColor]</colordiffuse>
-								<texture fallback="flags/rating/empty.png">$INFO[MusicPlayer.UserRating,flags/rating/,.png]</texture>
-								<aspectratio align="left" aligny="bottom">keep</aspectratio>
-								<visible>!Player.IsInternetStream</visible>
-							</control>
+							<include content="MusicVizTrackExtras">
+								<param name="left">475</param>
+								<param name="width">755</param>
+								<param name="align">left</param>
+								<param name="ratingleft">465</param>
+								<param name="ratingalign">left</param>
+							</include>
 						</control>
 						<!-- Center Aligned -->
 						<control type="group">
 							<visible>String.IsEqual(Skin.String(MusicVizLayout),2)</visible>
 							<top>150</top>
-							<control type="label">
-								<top>-40</top>
-								<width>100%</width>
-								<height>80</height>
-								<font>font_musicviz</font>
-								<align>center</align>
-								<shadowcolor>black</shadowcolor>
-								<label>$INFO[MusicPlayer.Artist]</label>
-								<scroll>true</scroll>
-								<scrollsuffix>  -  </scrollsuffix>
-								<visible>String.IsEmpty(Player.Art(artist.clearlogo)) + String.IsEmpty(Player.Art(clearlogo)) | Skin.HasSetting(Disable.MusicVizLogo)</visible>
-								<include>VisibleFadeAnimation</include>
-							</control>
-							<control type="image">
-								<top>-120</top>
-								<width>100%</width>
-								<height>155</height>
-								<aspectratio aligny="bottom" align="center">keep</aspectratio>
-								<texture background="true">$VAR[PlayerArtworkLogoVar]</texture>
-								<fadetime>300</fadetime>
-								<visible>!Skin.HasSetting(Disable.MusicVizLogo)</visible>
-							</control>
-							<control type="label">
-								<top>70</top>
-								<width>100%</width>
-								<height>20</height>
-								<align>center</align>
-								<font>font30</font>
-								<label>$INFO[MusicPlayer.TrackNumber,,. ]$INFO[Player.Title,[COLOR white],[/COLOR]]</label>
-								<textcolor>$VAR[ThemeLabelColor]</textcolor>
-								<shadowcolor>black</shadowcolor>
-								<scroll>true</scroll>
-							</control>
-							<control type="label">
-								<top>140</top>
-								<width>100%</width>
-								<height>20</height>
-								<align>center</align>
-								<font>font30</font>
-								<label>$INFO[MusicPlayer.Album]$INFO[MusicPlayer.DiscNumber, - $LOCALIZE[427]: ,][COLOR $VAR[ThemeLabelColor]]$INFO[MusicPlayer.Year, [,]][/COLOR]</label>
-								<shadowcolor>black</shadowcolor>
-								<scroll>true</scroll>
-								<scrollsuffix>  -  </scrollsuffix>
-							</control>
-							<control type="label">
-								<top>210</top>
-								<width>100%</width>
-								<height>18</height>
-								<align>center</align>
-								<font>font30</font>
-								<label>[COLOR=white]$INFO[Player.Time][/COLOR]$INFO[Player.Duration, / [COLOR=white],[/COLOR] ]</label>
-								<textcolor>$VAR[ThemeLabelColor]</textcolor>
-								<shadowcolor>black</shadowcolor>
-							</control>
-							<control type="label">
-								<top>250</top>
-								<width>100%</width>
-								<height>65</height>
-								<align>center</align>
-								<textcolor>$VAR[ThemeLabelColor]</textcolor>
-								<scroll>true</scroll>
-								<scrollsuffix>  -  </scrollsuffix>
-								<label>$INFO[MusicPlayer.Genre,[COLOR white][LOWERCASE], [/LOWERCASE]· [/COLOR]]$VAR[MusicPlayerCodecVar]$INFO[MusicPlayer.Bitrate,[COLOR white] · , [/COLOR]kbps[COLOR white] ·[/COLOR]]$INFO[MusicPlayer.BitsPerSample,[COLOR white] ,[/COLOR] bit[COLOR white] ·[/COLOR]]$INFO[MusicPlayer.Samplerate,[COLOR white] ,[/COLOR] kHz]</label>
-							</control>
-							<control type="image">
-								<left>854</left>
-								<top>315</top>
-								<width>400</width>
-								<height>45</height>
-								<colordiffuse>$VAR[ThemeLabelColor]</colordiffuse>
-								<texture fallback="flags/rating/empty.png">$INFO[MusicPlayer.UserRating,flags/rating/,.png]</texture>
-								<aspectratio align="left" aligny="bottom">keep</aspectratio>
-								<visible>!Player.IsInternetStream</visible>
-							</control>
+							<include content="MusicVizTrackInfo">
+								<param name="left">0</param>
+								<param name="width">100%</param>
+								<param name="align">center</param>
+							</include>
+							<include content="MusicVizTrackExtras">
+								<param name="left">0</param>
+								<param name="width">100%</param>
+								<param name="align">center</param>
+								<param name="ratingleft">854</param>
+								<param name="ratingalign">left</param>
+							</include>
 						</control>
 						<!-- Album + CD -->
 						<control type="group">
 							<left>1135</left>
-							<top>-12</top>
 							<visible>!String.IsEqual(Skin.String(MusicVizLayout),2)</visible>
 							<animation effect="slide" end="-1090,0" time="0" condition="String.IsEqual(Skin.String(MusicVizLayout),1)">Conditional</animation>
 							<animation effect="slide" end="235,0" time="400" condition="String.IsEmpty(Skin.String(MusicVizLayout)) + Skin.HasSetting(HideMusicVizCD) + Skin.HasSetting(SlideMusicLabelsRight)">Conditional</animation>
@@ -695,7 +451,6 @@
 								<top>3</top>
 								<width>545</width>
 								<height>545</height>
-								<aligny>top</aligny>
 								<aspectratio align="left">keep</aspectratio>
 								<fadetime>300</fadetime>
 								<animation effect="rotate" end="-360" center="auto" time="8333" loop="true" reversible="false" condition="!Player.Paused">Conditional</animation>
@@ -732,12 +487,14 @@
 								</control>
 							</control>
 							<control type="image">
-								<width>550</width>
-								<height>550</height>
+								<left>18</left>
+								<top>18</top>
+								<width>514</width>
+								<height>514</height>
 								<aspectratio align="right">scale</aspectratio>
-								<texture diffuse="thumbs/boxes/cdcover_mask2.png" fallback="DefaultAlbumCover.png">$INFO[Player.Art(thumb)]</texture>
-								<bordertexture border="28">thumbs/boxes/cd_shadow2.png</bordertexture>
-								<bordersize>28</bordersize>
+								<texture background="true" diffuse="thumbs/boxes/cdcover_mask2.png" fallback="DefaultAlbumCover.png">$INFO[Player.Art(thumb)]</texture>
+								<bordertexture border="10" infill="false">thumbs/boxes/cd_shadow2.png</bordertexture>
+								<bordersize>10</bordersize>
 								<visible>!Skin.HasSetting(HideMusicVizAlbum)</visible>
 							</control>
 						</control>
@@ -811,7 +568,7 @@
 			</control>
 			<!-- RSS Feed: similar artists-->
 			<control type="group">
-				<visible>System.AddonIsEnabled(script.artistslideshow) + [!String.IsEmpty(Window(Visualisation).Property(ArtistSlideshow.ArtistBiography)) | !String.IsEmpty(Window(Visualisation).Property(ArtistSlideshow.1.AlbumName)) | !String.IsEmpty(Window(Visualisation).Property(ArtistSlideshow.1.SimilarName))]</visible>
+				<visible>!String.IsEmpty(Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Bio)) | !String.IsEmpty(Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Discography.1.Name)) | !String.IsEmpty(Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Similar.1.Name))</visible>
 				<visible>Skin.HasSetting(Enable.VizInfo) + [Player.ShowInfo | Window.IsActive(MusicOSD)] | Skin.HasSetting(Enable.VizPersistent)</visible>
 				<include>VisibleFadeAnimation</include>
 				<top>993</top>
@@ -837,10 +594,9 @@
 						<width>1840</width>
 						<textcolor>$VAR[ThemeLabelColor]</textcolor>
 						<shadowcolor>shadow</shadowcolor>
-						<label>$INFO[Window(Visualisation).Property(ArtistSlideshow.ArtistBiography),$LOCALIZE[21887]: [COLOR grey],[/COLOR]]</label>
-						<label>$INFO[MusicPlayer.Artist,$LOCALIZE[31105] ,: ]$INFO[Window(Visualisation).Property(ArtistSlideshow.1.AlbumName),[COLOR grey],[/COLOR]]$INFO[Window(Visualisation).Property(ArtistSlideshow.2.AlbumName), • [COLOR grey],[/COLOR]]$INFO[Window(Visualisation).Property(ArtistSlideshow.3.AlbumName), • [COLOR grey],[/COLOR]]$INFO[Window(Visualisation).Property(ArtistSlideshow.4.AlbumName), • [COLOR grey],[/COLOR]]$INFO[Window(Visualisation).Property(ArtistSlideshow.5.AlbumName), • [COLOR grey],[/COLOR]]$INFO[Window(Visualisation).Property(ArtistSlideshow.6.AlbumName), • [COLOR grey],[/COLOR]]$INFO[Window(Visualisation).Property(ArtistSlideshow.7.AlbumName), • [COLOR grey],[/COLOR]]$INFO[Window(Visualisation).Property(ArtistSlideshow.8.AlbumName), • [COLOR grey],[/COLOR]]$INFO[Window(Visualisation).Property(ArtistSlideshow.9.AlbumName), • [COLOR grey],[/COLOR]]$INFO[Window(Visualisation).Property(ArtistSlideshow.10.AlbumName), • [COLOR grey],[/COLOR]]</label>
-						<label>$INFO[Window(Visualisation).Property(ArtistSlideshow.1.SimilarName),$LOCALIZE[31104]: [COLOR grey],[/COLOR]]$INFO[Window(Visualisation).Property(ArtistSlideshow.2.SimilarName), • [COLOR grey],[/COLOR]]$INFO[Window(Visualisation).Property(ArtistSlideshow.3.SimilarName), • [COLOR grey],[/COLOR]]$INFO[Window(Visualisation).Property(ArtistSlideshow.4.SimilarName), • [COLOR grey],[/COLOR]]$INFO[Window(Visualisation).Property(ArtistSlideshow.5.SimilarName), •	[COLOR grey],[/COLOR]]$INFO[Window(Visualisation).Property(ArtistSlideshow.6.SimilarName), • [COLOR grey],[/COLOR]]$INFO[Window(Visualisation).Property(ArtistSlideshow.7.SimilarName), • [COLOR grey],[/COLOR]]$INFO[Window(Visualisation).Property(ArtistSlideshow.8.SimilarName), • [COLOR grey],[/COLOR]]$INFO[Window(Visualisation).Property(ArtistSlideshow.9.SimilarName), • [COLOR grey],[/COLOR]]$INFO[Window(Visualisation).Property(ArtistSlideshow.10.SimilarName), • [COLOR grey],[/COLOR]]</label>
-						<scrollspeed>60</scrollspeed>
+						<label>$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Bio),$LOCALIZE[21887]: [COLOR grey],[/COLOR]]</label>
+						<label>$INFO[MusicPlayer.Artist,$LOCALIZE[31105] ,: ]$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Discography.1.Name),[COLOR grey],[/COLOR]]$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Discography.2.Name), • [COLOR grey],[/COLOR]]$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Discography.3.Name), • [COLOR grey],[/COLOR]]$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Discography.4.Name), • [COLOR grey],[/COLOR]]$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Discography.5.Name), • [COLOR grey],[/COLOR]]$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Discography.6.Name), • [COLOR grey],[/COLOR]]$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Discography.7.Name), • [COLOR grey],[/COLOR]]$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Discography.8.Name), • [COLOR grey],[/COLOR]]$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Discography.9.Name), • [COLOR grey],[/COLOR]]$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Discography.10.Name), • [COLOR grey],[/COLOR]]</label>
+						<label>$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Similar.1.Name),$LOCALIZE[31104]: [COLOR grey],[/COLOR]]$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Similar.2.Name), • [COLOR grey],[/COLOR]]$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Similar.3.Name), • [COLOR grey],[/COLOR]]$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Similar.4.Name), • [COLOR grey],[/COLOR]]$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Similar.5.Name), •	[COLOR grey],[/COLOR]]$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Similar.6.Name), • [COLOR grey],[/COLOR]]$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Similar.7.Name), • [COLOR grey],[/COLOR]]$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Similar.8.Name), • [COLOR grey],[/COLOR]]$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Similar.9.Name), • [COLOR grey],[/COLOR]]$INFO[Window(Home).Property(SkinInfo.Player.Online.Music.Artist.Similar.10.Name), • [COLOR grey],[/COLOR]]</label>
 					</control>
 				</control>
 			</control>
